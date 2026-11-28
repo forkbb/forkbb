@@ -93,7 +93,6 @@ class Options extends Admin
                     'o_webmaster_email'       => 'required|string:trim|email',
                     'b_forum_subscriptions'   => 'required|integer|in:0,1',
                     'b_topic_subscriptions'   => 'required|integer|in:0,1',
-                    'i_email_max_recipients'  => 'required|integer|min:1|max:99999',
                     'o_smtp_host'             => 'exist|string:trim|max:255',
                     'o_smtp_user'             => 'exist|string:trim|max:255',
                     'o_smtp_pass'             => 'exist|string:trim|max:255',
@@ -862,14 +861,6 @@ class Options extends Admin
                     'values'  => $yn,
                     'caption' => 'Topic subscriptions label',
                     'help'    => 'Topic subscriptions help',
-                ],
-                'i_email_max_recipients' => [
-                    'type'    => 'number',
-                    'min'     => '1',
-                    'max'     => '99999',
-                    'value'   => $config->i_email_max_recipients,
-                    'caption' => 'Email max recipients label',
-                    'help'    => 'Email max recipients help',
                 ],
                 'o_smtp_host' => [
                     'type'      => 'text',

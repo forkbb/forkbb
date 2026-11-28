@@ -182,7 +182,6 @@ class Report extends Page
 
         return $this->c->Mail
             ->reset()
-            ->setMaxRecipients((int) $this->config->i_email_max_recipients)
             ->setFolder($this->c->DIR_LANG)
             ->setLanguage($this->config->o_default_lang) // ????
             ->setTo($this->config->o_mailing_list)

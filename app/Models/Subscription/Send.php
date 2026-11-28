@@ -140,7 +140,6 @@ class Send extends Method
                 if (! empty($dataLang['short'])) {
                     $this->c->Mail
                         ->reset()
-                        ->setMaxRecipients((int) $this->c->config->i_email_max_recipients)
                         ->setFolder($this->c->DIR_LANG)
                         ->setLanguage($lang)
                         ->setFrom($this->c->config->o_webmaster_email, $tplData['fMailer'])
@@ -159,7 +158,6 @@ class Send extends Method
 
                     $this->c->Mail
                         ->reset()
-                        ->setMaxRecipients((int) $this->c->config->i_email_max_recipients)
                         ->setFolder($this->c->DIR_LANG)
                         ->setLanguage($lang)
                         ->setFrom($this->c->config->o_webmaster_email, $tplData['fMailer'])
