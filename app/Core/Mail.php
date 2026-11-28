@@ -36,15 +36,9 @@ class Mail
     protected string $response;
     protected ?array $domains = null;
 
-    public function __construct(
-        string $host,
-        string $user,
-        #[SensitiveParameter] string $pass,
-        int $ssl,
-        string $eol,
-        protected string $pathToFile,
-        protected Container $c
-    ) {
+    public function __construct(array $servers, string $eol, protected string $pathToFile, protected Container $c) {
+
+
         if ('' !== $host) {
             $hp = \explode(':', $host, 2);
 

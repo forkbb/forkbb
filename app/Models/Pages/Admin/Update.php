@@ -1915,4 +1915,60 @@ class Update extends Admin
 
         return null;
     }
+
+    /**
+     * rev.100 to rev.101
+     */
+    protected function stageNumber100(array $args): ?int
+    {
+        $config = $this->c->config;
+
+        if (null === $config->a_email_servers) {
+            $set = [];
+
+            if (! emtpy($config->o_smtp_host)) {
+                $set[$config->o_webmaster_email] = [
+                    'host'     => $config->o_smtp_host,
+                    'user'     => $config->o_smtp_user,
+                    'pass'     => $config->o_smtp_pass,
+                    'protocol' => 1 === $config->b_smtp_ssl ? 'ssl' : '',
+                    'filter'   => '',
+                    'use'      => true,
+                ];
+            }
+
+            $config->a_email_servers = $set;
+        }
+
+        unset($config->i_email_max_recipients);
+        unset($config->o_smtp_host);
+        unset($config->o_smtp_user);
+        unset($config->o_smtp_pass);
+        unset($config->b_smtp_ssl);
+
+        $config->save();
+
+        $coreConfig = new CoreConfig($this->configFile);
+
+        $coreConfig->add(
+            'multiple=>AdminMailServers',
+            '\\ForkBB\\Models\\Pages\\Admin\\MailServers::class',
+            'AdminProviders'
+        );
+
+        $coreConfig->delete('shared=>Mail=>host');
+        $coreConfig->delete('shared=>Mail=>user');
+        $coreConfig->delete('shared=>Mail=>pass');
+        $coreConfig->delete('shared=>Mail=>ssl');
+
+        $coreConfig->add(
+            'shared=>Mail=>servers',
+            '\'%config.a_email_servers%\'',
+            'class'
+        );
+
+        $coreConfig->save();
+
+        return null;
+    }
 }

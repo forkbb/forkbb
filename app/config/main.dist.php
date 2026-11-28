@@ -135,13 +135,10 @@ return [
         ],
         'Lang' => \ForkBB\Core\Lang::class,
         'Mail' => [
-            'class' => \ForkBB\Core\Mail::class,
-            'host'  => '%config.o_smtp_host%',
-            'user'  => '%config.o_smtp_user%',
-            'pass'  => '%config.o_smtp_pass%',
-            'ssl'   => '%config.b_smtp_ssl%',
-            'eol'   => '%EOL%',
-            'file'  => '%DIR_CONFIG%/domains.default.php',
+            'class'   => \ForkBB\Core\Mail::class,
+            'servers' => '%config.a_email_servers%'
+            'eol'     => '%EOL%',
+            'file'    => '%DIR_CONFIG%/domains.default.php',
         ],
         'MailQueue' => [
             'class' => \ForkBB\Core\Mail\FileQueue::class,
@@ -438,6 +435,7 @@ return [
         'AdminStatistics'    => \ForkBB\Models\Pages\Admin\Statistics::class,
         'AdminOptions'       => \ForkBB\Models\Pages\Admin\Options::class,
         'AdminProviders'     => \ForkBB\Models\Pages\Admin\Providers::class,
+        'AdminMailServers'   => \ForkBB\Models\Pages\Admin\MailServers::class,
         'AdminCategories'    => \ForkBB\Models\Pages\Admin\Categories::class,
         'AdminForums'        => \ForkBB\Models\Pages\Admin\Forums::class,
         'AdminGroups'        => \ForkBB\Models\Pages\Admin\Groups::class,

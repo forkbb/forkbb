@@ -750,6 +750,18 @@ class Routing
             );
             $r->add(
                 $r::DUO,
+                '/admin/options/mail_servers',
+                'AdminMailServers:view',
+                'AdminMailServers'
+            );
+            $r->add(
+                $r::DUO,
+                '/admin/options/mail_servers/{sender}',
+                'AdminMailServers:edit',
+                'AdminMailServer'
+            );
+            $r->add(
+                $r::DUO,
                 '/admin/parser',
                 'AdminParser:edit',
                 'AdminParser'
