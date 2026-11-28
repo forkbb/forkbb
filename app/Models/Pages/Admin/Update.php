@@ -1926,7 +1926,7 @@ class Update extends Admin
         if (null === $config->a_email_servers) {
             $set = [];
 
-            if (! emtpy($config->o_smtp_host)) {
+            if (! empty($config->o_smtp_host)) {
                 $set[$config->o_webmaster_email] = [
                     'host'     => $config->o_smtp_host,
                     'user'     => $config->o_smtp_user,
