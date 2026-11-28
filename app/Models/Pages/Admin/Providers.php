@@ -32,7 +32,7 @@ class Providers extends Admin
     }
 
     /**
-     * Просмотр, редактирвоание и добавление категорий
+     * Общая форма провайдеров и её обработка
      */
     public function view(array $args, string $method): Page
     {
@@ -125,7 +125,7 @@ class Providers extends Admin
     }
 
     /**
-     * Просмотр, редактирвоание и добавление категорий
+     * Форма выбранного провайдера и её обработка
      */
     public function edit(array $args, string $method): Page
     {
