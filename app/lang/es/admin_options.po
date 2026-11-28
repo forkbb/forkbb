@@ -256,7 +256,7 @@ msgid "Webmaster e-mail label"
 msgstr "Correo electrónico del webmaster"
 
 msgid "Webmaster e-mail help"
-msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta. <b>Debe coincidir con la configuración SMTP (ver más abajo), si se especifica.</b>"
+msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta."
 
 msgid "Forum subscriptions label"
 msgstr "Suscripciones al foro"
@@ -269,33 +269,6 @@ msgstr "Suscripciones a temas"
 
 msgid "Topic subscriptions help"
 msgstr "Permitir que los usuarios se suscriban a temas (recibir un correo electrónico cuando alguien responda)."
-
-msgid "SMTP address label"
-msgstr "Dirección del servidor SMTP"
-
-msgid "SMTP address help"
-msgstr "La dirección de un servidor SMTP externo para enviar correos electrónicos. Puede especificar un número de puerto personalizado si el servidor SMTP no se ejecuta en el puerto predeterminado 25 (ejemplo: smtp.gmail.com:465). Déjelo en blanco para utilizar el programa de correo local."
-
-msgid "SMTP username label"
-msgstr "Nombre de usuario SMTP"
-
-msgid "SMTP username help"
-msgstr "Nombre de usuario para el servidor SMTP. Introduce un nombre de usuario sólo si lo requiere el servidor SMTP."
-
-msgid "SMTP password label"
-msgstr "Contraseña SMTP"
-
-msgid "SMTP change password help"
-msgstr "Marca esta casilla si quieres cambiar o borrar la contraseña almacenada actualmente."
-
-msgid "SMTP password help"
-msgstr "Contraseña para el servidor SMTP. Introduzca una contraseña sólo si el servidor SMTP la requiere."
-
-msgid "SMTP SSL label"
-msgstr "Cifrar SMTP mediante SSL"
-
-msgid "SMTP SSL help"
-msgstr "Cifrar la conexión al servidor SMTP mediante SSL. Sólo debe usarse si su servidor SMTP lo requiere y su versión de PHP admite SSL."
 
 msgid "Registration subhead"
 msgstr "Registro"
@@ -590,3 +563,6 @@ msgstr "Use Cron"
 
 msgid "Cron for telebot help"
 msgstr "<b>ATTENTION!!!</b> Before turning on, add the task to your task planner (cron or analog), which will run &apos;<code>php cli.php send_telegram</code>&apos; every minute."
+
+msgid "Configure mail servers"
+msgstr "Configure mail servers"

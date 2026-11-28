@@ -256,7 +256,7 @@ msgid "Webmaster e-mail label"
 msgstr "Почта Вебмастера"
 
 msgid "Webmaster e-mail help"
-msgstr "Этот электронный адрес будет показан в поле &quot;От кого&quot; при рассылке с форума. <b>Он должен соответствовать параметрам настройки SMTP (см. ниже), если SMTP настроен.</b>"
+msgstr "Этот электронный адрес будет показан в поле &quot;От кого&quot; при рассылке с форума."
 
 msgid "Forum subscriptions label"
 msgstr "Подписки разделов"
@@ -269,33 +269,6 @@ msgstr "Подписки тем"
 
 msgid "Topic subscriptions help"
 msgstr "Разрешить пользователям подписываться на темы (получать электронное письмо, если кто-то ответил в теме)."
-
-msgid "SMTP address label"
-msgstr "Сервер SMTP"
-
-msgid "SMTP address help"
-msgstr "Адрес внешнего SMTP сервера, который будет отправлять электронные письма с форума. Можно дополнить номером порта, если SMTP не использует 25-й порт по умолчанию (пример: smtp.gmail.com:465). Оставьте пустым, чтобы почтой занималась локальная программа вашего сервера."
-
-msgid "SMTP username label"
-msgstr "SMTP username"
-
-msgid "SMTP username help"
-msgstr "Пользователь сервера SMTP. Заполняйте только если сервер этого требует."
-
-msgid "SMTP password label"
-msgstr "SMTP password"
-
-msgid "SMTP change password help"
-msgstr "Установите флажок, если хотите поменять или удалить пароль"
-
-msgid "SMTP password help"
-msgstr "Пароль для сервера SMTP. Заполняйте только если сервер этого требует."
-
-msgid "SMTP SSL label"
-msgstr "SMTP через SSL"
-
-msgid "SMTP SSL help"
-msgstr "Шифровать соединение с сервером SMTP через SSL. Включать только если сервер SMTP требует этого и ваша версия PHP поддерживает SSL."
 
 msgid "Registration subhead"
 msgstr "Регистрация"
@@ -590,3 +563,6 @@ msgstr "Использовать Cron"
 
 msgid "Cron for telebot help"
 msgstr "<b>ВНИМАНИЕ!!!</b> Прежде чем включать, добавьте задание в ваш планировщик заданий (cron или аналог), которое будет запускать &apos;<code>php app/cli.php send_telegram</code>&apos; каждую минуту."
+
+msgid "Configure mail servers"
+msgstr "Настройка почтовых серверов"

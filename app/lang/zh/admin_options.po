@@ -256,7 +256,7 @@ msgid "Webmaster e-mail label"
 msgstr "站长邮箱"
 
 msgid "Webmaster e-mail help"
-msgstr "论坛发送的所有邮件将使用此地址作为发件人。<b>如果指定了SMTP设置（见下文），必须与SMTP设置匹配。</b>"
+msgstr "论坛发送的所有邮件将使用此地址作为发件人。"
 
 msgid "Forum subscriptions label"
 msgstr "版块订阅"
@@ -269,33 +269,6 @@ msgstr "主题订阅"
 
 msgid "Topic subscriptions help"
 msgstr "允许用户订阅主题（当有人回复时收到邮件）。"
-
-msgid "SMTP address label"
-msgstr "SMTP服务器地址"
-
-msgid "SMTP address help"
-msgstr "用于发送邮件的外部SMTP服务器地址。如果SMTP服务器不使用默认端口25，可以指定自定义端口号（例如：smtp.gmail.com:465）。留空则使用本地邮件程序。"
-
-msgid "SMTP username label"
-msgstr "SMTP用户名"
-
-msgid "SMTP username help"
-msgstr "SMTP服务器的用户名。仅在SMTP服务器要求时填写。"
-
-msgid "SMTP password label"
-msgstr "SMTP密码"
-
-msgid "SMTP change password help"
-msgstr "如果要更改或删除当前存储的密码，请勾选此项。"
-
-msgid "SMTP password help"
-msgstr "SMTP服务器的密码。仅在SMTP服务器要求时填写。"
-
-msgid "SMTP SSL label"
-msgstr "使用SSL加密SMTP"
-
-msgid "SMTP SSL help"
-msgstr "使用SSL加密SMTP服务器连接。仅在SMTP服务器要求且PHP版本支持SSL时使用。"
 
 msgid "Registration subhead"
 msgstr "注册设置"
@@ -590,3 +563,6 @@ msgstr "使用Cron"
 
 msgid "Cron for telebot help"
 msgstr "<b>ATTENTION!!!</b> Before turning on, add the task to your task planner (cron or analog), which will run &apos;<code>php cli.php send_telegram</code>&apos; every minute."
+
+msgid "Configure mail servers"
+msgstr "Configure mail servers"

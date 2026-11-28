@@ -93,11 +93,6 @@ class Options extends Admin
                     'o_webmaster_email'       => 'required|string:trim|email',
                     'b_forum_subscriptions'   => 'required|integer|in:0,1',
                     'b_topic_subscriptions'   => 'required|integer|in:0,1',
-                    'o_smtp_host'             => 'exist|string:trim|max:255',
-                    'o_smtp_user'             => 'exist|string:trim|max:255',
-                    'o_smtp_pass'             => 'exist|string:trim|max:255',
-                    'changeSmtpPassword'      => 'checkbox',
-                    'b_smtp_ssl'              => 'required|integer|in:0,1',
                     'b_email_use_cron'        => 'required|integer|in:0,1',
                     'b_regs_allow'            => 'required|integer|in:0,1',
                     'b_regs_verify'           => 'required|integer|in:0,1',
@@ -150,10 +145,6 @@ class Options extends Admin
             $valid = $v->validation($_FILES + $_POST);
             $data  = $v->getData();
 
-            if (empty($data['changeSmtpPassword'])) {
-                unset($data['o_smtp_pass']);
-            }
-
             if (empty($data['changeTeleToken'])) {
                 unset($data['s_tele_token']);
 
@@ -161,7 +152,7 @@ class Options extends Admin
                 $data['s_tele_secret'] = $this->telegramSecretToken ?? '';
             }
 
-            unset($data['changeSmtpPassword'], $data['token'], $data['upload_og_image'], $data['delete_og_image'], $data['changeTeleToken']);
+            unset($data['token'], $data['upload_og_image'], $data['delete_og_image'], $data['changeTeleToken']);
 
             foreach ($data as $attr => $value) {
                 $config->$attr = $value;
@@ -848,6 +839,18 @@ class Options extends Admin
                     'pattern'        => '.+@.+',
                     'autocapitalize' => 'off',
                 ],
+                'configure_providers' => [
+                    'type'  => 'link',
+                    'value' => __('Configure mail servers'),
+                    'href'  => $this->c->Router->link('AdminMailServers'),
+                ],
+                'b_email_use_cron' => [
+                    'type'    => 'radio',
+                    'value'   => $config->b_email_use_cron,
+                    'values'  => $yn,
+                    'caption' => 'Cron for email label',
+                    'help'    => 'Cron for email help',
+                ],
                 'b_forum_subscriptions' => [
                     'type'    => 'radio',
                     'value'   => $config->b_forum_subscriptions,
@@ -861,46 +864,6 @@ class Options extends Admin
                     'values'  => $yn,
                     'caption' => 'Topic subscriptions label',
                     'help'    => 'Topic subscriptions help',
-                ],
-                'o_smtp_host' => [
-                    'type'      => 'text',
-                    'maxlength' => '255',
-                    'value'     => $config->o_smtp_host,
-                    'caption'   => 'SMTP address label',
-                    'help'      => 'SMTP address help',
-                ],
-                'o_smtp_user' => [
-                    'type'      => 'text',
-                    'maxlength' => '255',
-                    'value'     => $config->o_smtp_user,
-                    'caption'   => 'SMTP username label',
-                    'help'      => 'SMTP username help',
-                ],
-                'o_smtp_pass' => [
-                    'type'      => 'password',
-                    'maxlength' => '255',
-                    'value'     => $config->o_smtp_pass ? '          ' : null,
-                    'caption'   => 'SMTP password label',
-                    'help'      => 'SMTP password help',
-                ],
-                'changeSmtpPassword' => [
-                    'type'    => 'checkbox',
-                    'caption' => '',
-                    'label'   => 'SMTP change password help',
-                ],
-                'b_smtp_ssl' => [
-                    'type'    => 'radio',
-                    'value'   => $config->b_smtp_ssl,
-                    'values'  => $yn,
-                    'caption' => 'SMTP SSL label',
-                    'help'    => 'SMTP SSL help',
-                ],
-                'b_email_use_cron' => [
-                    'type'    => 'radio',
-                    'value'   => $config->b_email_use_cron,
-                    'values'  => $yn,
-                    'caption' => 'Cron for email label',
-                    'help'    => 'Cron for email help',
                 ],
             ],
         ];

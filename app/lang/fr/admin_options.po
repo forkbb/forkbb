@@ -256,7 +256,7 @@ msgid "Webmaster e-mail label"
 msgstr "Email du webmaster"
 
 msgid "Webmaster e-mail help"
-msgstr "Ceci est l’adresse de la part de qui tous les emails envoyés par ce forum seront adressés. <b>Doit correspondre aux paramètres SMTP (voir dessous), si spécifiés.</b>"
+msgstr "Ceci est l’adresse de la part de qui tous les emails envoyés par ce forum seront adressés."
 
 msgid "Forum subscriptions label"
 msgstr "Abonnements au forum"
@@ -269,33 +269,6 @@ msgstr "Abonnements aux discussions"
 
 msgid "Topic subscriptions help"
 msgstr "Autoriser les utilisateurs à s’abonner aux discussions (reçoivent un email quand quelqu’un poste une réponse)."
-
-msgid "SMTP address label"
-msgstr "adresse du serveur SMTP"
-
-msgid "SMTP address help"
-msgstr "L'adresse d’un serveur SMTP externe via lequel envoyer les mails. Vous pouvez spécifier un port personnalisé si le serveur SMTP ne fonctionne pas sur le port par défaut, 25 (exemple: smtp.gmail.com:465). Laisser en blanc pour utilser le serveur interne."
-
-msgid "SMTP username label"
-msgstr "nom d’utilisateur SMTP"
-
-msgid "SMTP username help"
-msgstr "nom d’utilisateur pour le serveur SMTP. Entrer un nom d’utilisateur seulement si cela est requis par le serveur SMTP."
-
-msgid "SMTP password label"
-msgstr "mot de passe SMTP"
-
-msgid "SMTP change password help"
-msgstr "Cocher si vous souhaitez changer ou effacer le mot de passe stocké actuellement."
-
-msgid "SMTP password help"
-msgstr "Mot de passe pour le serveur SMTP. Entrer un mot de passe seulement si cela est requis par le serveur SMTP."
-
-msgid "SMTP SSL label"
-msgstr "Encrypter SMTP à travers SSL"
-
-msgid "SMTP SSL help"
-msgstr "Encrypte la connection au serveur SMTP en utilisant SSL. Ne devrait être utilisé que si le serveur SMTP le requiert, et que votre version de PHP supporte SSL."
 
 msgid "Registration subhead"
 msgstr "Enregistrement"
@@ -590,3 +563,6 @@ msgstr "Utilisation de  Cron"
 
 msgid "Cron for telebot help"
 msgstr "<b>ATTENTION!!!</b> Avant d'activer, ajouter la tache au planificateur de taches (cron or analogue), qui lancera &apos;<code>php cli.php send_telegram</code>&apos; chaque minute."
+
+msgid "Configure mail servers"
+msgstr "Configure mail servers"
