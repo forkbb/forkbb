@@ -35,12 +35,33 @@ class Mail
     ];
     protected string $response;
     protected ?array $domains = null;
+    protected bool $useSMTP;
+    protected array $senders;
+    protected array $protocol = [
+        'no'  => '',
+        'ssl' => 'ssl://',
+        'tls' => 'tls://',
+    ];
 
     public function __construct(array $senders, string $eol, protected string $pathToFile, protected Container $c) {
+        /**
+         * sender
+         *   'host'      string
+         *   'user'      string
+         *   'pass'      string
+         *   'protocol'  string
+         *   'filter'    string
+         *   'use'       bool
+         **/
 
+        $this->senders = [];
 
-        if ('' !== $host) {
-            $hp = \explode(':', $host, 2);
+        foreach ($senders as $sender => $set) {
+            if (true !== $set['use']) {
+                continue;
+            }
+
+            $hp = \explode(':', $set['host'], 2);
 
             if (
                 empty($hp[1])
@@ -51,17 +72,25 @@ class Mail
                 $hp[1] = 25;
             }
 
-            $this->smtp = [
-                'host'    => ($ssl ? 'ssl://' : '') . $hp[0],
-                'port'    => (int) $hp[1],
-                'user'    => $user,
-                'pass'    => $pass,
+            $this->senders[] = [
+                'sender'   => $sender,
+                'host'     => $this->protocol[$set['protocol']] . $hp[0],
+                'port'     => (int) $hp[1],
+                'user'     => $set['user'],
+                'pass'     => $set['pass'],
+                'filter'   => $set['filter'],
                 'timeout' => 15,
-            ];
-            $this->EOL = "\r\n";
+
+            ]
+        }
+
+        if (empty($this->senders)) {
+            $this->useSMTP = false;
+            $this->EOL     = \in_array($eol, ["\r\n", "\n", "\r"], true) ? $eol : \PHP_EOL;
 
         } else {
-            $this->EOL = \in_array($eol, ["\r\n", "\n", "\r"], true) ? $eol : \PHP_EOL;
+            $this->useSMTP = true;
+            $this->EOL     = "\r\n";
         }
     }
 
@@ -407,7 +436,7 @@ class Mail
             }
         }
 
-        if (\is_array($this->smtp)) {
+        if (true === $this->useSMTP) {
             return $this->smtp();
 
         } else {
