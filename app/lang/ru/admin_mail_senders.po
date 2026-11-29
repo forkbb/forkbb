@@ -16,13 +16,13 @@ msgid "Webmaster e-mail label"
 msgstr "Почта Вебмастера"
 
 msgid "Webmaster e-mail help"
-msgstr "Этот электронный адрес будет показан в поле &quot;От кого&quot; при рассылке с форума. <b>Он должен соответствовать параметрам настройки SMTP (см. ниже), если SMTP настроен.</b>"
+msgstr "Этот электронный адрес будет показан в поле &quot;От кого&quot; при рассылке с форума. <b>Он должен соответствовать параметрам настройки SMTP.</b>"
 
 msgid "SMTP address label"
 msgstr "Сервер SMTP"
 
 msgid "SMTP address help"
-msgstr "Адрес внешнего SMTP сервера, который будет отправлять электронные письма с форума. Можно дополнить номером порта, если SMTP не использует 25-й порт по умолчанию (пример: smtp.gmail.com:465). Оставьте пустым, чтобы почтой занималась локальная программа вашего сервера."
+msgstr "Адрес внешнего SMTP сервера, который будет отправлять электронные письма с форума. Можно дополнить номером порта, если SMTP не использует 25-й порт по умолчанию (пример: smtp.gmail.com:465)."
 
 msgid "SMTP username label"
 msgstr "SMTP username"
@@ -39,11 +39,11 @@ msgstr "Установите флажок, если хотите поменят�
 msgid "SMTP password help"
 msgstr "Пароль для сервера SMTP. Заполняйте только если сервер этого требует."
 
-msgid "SMTP SSL label"
-msgstr "SMTP через SSL"
+msgid "Security protocol label"
+msgstr "Протокол безопасности"
 
-msgid "SMTP SSL help"
-msgstr "Шифровать соединение с сервером SMTP через SSL. Включать только если сервер SMTP требует этого и ваша версия PHP поддерживает SSL."
+msgid "Security protocol help"
+msgstr "Шифровать передачу данных между форумом и сервером SMTP. Включать только если сервер SMTP требует этого и ваша версия PHP поддерживает SSL."
 
 msgid "Mail Senders"
 msgstr "Почтовые отправители"
@@ -59,3 +59,24 @@ msgstr "Вкл."
 
 msgid "Mail senders updated redirect"
 msgstr "Таблица почтовых отправителей обновлена."
+
+msgid "New sender"
+msgstr "Новый отправитель"
+
+msgid "Email filter label"
+msgstr "Фильтр адресов"
+
+msgid "Email filter help"
+msgstr "Для ограничения использования текущего отправителя.<br>Примеры:<br>1. <code><b>@gmail.com,.org</b></code> - использовать отправителя только для почтовых адресов Gmail <i><b>*@gmail.com</b></i> и всех доменов из зоны <i><b>.org</b></i>;<br>2. <code><b>!user@examle.com,@mail.ru</b></code> - не использовать отправителя для почтового адреса <i><b>user@examle.com</b></i> и для всех адресов <i><b>*@mail.ru</b></i>."
+
+msgid "Sender deleted redirect"
+msgstr "Почтовый отправитель удален."
+
+msgid "Sender added redirect"
+msgstr "Почтовый отправитель добавлен."
+
+msgid "Sender updated redirect"
+msgstr "Почтовый отправитель обновлен."
+
+msgid "Confirm delete help"
+msgstr "Подтверждаю удаление"

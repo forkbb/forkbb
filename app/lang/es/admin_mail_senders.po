@@ -16,13 +16,13 @@ msgid "Webmaster e-mail label"
 msgstr "Correo electrónico del webmaster"
 
 msgid "Webmaster e-mail help"
-msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta. <b>Debe coincidir con la configuración SMTP (ver más abajo), si se especifica.</b>"
+msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta. <b>Debe coincidir con la configuración SMTP.</b>"
 
 msgid "SMTP address label"
 msgstr "Dirección del servidor SMTP"
 
 msgid "SMTP address help"
-msgstr "La dirección de un servidor SMTP externo para enviar correos electrónicos. Puede especificar un número de puerto personalizado si el servidor SMTP no se ejecuta en el puerto predeterminado 25 (ejemplo: smtp.gmail.com:465). Déjelo en blanco para utilizar el programa de correo local."
+msgstr "La dirección de un servidor SMTP externo para enviar correos electrónicos. Puede especificar un número de puerto personalizado si el servidor SMTP no se ejecuta en el puerto predeterminado 25 (ejemplo: smtp.gmail.com:465)."
 
 msgid "SMTP username label"
 msgstr "Nombre de usuario SMTP"
@@ -39,11 +39,11 @@ msgstr "Marca esta casilla si quieres cambiar o borrar la contraseña almacenada
 msgid "SMTP password help"
 msgstr "Contraseña para el servidor SMTP. Introduzca una contraseña sólo si el servidor SMTP la requiere."
 
-msgid "SMTP SSL label"
-msgstr "Cifrar SMTP mediante SSL"
+msgid "Security protocol label"
+msgstr "Security protocol"
 
-msgid "SMTP SSL help"
-msgstr "Cifrar la conexión al servidor SMTP mediante SSL. Sólo debe usarse si su servidor SMTP lo requiere y su versión de PHP admite SSL."
+msgid "Security protocol help"
+msgstr "Encrypt data transmission between the board and the SMTP server. Sólo debe usarse si su servidor SMTP lo requiere y su versión de PHP admite SSL."
 
 msgid "Mail Senders"
 msgstr "Email senders"
@@ -59,3 +59,24 @@ msgstr "Permitir"
 
 msgid "Mail senders updated redirect"
 msgstr "The email senders table has been updated."
+
+msgid "New sender"
+msgstr "New sender"
+
+msgid "Email filter label"
+msgstr "Email filter"
+
+msgid "Email filter help"
+msgstr "To restrict the use of the current sender.<br>Examples:<br>1. <code><b>@gmail.com,.org</b></code> — use the sender only for Gmail email addresses (<i><b>*@gmail.com</b></i>) and all domains within the <i><b>.org</b></i> zone;<br>2. <code><b>!user@examle.com,@mail.ru</b></code> — do not use the sender for the email address <i><b>user@examle.com</b></i> or for any addresses ending in <i><b>@mail.ru</b></i>."
+
+msgid "Sender deleted redirect"
+msgstr "Email sender deleted."
+
+msgid "Sender added redirect"
+msgstr "Email sender added."
+
+msgid "Sender updated redirect"
+msgstr "Email sender updated."
+
+msgid "Confirm delete help"
+msgstr "Confirm delete"

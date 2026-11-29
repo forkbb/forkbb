@@ -1149,7 +1149,12 @@
   justify-content: flex-end;
 }
 
-#forka .f-mail-senders-form .f-fbtn-new {
+#forka .f-mail-sender-form .f-btns {
+  flex-wrap: nowrap;
+}
+
+#forka .f-mail-senders-form .f-fbtn-new,
+#forka .f-mail-sender-form .f-fbtn-delete {
   width: auto;
 }
 

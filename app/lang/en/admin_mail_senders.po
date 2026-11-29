@@ -16,13 +16,13 @@ msgid "Webmaster e-mail label"
 msgstr "Webmaster email"
 
 msgid "Webmaster e-mail help"
-msgstr "This is the address that all emails sent by the board will be addressed from. <b>Must match the SMTP settings (see below), if specified.</b>"
+msgstr "This is the address that all emails sent by the board will be addressed from. <b>Must match the SMTP settings.</b>"
 
 msgid "SMTP address label"
 msgstr "SMTP server address"
 
 msgid "SMTP address help"
-msgstr "The address of an external SMTP server to send emails with. You can specify a custom port number if the SMTP server doesn't run on the default port 25 (example: smtp.gmail.com:465). Leave blank to use the local mail program."
+msgstr "The address of an external SMTP server to send emails with. You can specify a custom port number if the SMTP server doesn't run on the default port 25 (example: smtp.gmail.com:465)."
 
 msgid "SMTP username label"
 msgstr "SMTP username"
@@ -39,11 +39,11 @@ msgstr "Check this if you want to change or delete the currently stored password
 msgid "SMTP password help"
 msgstr "Password for SMTP server. Only enter a password if it is required by the SMTP server."
 
-msgid "SMTP SSL label"
-msgstr "Encrypt SMTP using SSL"
+msgid "Security protocol label"
+msgstr "Security protocol"
 
-msgid "SMTP SSL help"
-msgstr "Encrypts the connection to the SMTP server using SSL. Should only be used if your SMTP server requires it and your version of PHP supports SSL."
+msgid "Security protocol help"
+msgstr "Encrypt data transmission between the board and the SMTP server. Should only be used if your SMTP server requires it and your version of PHP supports SSL."
 
 msgid "Mail Senders"
 msgstr "Email senders"
@@ -59,3 +59,24 @@ msgstr "Allow"
 
 msgid "Mail senders updated redirect"
 msgstr "The email senders table has been updated."
+
+msgid "New sender"
+msgstr "New sender"
+
+msgid "Email filter label"
+msgstr "Email filter"
+
+msgid "Email filter help"
+msgstr "To restrict the use of the current sender.<br>Examples:<br>1. <code><b>@gmail.com,.org</b></code> — use the sender only for Gmail email addresses (<i><b>*@gmail.com</b></i>) and all domains within the <i><b>.org</b></i> zone;<br>2. <code><b>!user@examle.com,@mail.ru</b></code> — do not use the sender for the email address <i><b>user@examle.com</b></i> or for any addresses ending in <i><b>@mail.ru</b></i>."
+
+msgid "Sender deleted redirect"
+msgstr "Email sender deleted."
+
+msgid "Sender added redirect"
+msgstr "Email sender added."
+
+msgid "Sender updated redirect"
+msgstr "Email sender updated."
+
+msgid "Confirm delete help"
+msgstr "Confirm delete"
