@@ -36,7 +36,7 @@ class Mail
     protected string $response;
     protected ?array $domains = null;
 
-    public function __construct(array $servers, string $eol, protected string $pathToFile, protected Container $c) {
+    public function __construct(array $senders, string $eol, protected string $pathToFile, protected Container $c) {
 
 
         if ('' !== $host) {

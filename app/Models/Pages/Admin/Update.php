@@ -1923,7 +1923,7 @@ class Update extends Admin
     {
         $config = $this->c->config;
 
-        if (null === $config->a_email_servers) {
+        if (null === $config->a_email_senders) {
             $set = [];
 
             if (! empty($config->o_smtp_host)) {
@@ -1937,7 +1937,7 @@ class Update extends Admin
                 ];
             }
 
-            $config->a_email_servers = $set;
+            $config->a_email_senders = $set;
         }
 
         unset($config->i_email_max_recipients);
@@ -1951,8 +1951,8 @@ class Update extends Admin
         $coreConfig = new CoreConfig($this->configFile);
 
         $coreConfig->add(
-            'multiple=>AdminMailServers',
-            '\\ForkBB\\Models\\Pages\\Admin\\MailServers::class',
+            'multiple=>AdminMailSenders',
+            '\\ForkBB\\Models\\Pages\\Admin\\MailSenders::class',
             'AdminProviders'
         );
 
@@ -1962,8 +1962,8 @@ class Update extends Admin
         $coreConfig->delete('shared=>Mail=>ssl');
 
         $coreConfig->add(
-            'shared=>Mail=>servers',
-            '\'%config.a_email_servers%\'',
+            'shared=>Mail=>senders',
+            '\'%config.a_email_senders%\'',
             'class'
         );
 

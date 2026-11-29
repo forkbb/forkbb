@@ -841,8 +841,8 @@ class Options extends Admin
                 ],
                 'configure_providers' => [
                     'type'  => 'link',
-                    'value' => __('Configure mail servers'),
-                    'href'  => $this->c->Router->link('AdminMailServers'),
+                    'value' => __('Configure mail senders'),
+                    'href'  => $this->c->Router->link('AdminMailSenders'),
                 ],
                 'b_email_use_cron' => [
                     'type'    => 'radio',

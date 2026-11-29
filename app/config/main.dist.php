@@ -136,7 +136,7 @@ return [
         'Lang' => \ForkBB\Core\Lang::class,
         'Mail' => [
             'class'   => \ForkBB\Core\Mail::class,
-            'servers' => '%config.a_email_servers%'
+            'senders' => '%config.a_email_senders%'
             'eol'     => '%EOL%',
             'file'    => '%DIR_CONFIG%/domains.default.php',
         ],
@@ -435,7 +435,7 @@ return [
         'AdminStatistics'    => \ForkBB\Models\Pages\Admin\Statistics::class,
         'AdminOptions'       => \ForkBB\Models\Pages\Admin\Options::class,
         'AdminProviders'     => \ForkBB\Models\Pages\Admin\Providers::class,
-        'AdminMailServers'   => \ForkBB\Models\Pages\Admin\MailServers::class,
+        'AdminMailSenders'   => \ForkBB\Models\Pages\Admin\MailSenders::class,
         'AdminCategories'    => \ForkBB\Models\Pages\Admin\Categories::class,
         'AdminForums'        => \ForkBB\Models\Pages\Admin\Forums::class,
         'AdminGroups'        => \ForkBB\Models\Pages\Admin\Groups::class,

@@ -88,7 +88,7 @@ class Categories extends Admin
             ],
             'sets'   => [],
             'btns'   => [
-                'submit' => [
+                'save' => [
                     'type'  => 'submit',
                     'value' => __('Save changes'),
                 ],

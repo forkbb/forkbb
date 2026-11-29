@@ -1661,7 +1661,7 @@ class Install extends Admin
             'o_webmaster_email'       => $v->email,
             'b_forum_subscriptions'   => 1,
             'b_topic_subscriptions'   => 1,
-            'a_email_servers'         => \json_encode([], FORK_JSON_ENCODE),
+            'a_email_senders'         => \json_encode([], FORK_JSON_ENCODE),
             'b_email_use_cron'        => 0,
             'b_regs_allow'            => 1,
             'b_regs_verify'           => 1,

@@ -99,7 +99,7 @@ class Censoring extends Admin
                 ],
             ],
             'btns'   => [
-                'submit' => [
+                'save' => [
                     'type'  => 'submit',
                     'value' => __('Save changes'),
                 ],
