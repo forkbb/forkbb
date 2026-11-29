@@ -1931,7 +1931,7 @@ class Update extends Admin
                     'host'     => $config->o_smtp_host,
                     'user'     => $config->o_smtp_user,
                     'pass'     => $config->o_smtp_pass,
-                    'protocol' => 1 === $config->b_smtp_ssl ? 'ssl' : '',
+                    'protocol' => 1 === $config->b_smtp_ssl ? 'ssl' : 'no',
                     'filter'   => '',
                     'use'      => true,
                 ];
