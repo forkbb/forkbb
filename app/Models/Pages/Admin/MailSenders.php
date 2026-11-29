@@ -162,11 +162,13 @@ class MailSenders extends Admin
         $this->c->Lang->load('validator');
         $this->c->Lang->load('admin_mail_senders');
 
+        $senders = $this->config->a_email_senders;
+
         if ('POST' === $method) {
             $v = $this->c->Validator->reset()
                 ->addRules([
                     'token'          => 'token:AdminMailSender',
-                    'sender'         => $new ? 'required|string:trim|email' : 'absent',
+                    'sender'         => $new ? 'required|string:trim|email|not_in:' . \implode(',', \array_keys($senders)) : 'absent', // ???? , & | в адресах?
                     'host'           => 'required|string:trim|max:255',
                     'protocol'       => 'required|string|in:no,ssl,tls',
                     'user'           => 'exist|string:trim|max:255',
@@ -190,9 +192,8 @@ class MailSenders extends Admin
                 ]);
 
             if ($v->validation($_POST)) {
-                $page    = null;
-                $senders = $this->config->a_email_senders;
-                $status  = FORK_MESS_SUCC;
+                $page   = null;
+                $status = FORK_MESS_SUCC;
 
                 if (! empty($v->delete)) {
                     $page = 'AdminMailSenders';
