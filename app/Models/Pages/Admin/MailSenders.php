@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace ForkBB\Models\Pages\Admin;
 
+use ForkBB\Core\Validator;
 use ForkBB\Models\Page;
 use ForkBB\Models\Pages\Admin;
 use function \ForkBB\__;
@@ -139,6 +140,51 @@ class MailSenders extends Admin
     }
 
     /**
+     * Дополнительная обработка строки фильтра
+     */
+    public function vCheckFilter(Validator $v, string $filter): string
+    {
+        if (isset($filter[0])) {
+            $cnds = \array_filter(
+                \array_map('\\trim',
+                    \explode(',',
+                        \ltrim($filter, '!')
+                    )
+                )
+            );
+
+            if (empty($cnds)) {
+                return '';
+            }
+
+            $filter = '!' === $filter[0] ? '!' : '';
+
+            foreach ($cnds as $cnd) {
+                $p1 = \strpos($cnd, '@');
+                $p2 = \strpos($cnd, '.');
+
+                if (
+                    false !== $p1
+                    || 0 === $p2
+                ) {
+                    $filter .= $cnd;
+
+                } elseif ('localhost' === $cnd) {
+                    $filter .= '@' . $cnd;
+
+                } else {
+                    $filter .= '.' . $cnd;
+                }
+
+                $filter .= ',';
+            }
+
+        }
+
+        return \rtrim($filter, ',');
+    }
+
+    /**
      * Форма выбранного отправителя электронной почты и её обработка
      */
     public function sender(array $args, string $method): Page
@@ -166,7 +212,9 @@ class MailSenders extends Admin
 
         if ('POST' === $method) {
             $v = $this->c->Validator->reset()
-                ->addRules([
+                ->addValidators([
+                    'check_filter'    => [$this, 'vCheckFilter'],
+                ])->addRules([
                     'token'          => 'token:AdminMailSender',
                     'sender'         => $new ? 'required|string:trim|email|not_in:' . \implode(',', \array_keys($senders)) : 'absent', // ???? , & | в адресах?
                     'host'           => 'required|string:trim|max:255',
@@ -174,7 +222,7 @@ class MailSenders extends Admin
                     'user'           => 'exist|string:trim|max:255',
                     'pass'           => 'exist|string:trim|max:255',
                     'changeSmtpPass' => 'checkbox',
-                    'filter'         => 'exist|string:trim|max:255',
+                    'filter'         => 'exist|string:trim|check_filter|max:255',
                     'add'            => $new ? 'string' : 'absent',
                     'save'           => $new ? 'absent' : 'string',
                     'delete'         => $new ? 'absent' : 'string',
