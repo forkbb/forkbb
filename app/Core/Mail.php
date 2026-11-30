@@ -72,16 +72,35 @@ class Mail
                 $hp[1] = 25;
             }
 
-            $this->senders[] = [
-                'sender'   => $sender,
-                'host'     => $this->protocol[$set['protocol']] . $hp[0],
-                'port'     => (int) $hp[1],
-                'user'     => $set['user'],
-                'pass'     => $set['pass'],
-                'filter'   => $set['filter'],
-                'timeout' => 15,
+            $filter = null;
 
-            ]
+            if (isset($set['filter'][0])) {
+                $sign = '!' !== $set['filter'][0];
+                $cnds = \array_filter(
+                    \array_map('\\trim',
+                        \explode(',',
+                            \ltrim($set['filter'], '!')
+                        )
+                    )
+                );
+
+                if (! empty($ends)) {
+                    $filter = [
+                        'sign' => $sign,
+                        'cnds' => $cnds,
+                    ];
+                }
+            }
+
+            $this->senders[] = [
+                'sender'  => $sender,
+                'host'    => $this->protocol[$set['protocol']] . $hp[0],
+                'port'    => (int) $hp[1],
+                'user'    => $set['user'],
+                'pass'    => $set['pass'],
+                'filter'  => $filter,
+                'timeout' => 15,
+            ];
         }
 
         if (empty($this->senders)) {
