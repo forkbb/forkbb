@@ -148,6 +148,7 @@ class Forums extends Admin
             'btns'   => [
                 'new' => [
                     'type'  => 'btn',
+                    'class' => 'f-fbtn-new',
                     'value' => __('New forum'),
                     'href'  => $this->c->Router->link('AdminForumsNew'),
                 ],
@@ -459,8 +460,8 @@ class Forums extends Admin
         if ($forum->id > 0) {
             $form['btns']['reset'] = [
                 'type'  => 'submit',
+                'class' => ['f-opacity', 'f-fbtn-reset'],
                 'value' => __('Revert to default'),
-                'class' => ['f-opacity'],
             ];
         }
 

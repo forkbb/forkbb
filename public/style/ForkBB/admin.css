@@ -352,12 +352,12 @@
 }
 
 #forka .f-editforums-form .f-btns,
-#forka .f-editforum-form .f-btns{
+#forka .f-editforum-form .f-btns {
   justify-content: flex-end;
 }
 
-#forka .f-editforums-form .f-fbtn[data-name="new"],
-#forka .f-editforum-form .f-fbtn[name="reset"] {
+#forka .f-editforums-form .f-fbtn-new,
+#forka .f-editforum-form .f-fbtn-reset {
   width: auto;
 }
 
