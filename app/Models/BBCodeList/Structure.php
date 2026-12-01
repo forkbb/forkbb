@@ -423,6 +423,7 @@ class Structure extends Model
                         ) {
                             return $result;
                         }
+
                     } catch (Throwable $e) {
                         return $result;
                     }
@@ -438,6 +439,7 @@ class Structure extends Model
                         ) {
                             return $result;
                         }
+
                     } catch (Throwable $e) {
                         return $result;
                     }
@@ -471,6 +473,7 @@ class Structure extends Model
                     ) {
                         return $result;
                     }
+
                 } catch (Throwable $e) {
                     return $result;
                 }
@@ -486,6 +489,7 @@ class Structure extends Model
                     ) {
                         return $result;
                     }
+
                 } catch (Throwable $e) {
                     return $result;
                 }
@@ -583,6 +587,7 @@ class Structure extends Model
 
                 return "{$message}: [$line]";
             }
+
         } catch (Throwable $e) {
             return "{$e->getMessage()}: [{$e->getLine()}]";
         }

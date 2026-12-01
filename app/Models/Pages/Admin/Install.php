@@ -573,6 +573,7 @@ class Install extends Admin
         // подключение к БД
         try {
             $stat = $this->c->DB->statistics();
+
         } catch (PDOException $e) {
             $v->addError($e->getMessage());
 

@@ -129,6 +129,7 @@ class Logs extends Admin
                 ) {
                     return $this->c->Redirect->page('AdminLogs')->message('Log deleted redirect', FORK_MESS_SUCC);
                 }
+
             } catch (Throwable $e) {
                 $this->c->Log->error('Delete log: failed', [
                     'exception' => $e,

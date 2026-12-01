@@ -36,6 +36,7 @@ class ImagickDriver extends DefaultDriver
                 $imagick->readImageBlob($data);
 
                 return $imagick;
+
             } catch (Exception $e) {
             }
         }
@@ -54,6 +55,7 @@ class ImagickDriver extends DefaultDriver
         } else {
             try {
                 return new Imagick(\realpath($path));
+
             } catch (Exception $e) {
                 return false;
             }
@@ -81,6 +83,7 @@ class ImagickDriver extends DefaultDriver
             }
 
             return $imagick->writeImages($path, true);
+
         } catch (Exception $e) {
             return false;
         }
@@ -123,6 +126,7 @@ class ImagickDriver extends DefaultDriver
 
                 return $imagick;
             }
+
         } catch (Exception $e) {
             throw new FileException($e->getMessage());
         }

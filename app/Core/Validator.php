@@ -154,6 +154,7 @@ class Validator
                 if (empty($this->validators[$name])) {
                     try {
                         $validator = $this->c->{"VL{$name}"};
+
                     } catch (Exception $e) {
                         $validator = null;
                     }

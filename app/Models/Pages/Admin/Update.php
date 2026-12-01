@@ -178,6 +178,7 @@ class Update extends Admin
                 if (null === $e) {
                     try {
                         $coreConfig = new CoreConfig($this->configFile);
+
                     } catch (ForkException $excp) {
                         $e = $excp->getMessage();
                     }
@@ -394,6 +395,7 @@ class Update extends Admin
             }
 
             return $this->c->Redirect->page('Index')->message('Successfully updated', FORK_MESS_SUCC);
+
         } catch (ForkException $excp) {
             return $this->c->Message->message($excp->getMessage(), true, 503);
         }

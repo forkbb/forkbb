@@ -248,6 +248,7 @@ class ErrorHandler
 
                 $useErrLog = false;
             }
+
         } catch (Throwable $e) {
             \error_log($this->message([
                 'type'      => 0,

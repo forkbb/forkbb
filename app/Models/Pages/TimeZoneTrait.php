@@ -49,6 +49,7 @@ trait TimeZoneTrait
                     }
 
                     $options[] = [$zone, \trim($value)];
+
                 } catch (IntlException $e) {
                 }
             }
