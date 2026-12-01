@@ -137,6 +137,7 @@ class BBCode extends Parser
             'btns'   => [
                 'new' => [
                     'type'  => 'btn',
+                    'class' => 'f-fbtn-new',
                     'value' => __('New BBCode'),
                     'href'  => $this->c->Router->link('AdminBBCodeNew'),
                 ],
@@ -505,8 +506,8 @@ class BBCode extends Parser
             'sets' => [],
             'btns'   => [
                 'reset' => [
-                    'class' => ['f-opacity'],
                     'type'  => 'btn',
+                    'class' => ['f-opacity', 'f-fbtn-reset'],
                     'value' => __('Default structure'),
                     'href'  => $this->c->Router->link(
                         'AdminBBCodeDefault',

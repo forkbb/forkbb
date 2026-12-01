@@ -792,8 +792,8 @@
   justify-content: flex-end;
 }
 
-#forka .f-bbcode-form .f-fbtn[data-name="new"],
-#forka .f-editbbcode-form .f-fbtn[data-name="reset"],
+#forka .f-bbcode-form .f-fbtn-new,
+#forka .f-editbbcode-form .f-fbtn-reset,
 #forka .f-deletebbcode-form .f-fbtn {
   width: auto;
 }
