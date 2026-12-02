@@ -344,7 +344,7 @@ class Register extends Page
 
             $tplData = [
                 'fRootLink' => $this->fRootLink,
-                'fMailer'   => __(['Mailer', $this->config->o_board_title]),
+                'fMailer'   => $this->config->o_board_title,
                 'username'  => $user->username,
                 'userLink'  => $user->link,
             ];
@@ -355,9 +355,9 @@ class Register extends Page
                     ->setFolder($this->c->DIR_LANG)
                     ->setLanguage($this->config->o_default_lang)
                     ->setTo($this->config->o_mailing_list)
-                    ->setFrom($this->config->o_webmaster_email, $tplData['fMailer'])
                     ->setTpl('new_user.tpl', $tplData)
                     ->send(8);
+
             } catch (MailException $e) {
                 $this->c->Log->error('Registration: notification to admins, MailException', [
                     'exception' => $e,
@@ -386,7 +386,7 @@ class Register extends Page
             $tplData = [
                 'fTitle'    => $this->config->o_board_title,
                 'fRootLink' => $this->fRootLink,
-                'fMailer'   => __(['Mailer', $this->config->o_board_title]),
+                'fMailer'   => $this->config->o_board_title,
                 'username'  => $user->username,
                 'link'      => $link,
             ];
@@ -398,9 +398,9 @@ class Register extends Page
                     ->setFolder($this->c->DIR_LANG)
                     ->setLanguage($this->user->language)
                     ->setTo($email)
-                    ->setFrom($this->config->o_webmaster_email, $tplData['fMailer'])
                     ->setTpl('welcome.tpl', $tplData)
                     ->send(9);
+
             } catch (MailException $e) {
                 $this->c->Log->error('Registration: MailException', [
                     'user'      => $user->fLog(),
@@ -455,7 +455,7 @@ class Register extends Page
 
             $tplData = [
                 'fRootLink' => $this->fRootLink,
-                'fMailer'   => __(['Mailer', $this->config->o_board_title]),
+                'fMailer'   => $this->config->o_board_title,
                 'username'  => $v->username,
                 'email'     => $v->email,
                 'ip'        => $this->user->ip,
@@ -468,9 +468,9 @@ class Register extends Page
                     ->setFolder($this->c->DIR_LANG)
                     ->setLanguage($this->config->o_default_lang)
                     ->setTo($this->config->o_mailing_list)
-                    ->setFrom($this->config->o_webmaster_email, $tplData['fMailer'])
                     ->setTpl('dupe_email_register.tpl', $tplData)
                     ->send(8);
+
             } catch (MailException $e) {
                 $this->c->Log->error('Registration: notification to admins, MailException', [
                     'exception' => $e,

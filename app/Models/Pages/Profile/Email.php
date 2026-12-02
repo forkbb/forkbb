@@ -141,7 +141,7 @@ class Email extends Profile
                         );
                         $tplData = [
                             'fRootLink' => $this->fRootLink,
-                            'fMailer'   => __(['Mailer', $this->config->o_board_title]),
+                            'fMailer'   => $this->config->o_board_title,
                             'username'  => $this->curUser->username,
                             'link'      => $link,
                         ];
@@ -153,9 +153,9 @@ class Email extends Profile
                                 ->setFolder($this->c->DIR_LANG)
                                 ->setLanguage($this->curUser->language)
                                 ->setTo($v->new_email, $this->curUser->username)
-                                ->setFrom($this->config->o_webmaster_email, $tplData['fMailer'])
                                 ->setTpl('activate_email.tpl', $tplData)
                                 ->send(9);
+
                         } catch (MailException $e) {
                             $isSent = false;
 

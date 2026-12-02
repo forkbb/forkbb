@@ -122,7 +122,7 @@ class Send extends Method
                         'topicLink'       => $topic->link,
                         'unsubscribeLink' => $forum->link,
                         'button'          => __('Unsubscribe'),
-                        'fMailer'         => __(['Mailer', $this->c->config->o_board_title]),
+                        'fMailer'         => $this->c->config->o_board_title,
                     ];
 
                 } else {
@@ -133,7 +133,7 @@ class Send extends Method
                         'postLink'        => $post->link,
                         'unsubscribeLink' => $topic->link,
                         'button'          => __('Unsubscribe'),
-                        'fMailer'         => __(['Mailer', $this->c->config->o_board_title]),
+                        'fMailer'         => $this->c->config->o_board_title,
                     ];
                 }
 
@@ -142,7 +142,6 @@ class Send extends Method
                         ->reset()
                         ->setFolder($this->c->DIR_LANG)
                         ->setLanguage($lang)
-                        ->setFrom($this->c->config->o_webmaster_email, $tplData['fMailer'])
                         ->setTpl($tplNameShort, $tplData);
 
                     foreach ($dataLang['short'] as $email => $name) {
@@ -160,7 +159,6 @@ class Send extends Method
                         ->reset()
                         ->setFolder($this->c->DIR_LANG)
                         ->setLanguage($lang)
-                        ->setFrom($this->c->config->o_webmaster_email, $tplData['fMailer'])
                         ->setTpl($tplNameFull, $tplData);
 
                     foreach ($dataLang['full'] as $email => $name) {

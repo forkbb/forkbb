@@ -74,6 +74,7 @@ class Report extends Page
                     case 1:
                         try {
                             $result = $this->sendReport($report);
+
                         } catch (MailException $e) {
                             $result = false;
 
@@ -167,7 +168,7 @@ class Report extends Page
     protected function sendReport(ReportModel $report): bool
     {
         $tplData = [
-            'fMailer'      => __(['Mailer', $this->config->o_board_title]),
+            'fMailer'      => $this->config->o_board_title,
             'username'     => $report->author->username,
             'postLink'     => $this->c->Router->link(
                 'ViewPost',
@@ -185,7 +186,6 @@ class Report extends Page
             ->setFolder($this->c->DIR_LANG)
             ->setLanguage($this->config->o_default_lang) // ????
             ->setTo($this->config->o_mailing_list)
-            ->setFrom($this->config->o_webmaster_email, $tplData['fMailer'])
             ->setTpl('new_report.tpl', $tplData)
             ->send(7);
     }

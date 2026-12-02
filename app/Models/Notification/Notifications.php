@@ -256,7 +256,7 @@ class Notifications extends Model
                 $this->c->Lang->load('common', $user->language);
 
                 $tplData = [
-                    'fMailer'  => __(['Mailer', $this->c->config->o_board_title]),
+                    'fMailer'  => $this->c->config->o_board_title,
                     'title'    => __($notification->title()),
                     'text'     => $this->c->Parser->parseMessage(__($notification->text()), true),
                     'userLink' => $user->link,
@@ -269,7 +269,6 @@ class Notifications extends Model
                     ->setFolder($this->c->DIR_LANG)
                     ->setLanguage($user->language)
                     ->setTo($user->email, $user->username)
-                    ->setFrom($this->c->config->o_webmaster_email, $tplData['fMailer'])
                     ->setTpl('notification.tpl', $tplData)
                     ->send();
 

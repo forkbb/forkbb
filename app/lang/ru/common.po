@@ -204,9 +204,6 @@ msgstr "картинка"
 msgid "%s wrote"
 msgstr "<span translate="no">%s</span> пишет:"
 
-msgid "Mailer"
-msgstr "%s"
-
 msgid "Previous"
 msgstr "Назад"
 

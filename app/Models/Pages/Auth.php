@@ -324,7 +324,7 @@ class Auth extends Page
                     );
                     $tplData = [
                         'fRootLink' => $this->fRootLink,
-                        'fMailer'   => __(['Mailer', $this->config->o_board_title]),
+                        'fMailer'   => $this->config->o_board_title,
                         'username'  => $tmpUser->username,
                         'link'      => $link,
                     ];
@@ -336,9 +336,9 @@ class Auth extends Page
                             ->setFolder($this->c->DIR_LANG)
                             ->setLanguage($tmpUser->language)
                             ->setTo($tmpUser->email, $tmpUser->username)
-                            ->setFrom($this->config->o_webmaster_email, $tplData['fMailer'])
                             ->setTpl('passphrase_reset.tpl', $tplData)
                             ->send(9);
+
                     } catch (MailException $e) {
                         $this->c->Log->error('Passphrase reset: email form, MailException', [
                             'exception' => $e,

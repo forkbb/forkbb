@@ -95,6 +95,7 @@ class Email extends Page
 
                         return $this->c->Redirect->url($v->redirect)->message('Email sent redirect', FORK_MESS_SUCC);
                     }
+
                 } catch (MailException $e) {
                     $this->c->Log->error('Email send: MailException', [
                         'user'      => $this->user->fLog(),
@@ -186,7 +187,7 @@ class Email extends Page
     {
         $tplData = [
             'fTitle'      => $this->config->o_board_title,
-            'fMailer'     => __(['Mailer', $this->config->o_board_title]),
+            'fMailer'     => $this->config->o_board_title,
             'username'    => $this->curUser->username,
             'sender'      => $this->user->username,
             'mailSubject' => $data['subject'],
@@ -199,7 +200,6 @@ class Email extends Page
             ->setFolder($this->c->DIR_LANG)
             ->setLanguage($this->curUser->language)
             ->setTo($this->curUser->email)
-            ->setFrom($this->config->o_webmaster_email, $tplData['fMailer'])
             ->setReplyTo($this->user->email, $this->user->username)
             ->setTpl('form_email.tpl', $tplData)
             ->send();

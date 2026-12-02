@@ -14,7 +14,7 @@ use ForkBB\Core\Container;
 use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Core\Exceptions\SmtpException;
 use SensitiveParameter;
-use function \ForkBB\e;
+use function \ForkBB\{e,__};
 
 class Mail
 {
@@ -248,16 +248,19 @@ class Mail
     /**
      * Задает заголовок From
      */
-    public function setFrom(string $email, string $name = ''): Mail
+    protected function setFrom(string $email, string $name = ''): bool
     {
         $email = $this->valid($email, false, true);
 
-        if (false !== $email) {
+        if (false === $email) {
+            return false;
+
+        } else {
             $this->from            = $email;
             $this->headers['From'] = $this->formatAddress($email, $name);
-        }
 
-        return $this;
+            return true;
+        }
     }
 
     /**
@@ -413,7 +416,6 @@ class Mail
             true === FORK_CLI
             && ! empty($data)
         ) {
-            $this->from          = $data['from'];
             $this->to            = $data['to'];
             $this->headers       = $data['headers'];
             $this->message       = $data['message'];
@@ -422,10 +424,6 @@ class Mail
 
         if (empty($this->to)) {
             throw new MailException('No recipient for the email.');
-        }
-
-        if (empty($this->headers['From'])) {
-            throw new MailException('No sender for the email.');
         }
 
         if (! isset($this->headers['Subject'])) {
@@ -443,7 +441,6 @@ class Mail
             && 1 === $this->c->config->b_email_use_cron
         ) {
             $data = [
-                'from'    => $this->from,
                 'to'      => $this->to,
                 'headers' => $this->headers,
                 'message' => $this->message,
@@ -470,6 +467,10 @@ class Mail
      */
     protected function mail(): bool
     {
+        if (! $this->setFrom($this->c->config->o_webmaster_email, $this->c->config->o_board_title)) {
+            throw new MailException("Bad sender for mail(): {$this->c->config->o_webmaster_email}");
+        }
+
         $subject = $this->headers['Subject'];
         $headers = $this->headers;
 
@@ -530,6 +531,17 @@ class Mail
      */
     protected function smtp(): bool
     {
+
+
+
+
+        if (empty($this->headers['From'])) {
+            throw new MailException('No sender for the email.');
+        }
+
+
+
+
         // подлючение
         if (! \is_resource($this->connect)) {
             $level   = $this->c->ErrorHandler->logOnly(\E_WARNING);

@@ -202,9 +202,6 @@ msgstr "image"
 msgid "%s wrote"
 msgstr "<span translate="no">%s</span> à écrit:"
 
-msgid "Mailer"
-msgstr "%s"
-
 msgid "Previous"
 msgstr "Précédent"
 
