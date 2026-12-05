@@ -7248,7 +7248,7 @@
 				data.html = data.html.replace(/<(h[1-6])([^>]*)>(.+?)<\/\1>/gis, function (match, p1, p2, p3) {
 					return "<" + p1 + p2.replace(/(style=")([^"<>]+)/gis, function (match, p4, p5) {
 						return p4 + p5.replace(/font-size:\s*[^\s;]+;?/gis, "");
-					}) + ">" + p3.replace(/<a(?:\s.*?)>/gis, "").replace(/<\/a>/gi, "").replace(/(<\w+\s+[^<>]*?style=")([^"<>]+)/gis, function (match, p4, p5) {
+					}) + ">" + p3.replace(/<a(?:\s.*?)>/gis, "").replace(/<\/a>/gis, "").replace(/(<\w+\s+[^<>]*?style=")([^"<>]+)/gis, function (match, p4, p5) {
 						return p4 + p5.replace(/font-size:\s*[^\s;]+;?/gis, "");
 					}) + "</" + p1 + ">";
 				});
