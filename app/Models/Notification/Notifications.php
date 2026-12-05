@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace ForkBB\Models\Notification;
 
+use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Models\Model;
 use ForkBB\Models\Forum\Forum;
 use ForkBB\Models\Notification\Notification;
@@ -56,24 +57,16 @@ class Notifications extends Model
      */
     public function notifyAboutSubscription(Post $post, bool $newTopic, array $nUsers): void
     {
-        try {
-            foreach ($nUsers as $user) {
-                $notification = new NotificationAboutSubscription($this->c);
+        foreach ($nUsers as $user) {
+            $notification = new NotificationAboutSubscription($this->c);
 
-                if (true === $notification->init([
-                    'user' => $user,
-                    'post' => $post,
-                    'new'  => $newTopic,
-                ])) {
-                    $this->add($notification);
-                }
+            if (true === $notification->init([
+                'user' => $user,
+                'post' => $post,
+                'new'  => $newTopic,
+            ])) {
+                $this->add($notification);
             }
-
-        } catch (MailException $e) {
-            $this->c->Log->error('Notifications: notifyAboutSubscription, MailException', [
-                'exception' => $e,
-                'headers'   => false,
-            ]);
         }
     }
 
@@ -260,7 +253,6 @@ class Notifications extends Model
                     'title'    => __($notification->title()),
                     'text'     => $this->c->Parser->parseMessage(__($notification->text()), true),
                     'userLink' => $user->link,
-
                 ];
 
                 $this->c->Mail
