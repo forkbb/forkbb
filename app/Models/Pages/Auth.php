@@ -299,7 +299,7 @@ class Auth extends Page
 
             if ($isValid) {
                 $tmpUser = $this->c->users->create();
-                $isSent  = false;
+                $sent    = false;
 
                 $v = $v->reset()
                     ->addRules([
@@ -330,7 +330,7 @@ class Auth extends Page
                     ];
 
                     try {
-                        $isSent = $this->c->Mail
+                        $sent = $this->c->Mail
                             ->reset()
                             ->setMaxRecipients(1)
                             ->setFolder($this->c->DIR_LANG)
@@ -346,7 +346,7 @@ class Auth extends Page
                         ]);
                     }
 
-                    if ($isSent) {
+                    if ($sent) {
                         $tmpUser->activate_string = $key;
                         $tmpUser->last_email_sent = \time();
 
@@ -356,7 +356,7 @@ class Auth extends Page
                     }
                 }
 
-                if (! $isSent) {
+                if (! $sent) {
                     $context['errors'] = $v->getErrorsWithoutType();
 
                     $this->c->Log->warning('Passphrase reset: email form, fail', $context);

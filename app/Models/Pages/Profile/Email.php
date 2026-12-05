@@ -58,8 +58,8 @@ class Email extends Profile
         $this->c->Lang->load('validator');
 
         if ('POST' === $method) {
-            $isSent = null;
-            $key    = null;
+            $sent = null;
+            $key  = null;
 
             $v = $this->c->Validator->reset()
                 ->addValidators([
@@ -147,7 +147,7 @@ class Email extends Profile
                         ];
 
                         try {
-                            $isSent = $this->c->Mail
+                            $sent = $this->c->Mail
                                 ->reset()
                                 ->setMaxRecipients(1)
                                 ->setFolder($this->c->DIR_LANG)
@@ -157,7 +157,7 @@ class Email extends Profile
                                 ->send(9);
 
                         } catch (MailException $e) {
-                            $isSent = false;
+                            $sent = false;
 
                             $this->c->Log->error('Email activation: MailException', [
                                 'exception' => $e,
@@ -168,11 +168,11 @@ class Email extends Profile
 
                 } elseif (! $this->user->isAdmin) {
                     // обманка
-                    $isSent = true;
+                    $sent = true;
                 }
 
-                if (null !== $isSent) {
-                    if ($isSent) {
+                if (null !== $sent) {
+                    if ($sent) {
                         if (\is_string($key)) {
                             $this->curUser->activate_string = $key;
                         }

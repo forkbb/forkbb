@@ -392,7 +392,7 @@ class Register extends Page
             ];
 
             try {
-                $isSent = $this->c->Mail
+                $sent = $this->c->Mail
                     ->reset()
                     ->setMaxRecipients(1)
                     ->setFolder($this->c->DIR_LANG)
@@ -408,11 +408,11 @@ class Register extends Page
                     'headers'   => false,
                 ]);
 
-                $isSent = false;
+                $sent = false;
             }
 
             // письмо активации аккаунта отправлено
-            if ($isSent) {
+            if ($sent) {
                 return $this->c->Message->message(['Reg email', $this->config->o_admin_email], false, 200);
 
             // форма сброса пароля
@@ -487,7 +487,7 @@ class Register extends Page
             ! $this->useOAuth
             && 1 === $this->config->b_regs_verify
         ) {
-            $isSent = true;
+            $sent = true;
 
             // отправка письма на сброс кодовой фразы
             if (\time() - $userInDB->last_email_sent >= $this->c->FLOOD_INTERVAL) {
@@ -495,7 +495,7 @@ class Register extends Page
             }
 
             // письмо активации аккаунта отправлено
-            if ($isSent) {
+            if ($sent) {
                 return $this->c->Message->message(['Reg email', $this->config->o_admin_email], false, 200);
 
             // форма сброса пароля
