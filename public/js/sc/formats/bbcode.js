@@ -1075,7 +1075,12 @@
 			},
 			isInline: false,
 			allowedChildren: ['#', 'b', 'i', 'u', 's', 'color', 'background', 'font', 'sub', 'sup'],
-			format: '[h' + n + ']{0}[/h' + n + ']',
+			//format: '[h' + n + ']{0}[/h' + n + ']',
+			format: function (element, content) {
+				content = content.replace(/\[url=.*?\]/gis, "").replace(/\[\/url\]/gis, "")
+
+				return '[h' + n + ']' + content + '[/h' + n + ']';
+			},
 			html: '<h' + n + '>{0}</h' + n + '>'
 		};
 
