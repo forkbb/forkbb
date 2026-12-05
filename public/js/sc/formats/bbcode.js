@@ -308,7 +308,12 @@
 				// 401 is for FF 3.5
 				'font-weight': ['bold', 'bolder', '401', '700', '800', '900']
 			},
-			format: '[b]{0}[/b]',
+//			format: '[b]{0}[/b]',
+			format: function (element, content) {
+				content = content.replace(/\[b\]/gis, "").replace(/\[\/b\]/gis, "");
+
+				return '[b]' + content + '[/b]';
+			},
 			html: '<strong>{0}</strong>'
 		},
 		// END_COMMAND
@@ -322,7 +327,12 @@
 			styles: {
 				'font-style': ['italic', 'oblique']
 			},
-			format: '[i]{0}[/i]',
+//			format: '[i]{0}[/i]',
+			format: function (element, content) {
+				content = content.replace(/\[i\]/gis, "").replace(/\[\/i\]/gis, "");
+
+				return '[i]' + content + '[/i]';
+			},
 			html: '<em>{0}</em>'
 		},
 		// END_COMMAND
@@ -335,7 +345,12 @@
 			styles: {
 				'text-decoration': ['underline']
 			},
-			format: '[u]{0}[/u]',
+//			format: '[u]{0}[/u]',
+			format: function (element, content) {
+				content = content.replace(/\[u\]/gis, "").replace(/\[\/u\]/gis, "");
+
+				return '[u]' + content + '[/u]';
+			},
 			html: '<u>{0}</u>'
 		},
 		// END_COMMAND
@@ -349,7 +364,12 @@
 			styles: {
 				'text-decoration': ['line-through']
 			},
-			format: '[s]{0}[/s]',
+//			format: '[s]{0}[/s]',
+			format: function (element, content) {
+				content = content.replace(/\[s\]/gis, "").replace(/\[\/s\]/gis, "");
+
+				return '[s]' + content + '[/s]';
+			},
 			html: '<s>{0}</s>'
 		},
 		// END_COMMAND
@@ -1077,7 +1097,7 @@
 			allowedChildren: ['#', 'b', 'i', 'u', 's', 'color', 'background', 'font', 'sub', 'sup'],
 			//format: '[h' + n + ']{0}[/h' + n + ']',
 			format: function (element, content) {
-				content = content.replace(/\[url=.*?\]/gis, "").replace(/\[\/url\]/gis, "")
+				content = content.replace(/\[url=.*?\]/gis, "").replace(/\[\/url\]/gis, "");
 
 				return '[h' + n + ']' + content + '[/h' + n + ']';
 			},
