@@ -1074,7 +1074,7 @@
 				}
 			},
 			isInline: false,
-			/*allowedChildren: ['#'],*/
+			allowedChildren: ['#', 'b', 'i', 'u', 's', 'color', 'background', 'font', 'sub', 'sup'],
 			format: '[h' + n + ']{0}[/h' + n + ']',
 			html: '<h' + n + '>{0}</h' + n + '>'
 		};
