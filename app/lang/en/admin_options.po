@@ -565,4 +565,4 @@ msgid "Cron for telebot help"
 msgstr "<b>ATTENTION!!!</b> Before turning on, add the task to your task planner (cron or analog), which will run &apos;<code>php cli.php send_telegram</code>&apos; every minute."
 
 msgid "Configure mail senders"
-msgstr "Configure email senders"
+msgstr "Configure email senders (SMTP)"

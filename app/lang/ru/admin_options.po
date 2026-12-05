@@ -565,4 +565,4 @@ msgid "Cron for telebot help"
 msgstr "<b>ВНИМАНИЕ!!!</b> Прежде чем включать, добавьте задание в ваш планировщик заданий (cron или аналог), которое будет запускать &apos;<code>php app/cli.php send_telegram</code>&apos; каждую минуту."
 
 msgid "Configure mail senders"
-msgstr "Настроить отправителей почты"
+msgstr "Настроить отправителей почты (SMTP)"
