@@ -246,7 +246,7 @@ class Mail
     }
 
     /**
-     * Возвращает список получателей
+     * Возвращает заголовок To (список получателей)
      */
     public function getTo(): array
     {
@@ -480,8 +480,9 @@ class Mail
             throw new MailException("Bad sender for mail(): {$this->c->config->o_webmaster_email}");
         }
 
-        $headers = $this->headers;
-        $subject = $headers['Subject'];
+        $received = [];
+        $headers  = $this->headers;
+        $subject  = $headers['Subject'];
 
         unset($headers['Subject']);
 
@@ -489,12 +490,14 @@ class Mail
             1 === \count($this->to)
             || $this->maxRecipients <= 1
         ) {
-            foreach ($this->to as $to => $name) {
-                $to     = $this->formatAddress($to, $name);
-                $result = \mail($to, $subject, $this->message, $headers);
+            foreach ($this->to as $email => $name) {
+                $result = \mail($this->formatAddress($email, $name), $subject, $this->message, $headers);
 
-                if (true !== $result) {
-                    return false;
+                if (true === $result) {
+                    $received[$email] = $email;
+
+                } else {
+                    break;
                 }
             }
 
@@ -503,8 +506,11 @@ class Mail
             $arrArrBcc = \array_chunk($this->to, $this->maxRecipients, true);
 
             foreach ($arrArrBcc as $arrBcc) {
+                $tmpReceived = [];
+
                 foreach ($arrBcc as $email => &$name) {
-                    $name = $this->formatAddress($email, $name);
+                    $name                = $this->formatAddress($email, $name);
+                    $tmpReceived[$email] = $email;
                 }
 
                 unset($name);
@@ -512,13 +518,18 @@ class Mail
                 $headers['Bcc'] = \implode(', ', $arrBcc);
                 $result         = \mail($to, $subject, $this->message, $headers);
 
-                if (true !== $result) {
-                    return false;
+                if (true === $result) {
+                    $received = \array_merge($received, $tmpReceived);
+
+                } else {
+                    break;
                 }
             }
         }
 
-        return true;
+        $this->to = \array_diff_key($this->to, $received);
+
+        return true === $result;
     }
 
     /**
