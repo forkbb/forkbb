@@ -256,7 +256,7 @@ msgid "Webmaster e-mail label"
 msgstr "Correo electrónico del webmaster"
 
 msgid "Webmaster e-mail help"
-msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta."
+msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta. Must match the settings of the local mail server used to send email via the mail() function in PHP."
 
 msgid "Forum subscriptions label"
 msgstr "Suscripciones al foro"

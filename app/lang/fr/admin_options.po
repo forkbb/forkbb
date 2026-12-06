@@ -256,7 +256,7 @@ msgid "Webmaster e-mail label"
 msgstr "Email du webmaster"
 
 msgid "Webmaster e-mail help"
-msgstr "Ceci est l’adresse de la part de qui tous les emails envoyés par ce forum seront adressés."
+msgstr "Ceci est l’adresse de la part de qui tous les emails envoyés par ce forum seront adressés. Must match the settings of the local mail server used to send email via the mail() function in PHP."
 
 msgid "Forum subscriptions label"
 msgstr "Abonnements au forum"

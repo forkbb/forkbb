@@ -256,7 +256,7 @@ msgid "Webmaster e-mail label"
 msgstr "站长邮箱"
 
 msgid "Webmaster e-mail help"
-msgstr "论坛发送的所有邮件将使用此地址作为发件人。"
+msgstr "论坛发送的所有邮件将使用此地址作为发件人。Must match the settings of the local mail server used to send email via the mail() function in PHP."
 
 msgid "Forum subscriptions label"
 msgstr "版块订阅"
