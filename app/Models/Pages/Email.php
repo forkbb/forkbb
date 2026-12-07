@@ -102,6 +102,17 @@ class Email extends Page
                         'exception' => $e,
                         'headers'   => false,
                     ]);
+
+                } finally {
+                    $smtpErrors = $this->c->Mail->getErrors();
+
+                    if (! empty($smtpErrors)) {
+                        $this->c->Log->debug('Email send: SMTP errors & logs', [
+                            'errors'  => $smtpErrors,
+                            'logs'    => $this->c->Mail->getLogs(true),
+                            'headers' => false,
+                        ]);
+                    }
                 }
 
                 return $this->c->Message->message('When sending email there was an error', FORK_MESS_ERR);

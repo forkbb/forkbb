@@ -363,6 +363,17 @@ class Register extends Page
                     'exception' => $e,
                     'headers'   => false,
                 ]);
+
+            } finally {
+                $smtpErrors = $this->c->Mail->getErrors();
+
+                if (! empty($smtpErrors)) {
+                    $this->c->Log->debug('Registration: notification to admins, SMTP errors & logs', [
+                        'errors'  => $smtpErrors,
+                        'logs'    => $this->c->Mail->getLogs(true),
+                        'headers' => false,
+                    ]);
+                }
             }
         }
 
@@ -409,6 +420,17 @@ class Register extends Page
                 ]);
 
                 $sent = false;
+
+            } finally {
+                $smtpErrors = $this->c->Mail->getErrors();
+
+                if (! empty($smtpErrors)) {
+                    $this->c->Log->debug('Registration: SMTP errors & logs', [
+                        'errors'  => $smtpErrors,
+                        'logs'    => $this->c->Mail->getLogs(true),
+                        'headers' => false,
+                    ]);
+                }
             }
 
             // письмо активации аккаунта отправлено
@@ -476,6 +498,17 @@ class Register extends Page
                     'exception' => $e,
                     'headers'   => false,
                 ]);
+
+            } finally {
+                $smtpErrors = $this->c->Mail->getErrors();
+
+                if (! empty($smtpErrors)) {
+                    $this->c->Log->debug('Registration: notification to admins, SMTP errors & logs', [
+                        'errors'  => $smtpErrors,
+                        'logs'    => $this->c->Mail->getLogs(true),
+                        'headers' => false,
+                    ]);
+                }
             }
         }
 

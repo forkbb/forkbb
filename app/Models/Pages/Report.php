@@ -83,6 +83,17 @@ class Report extends Page
                                 'exception' => $e,
                                 'headers'   => false,
                             ]);
+
+                        } finally {
+                            $smtpErrors = $this->c->Mail->getErrors();
+
+                            if (! empty($smtpErrors)) {
+                                $this->c->Log->debug('Report: SMTP errors & logs', [
+                                    'errors'  => $smtpErrors,
+                                    'logs'    => $this->c->Mail->getLogs(true),
+                                    'headers' => false,
+                                ]);
+                            }
                         }
 
                         break;

@@ -269,6 +269,17 @@ class Notifications extends Model
                     'exception' => $e,
                     'headers'   => false,
                 ]);
+
+            } finally {
+                $smtpErrors = $this->c->Mail->getErrors();
+
+                if (! empty($smtpErrors)) {
+                    $this->c->Log->debug('Notification: SMTP errors & logs', [
+                        'errors'  => $smtpErrors,
+                        'logs'    => $this->c->Mail->getLogs(true),
+                        'headers' => false,
+                    ]);
+                }
             }
 
             $this->c->Lang->load('common', $this->c->user->language);

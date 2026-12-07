@@ -176,6 +176,17 @@ class Send extends Method
                 'exception' => $e,
                 'headers'   => false,
             ]);
+
+        } finally {
+            $smtpErrors = $this->c->Mail->getErrors();
+
+            if (! empty($smtpErrors)) {
+                $this->c->Log->debug('Subscription: SMTP errors & logs', [
+                    'errors'  => $smtpErrors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
+                ]);
+            }
         }
     }
 }

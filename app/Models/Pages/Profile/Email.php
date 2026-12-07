@@ -163,6 +163,17 @@ class Email extends Profile
                                 'exception' => $e,
                                 'headers'   => false,
                             ]);
+
+                        } finally {
+                            $smtpErrors = $this->c->Mail->getErrors();
+
+                            if (! empty($smtpErrors)) {
+                                $this->c->Log->debug('Email activation: SMTP errors & logs', [
+                                    'errors'  => $smtpErrors,
+                                    'logs'    => $this->c->Mail->getLogs(true),
+                                    'headers' => false,
+                                ]);
+                            }
                         }
                     }
 
