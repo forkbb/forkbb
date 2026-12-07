@@ -613,7 +613,7 @@ class Mail
                         $this->smtpData($set,
                             "To: {$addr}{$this->EOL}{$headers}{$message}",
                             ['250'],
-                            "To: {$addr}{$this->EOL}{$headers}<- email body ->",
+                            "To: {$addr}{$this->EOL}{$headers}<email body>",
                         );
 
                         $received[$email] = $email;
@@ -639,7 +639,7 @@ class Mail
                         $this->smtpData($set,
                             $headers . $message,
                             ['250'],
-                            $headers . '<- email body ->',
+                            $headers . '<email body>',
                         );
 
                         $received = \array_merge($received, $tmpReceived);
@@ -787,7 +787,7 @@ class Mail
                                 $digest    = \hash_hmac('md5', $challenge, $set['pass']);
                                 $cramMd5   = \base64_encode("{$set['user']} {$digest}");
 
-                                $this->smtpData($set, $cramMd5, ['235'], '<- HMAC-MD5 ->');
+                                $this->smtpData($set, $cramMd5, ['235'], '<HMAC-MD5>');
 
                                 $set['auth'] = 1;
 
@@ -795,8 +795,8 @@ class Mail
 
                             } elseif (isset($methods['LOGIN'])) {
                                 $this->smtpData($set, 'AUTH LOGIN', ['334']);
-                                $this->smtpData($set, \base64_encode($set['user']), ['334'], '<- Base64(login) ->');
-                                $this->smtpData($set, \base64_encode($set['pass']), ['235'], '<- Base64(password) ->');
+                                $this->smtpData($set, \base64_encode($set['user']), ['334'], '<Base64(login)>');
+                                $this->smtpData($set, \base64_encode($set['pass']), ['235'], '<Base64(password)>');
 
                                 $set['auth'] = 1;
 
@@ -805,7 +805,7 @@ class Mail
                             } elseif (isset($methods['PLAIN'])) {
                                 $plain = \base64_encode("\0{$set['user']}\0{$set['pass']}");
 
-                                $this->smtpData($set, "AUTH PLAIN {$plain}", ['235'], 'AUTH PLAIN <- Base64(login password) ->');
+                                $this->smtpData($set, "AUTH PLAIN {$plain}", ['235'], 'AUTH PLAIN <Base64(login password)>');
 
                                 $set['auth'] = 1;
 
