@@ -16,7 +16,7 @@ msgid "Admin index"
 msgstr "Index"
 
 msgid "Categories"
-msgstr "Categories"
+msgstr "Catégories"
 
 msgid "Forums"
 msgstr "Forums"
