@@ -115,7 +115,7 @@ class Email extends Page
                     }
                 }
 
-                return $this->c->Message->message('When sending email there was an error', FORK_MESS_ERR);
+                return $this->c->Message->message('When sending email there was an error', true, 4200);
             }
 
             $this->fIswev = $v->getErrors();
