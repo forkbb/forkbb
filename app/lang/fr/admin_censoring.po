@@ -16,13 +16,13 @@ msgid "Censoring info"
 msgstr "Ci-dessous une liste de mots et leur remplacement. Caractères génériques acceptés ( <b>*dans*</b> désignerai <b>dedans</b> aussi bien que <b>danseuse</b>). La censure affecte aussi les noms utilisateurs. Les nouveaux utilisateurs ne pourront s’enregitrer avec des pseudos contenant ces mots censurés. La recherche est insensible à la casse."
 
 msgid "Censored word label"
-msgstr "Activer la censure de mots"
+msgstr "Mot censuré"
 
 msgid "Replacement label"
 msgstr "Mot(s) de remplacement"
 
 msgid "Censor words label"
-msgstr "mot censuré"
+msgstr "Activer la censure de mots"
 
 msgid "Censor words help"
 msgstr "Activer ceci pour censurer des mots spécifiques sur le forum."
