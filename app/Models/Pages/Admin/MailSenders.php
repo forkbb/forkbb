@@ -109,7 +109,7 @@ class MailSenders extends Admin
             $fields["name-{$pos}"] = [
                 'class'   => ['name', 'provider'],
                 'type'    => 'btn',
-                'value'   => $sender,
+                'value'   => $sender . ' [ ' . (empty($set['host']) ? 'PHP' : 'SMTP') . ' ]',
                 'caption' => 'Sender label',
                 'href'    => $this->c->Router->link('AdminMailSender', ['sender' => $sender]),
             ];
