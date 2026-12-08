@@ -13,7 +13,7 @@ msgstr ""
 "Language: fr\n"
 
 msgid "Category deleted redirect"
-msgstr "Categorie effacée."
+msgstr "Catégorie effacée."
 
 msgid "Confirm delete"
 msgstr "Effacer la catégorie?"
@@ -25,13 +25,13 @@ msgid "Delete category warn"
 msgstr "<b>ATTENTION!</b> Effacer une catégorie effacera tous les forums, sujets et messages dans cette catégorie!"
 
 msgid "Categories updated redirect"
-msgstr "Categories mises à jour."
+msgstr "Catégories mises à jour."
 
 msgid "Add category label"
 msgstr "Nom de la nouvelle catégorie"
 
 msgid "Add category help"
-msgstr "Le nom de la catégorie que vous souhaitez ajouter. Vous pouvez éditer cette catégorie plus tard. Allez à <a href="%1$s">%2$s</a> pour ajouter des forums à cette nouvelle catégorie."
+msgstr "Le nom de la catégorie que vous souhaitez ajouter. Vous pouvez éditer cette catégorie plus tard. Allez à <a href=\"%1$s\">%2$s</a> pour ajouter des forums à cette nouvelle catégorie."
 
 msgid "Delete category head"
 msgstr "Effacer la catégorie"

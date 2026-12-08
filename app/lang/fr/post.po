@@ -64,7 +64,7 @@ msgid "Edit topic"
 msgstr "Editer la discussion"
 
 msgid "Merge posts"
-msgstr "Fusionner au message précédent s’il est votre"
+msgstr "Fusionner au message précédent s’il est vôtre"
 
 msgid "Edit redirect"
 msgstr "Message mis à jour."
@@ -106,13 +106,13 @@ msgid "Change redirect"
 msgstr "Modifications effectuées."
 
 msgid "All"
-msgstr "Les données de ce champs sont visibles par tous."
+msgstr "Les données de ce champ sont visibles par tous."
 
 msgid "Not guests"
-msgstr "Les données de ce champs sont visibles par tous sauf les invités."
+msgstr "Les données de ce champ sont visibles par tous sauf les invités."
 
 msgid "Admins and mods"
-msgstr "Le données de ce champ sont visible par les administrateurs et modérateurs seulement."
+msgstr "Le données de ce champ sont visibles par les administrateurs et modérateurs seulement."
 
 msgid "Admins only"
 msgstr "Les données de ce champ sont visibles par les administrateurs uniquement."
@@ -127,7 +127,7 @@ msgid "To pre-moderation"
 msgstr "Vers pré-moderation"
 
 msgid "Pre-moderation replies"
-msgstr "Pré-moderation des réponses:"
+msgstr "Pré-modération des réponses:"
 
 msgid "No "
 msgstr "Non"
@@ -142,7 +142,7 @@ msgid "Topic title color label"
 msgstr "Couleur du sujet"
 
 msgid "Hashtags format"
-msgstr "Les Hashtags peuvent être constitués de lettres et nombres. Le caractère souligné peut appraitre dans un hashtag. Chaque hashtag doit contenir au moins 3 caractères."
+msgstr "Les hashtags peuvent être constitués de lettres et nombres. Le caractère souligné peut appraître dans un hashtag. Chaque hashtag doit contenir au moins 3 caractères."
 
 msgid "Not calc topic"
 msgstr "Ne pas recalculer ce sujet"

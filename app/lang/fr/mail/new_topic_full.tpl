@@ -1,4 +1,4 @@
-Subject: New topic in forum: {!forumName!}
+Subject: Nouvelle discussion dan le forum: {!forumName!}
 Content-Type: text/html; charset=UTF-8
 
 <html lang="fr" dir="ltr">
@@ -21,10 +21,10 @@ Content-Type: text/html; charset=UTF-8
   <p></p>
   <p>-----------------------------------------------------------------------</p>
   <p></p>
-  <p>Vous pouvez interrompre le suivi en cliquant ici :  <a href="{!unsubscribeLink!}">link</a> et cliquer le {!button!} bouton en bas de page.</p>
+  <p>Vous pouvez interrompre le suivi en visitant <a href="{!unsubscribeLink!}">ce lien</a> et en cliquant sur le bouton {!button!} en bas de page.</p>
   <p></p>
   <p>--</p>
-  <p>{{fMailer}} Mailer</p>
+  <p>{{fMailer}} </p>
   <p>(Ne pas répondre à ce message)</p>
 </body>
 </html>

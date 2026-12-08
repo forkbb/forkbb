@@ -43,7 +43,7 @@ msgid "Database type"
 msgstr "Type de base de données"
 
 msgid "Info 2"
-msgstr "Choisir une base de données. Sont supportés SQLite, MySQL and PostgreSQL."
+msgstr "Choisir une base de données. Sont supportés SQLite, MySQL et PostgreSQL."
 
 msgid "Database server hostname"
 msgstr "Serveur hôte de la base"
@@ -58,13 +58,13 @@ msgid "Info 4"
 msgstr "Le nom de la base sur laquelle vous voulez installer ForkBB."
 
 msgid "Database username"
-msgstr "nom d'utilisateur de la base de données"
+msgstr "Nom d'utilisateur de la base de données"
 
 msgid "Database password"
 msgstr "Mot de passe de la base de données"
 
 msgid "Info 5"
-msgstr "Vos login et mot de passe pour se conecter à la base (ignorer dans le cas de SQLite)."
+msgstr "Vos login et mot de passe pour se connecter à la base (ignorer dans le cas de SQLite)."
 
 msgid "Table prefix"
 msgstr "Préfixe de la table"
@@ -73,7 +73,7 @@ msgid "Info 6"
 msgstr "Le préfixe peut contenir les lettres a à z, nombre et tiret_souligné. Il doit toutefois commencer par une lettre. La taille maximum est de 40 caractères."
 
 msgid "Administration setup"
-msgstr "<b>Installation de l’admministration</b>"
+msgstr "<b>Installation de l’administration</b>"
 
 msgid "Info 7"
 msgstr "Créer le tout premier compte sur votre forum."
@@ -178,7 +178,7 @@ msgid "Members"
 msgstr "Membres"
 
 msgid "New members"
-msgstr "Nouveau membres"
+msgstr "Nouveaux membres"
 
 msgid "New member"
 msgstr "Nouveau membre"
@@ -190,13 +190,13 @@ msgid "Rules "
 msgstr "Entrer les règles ici"
 
 msgid "Maintenance message "
-msgstr "The forums est fermé provisoirement pour maintenance. Veuillez ré-essayer dans quelques minutes."
+msgstr "Le forum est fermé provisoirement pour maintenance. Veuillez ré-essayer dans quelques minutes."
 
 msgid "Test post"
 msgstr "Sujet test"
 
 msgid "Test message"
-msgstr "Si vous lisez ceci, l'installation de ForkBB semble avoir fonctionné! Maintenant connectez vous et direction le panneau de controle d'administration pour configurer votre forum."
+msgstr "Si vous lisez ceci, l'installation de ForkBB semble avoir fonctionné! Maintenant connectez-vous et direction le panneau de contrôle d'administration pour configurer votre forum."
 
 msgid "Test category"
 msgstr "Catégorie de test"
@@ -211,13 +211,13 @@ msgid "Bad database charset"
 msgstr "La base de données doit être créée avec l’encodage de caractères <b>utf8mb4</b> (compare <b>utf8mb4_unicode_ci</b>)."
 
 msgid "Bad database encoding"
-msgstr "La base de données doit être crée avec l’encodage de caractères <b>%s</b>."
+msgstr "La base de données doit être créee avec l’encodage de caractères <b>%s</b>."
 
 msgid "Bad database collate"
-msgstr "La base de données doit être crée avec cette collation <b>C</b> (LC_COLLATE)."
+msgstr "La base de données doit être créee avec cette collation <b>C</b> (LC_COLLATE)."
 
 msgid "Bad database ctype"
-msgstr "La base de données doit être crée avec la classification de caractères <b>C</b> (LC_CTYPE)."
+msgstr "La base de données doit être créee avec la classification de caractères <b>C</b> (LC_CTYPE)."
 
 msgid "Cookie setup"
 msgstr "<b>Réglage du cookie</b>"

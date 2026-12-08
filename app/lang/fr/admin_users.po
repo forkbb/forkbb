@@ -34,7 +34,7 @@ msgid "No delete admins message"
 msgstr "Administrateurs/moderateurs ne peuvent être effacés. Pour les effacer, vous devez d’adbord les déplacer dans un autre groupe utilisateur."
 
 msgid "No ban admins message"
-msgstr "Administrateurs/moderateurs ne peuvent être bannis. Pour les bannir, vous devez d’adbord les déplacer dans un autre groupe utilisateur."
+msgstr "Administrateurs/moderateurs ne peuvent être bannis. Pour les bannir, vous devez d’abord les déplacer dans un autre groupe utilisateur."
 
 msgid "Change user group"
 msgstr "Changer le groupe utilisateur"
@@ -46,7 +46,7 @@ msgid "New group label"
 msgstr "Nouveau groupe"
 
 msgid "New group help"
-msgstr "Selectioner le groupe vers lequel les utilisateurs vont être déplacés: <b>%s</b>."
+msgstr "Sélectionner le groupe vers lequel les utilisateurs vont être déplacés: <b>%s</b>."
 
 msgid "Users move redirect"
 msgstr "Utilisateurs déplacés."
@@ -76,7 +76,7 @@ msgid "User search subhead"
 msgstr "Critères de recherche"
 
 msgid "User search info"
-msgstr "Recherche des utilisateurs dans la base. Vous pouvez entrer un ou plusieurs termes à recherche. Les caractères génériques asterisque (*) et point d’interrogation (?) sont acceptés."
+msgstr "Recherche des utilisateurs dans la base. Vous pouvez entrer un ou plusieurs termes à rechercher. Les caractères génériques astérisque (*) et point d’interrogation (?) sont acceptés."
 
 msgid "Username label"
 msgstr "Nom d’utilisateur"
@@ -124,7 +124,7 @@ msgid "Order by label"
 msgstr "Classer par"
 
 msgid "Order by username"
-msgstr "Nom d’utlisateur"
+msgstr "Nom d’utilisateur"
 
 msgid "Order by e-mail"
 msgstr "Email"
@@ -142,10 +142,10 @@ msgid "Order by registered"
 msgstr "Enregistré"
 
 msgid "Ascending"
-msgstr "Ascendant"
+msgstr "Croissant"
 
 msgid "Descending"
-msgstr "Descendant"
+msgstr "Décroissant"
 
 msgid "User group label"
 msgstr "Groupe utilisateur"
@@ -190,13 +190,13 @@ msgid "Results admin note head"
 msgstr "Note"
 
 msgid "Results IP address head"
-msgstr "adresse IP"
+msgstr "Adresse IP"
 
 msgid "Results last used head"
 msgstr "Dernière utilisation"
 
 msgid "Results times found head"
-msgstr "Nombre d’occurences"
+msgstr "Nombre d’occurrences"
 
 msgid "Results action head"
 msgstr "Action"
@@ -211,10 +211,10 @@ msgid "Select"
 msgstr "Selectionner"
 
 msgid "Select all"
-msgstr "Selectionner tout"
+msgstr "Sélectionner tout"
 
 msgid "Unselect all"
-msgstr "Déselectionner tout"
+msgstr "Désélectionner tout"
 
 msgid "Ban"
 msgstr "Bannir"
@@ -235,7 +235,8 @@ msgid "Results show posts link"
 msgstr "Montrer les messages"
 
 msgid "Search results legend"
-msgstr "Selectionner coment voir les résultats de recherche"
+msgstr "Sélectionner coment voir les résultats de recherche"
+msgstr "Sélectionner coment voir les résultats de recherche"
 
 msgid "No users found"
 msgstr "Pas d’utilisateur correspondant à ces critères."
@@ -259,7 +260,7 @@ msgid "Add user"
 msgstr "Ajouter utilisateur"
 
 msgid "Add user legend"
-msgstr "Ajouter utilisateur"
+msgstr "Ajouter un utilisateur"
 
 msgid "New user added redirect"
 msgstr "Nouvel utilisateur ajouté."

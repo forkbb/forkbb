@@ -22,7 +22,7 @@ msgid "Invalid webmaster e-mail message"
 msgstr "L’adresse email entrée pour l’administrateur est invalide."
 
 msgid "Timeout error message"
-msgstr "La valeur de &quot;;Délai avant déconnexion&quot; doit être inférieure à celle du champ &quot;Délai de fin de visite&quot;."
+msgstr "La valeur de &quot;Délai avant déconnexion&quot; doit être inférieure à celle du champ &quot;Délai de fin de visite&quot;."
 
 msgid "Options updated redirect"
 msgstr "Options mises à jour."
@@ -43,7 +43,7 @@ msgid "Board desc label"
 msgstr "Description du forum (HTML)"
 
 msgid "Board desc help"
-msgstr "Une courte description de ce forum (affiché en haut de toutes les pages)."
+msgstr "Une courte description de ce forum (affichée en haut de toutes les pages)."
 
 msgid "Timezone label"
 msgstr "Fuseau horaire par défaut"
@@ -52,10 +52,10 @@ msgid "Timezone help"
 msgstr "Le fuseau horaire par défaut sera utilisé pour les invités et les utilisateurs qui veulent s’enregistrer sur le forum."
 
 msgid "Language label"
-msgstr "Langage par défaut"
+msgstr "Langue par défaut"
 
 msgid "Language help"
-msgstr "Le langage qui sera utilisé pour les invités et les utilisateurs qui veulent s’enregistrer sur le forum."
+msgstr "La langue qui sera utilisée pour les invités et les utilisateurs qui veulent s’enregistrer sur le forum."
 
 msgid "Default style label"
 msgstr "Style par défaut"
@@ -67,13 +67,13 @@ msgid "Timeouts subhead"
 msgstr "Temps et délais"
 
 msgid "Visit timeout label"
-msgstr "délai dernière visite"
+msgstr "Délai dernière visite"
 
 msgid "Visit timeout help"
-msgstr "Nombre de secondes qu’un utilisateur doit passer sans activité avant que ses données de dernière visite soient enregistrés (affecte principalement l’affichage des nouveaux messages)."
+msgstr "Nombre de secondes qu’un utilisateur doit passer sans activité avant que ses données de dernière visite soient enregistrées (affecte principalement l’affichage des nouveaux messages)."
 
 msgid "Online timeout label"
-msgstr "délai hors-ligne"
+msgstr "Délai hors-ligne"
 
 msgid "Online timeout help"
 msgstr "Nombre de secondes qu’un utilisateur doit passer sans activité avant d’être supprimé de la liste des utilisateurs en ligne."
@@ -97,7 +97,7 @@ msgid "Post count label"
 msgstr "Compteur de messages utilisateur"
 
 msgid "Post count help"
-msgstr "Affiche le nombre de messages publiés par un utilisateur (indiqué dans les discussions, le profil et la liste d’utilisateurs). N’affecte pas les modérateurs et aministrateurs."
+msgstr "Affiche le nombre de messages publiés par un utilisateur (indiqué dans les discussions, le profil et la liste d’utilisateurs). N’affecte pas les modérateurs et administrateurs."
 
 msgid "Topic review label"
 msgstr "Résumé de discussion"
@@ -133,7 +133,7 @@ msgid "Users online help"
 msgstr "Affiche des informations sur la page d’accueil indiquant le nombre d’invités et d’inscrits visitant actuellement les forums."
 
 msgid "User has posted label"
-msgstr "L’utilisateur à posté plus tôt"
+msgstr "L’utilisateur a posté plus tôt"
 
 msgid "User has posted help"
 msgstr "Cette fonctionnalité affiche un point en face des sujets du forum si le membre connecté actuellement a posté un message dans ce sujet plus tôt. Désactiver ceci si vous expérimentez des surcharges serveur."
@@ -142,16 +142,16 @@ msgid "Topic views label"
 msgstr "Affichage des sujets"
 
 msgid "Topic views help"
-msgstr "Garder la trace du nombre de vue cumulée par un sujet. Désactiver ceci si vous expérimentez des surcharges serveur dans un forum très fréquenté."
+msgstr "Garder la trace du nombre de vues cumulées par un sujet. Désactiver ceci si vous expérimentez des surcharges serveur dans un forum très fréquenté."
 
 msgid "Menu items label"
 msgstr "Objets de menus additionnels"
 
 msgid "Menu items help"
-msgstr "Vous pouvez ajouter de nouveaux objets dans le menu. Chaque ligne défini un objet du format: <b>Position</b><wbr>|<b>Name</b><wbr>|<b>Link</b><wbr><i>[|<b>Identifier</b>]</i>."
+msgstr "Vous pouvez ajouter de nouveaux objets dans le menu. Chaque ligne définit un objet au format: <b>Position</b><wbr>|<b>Name</b><wbr>|<b>Link</b><wbr><i>[|<b>Identifier</b>]</i>."
 
 msgid "Feed subhead"
-msgstr "Sous-titre du flux"
+msgstr "Flux RSS / Atom"
 
 msgid "Default feed label"
 msgstr "Type de flux par défaut"
@@ -202,7 +202,7 @@ msgid "Mailing list label"
 msgstr "Liste de diffusion"
 
 msgid "Mailing list help"
-msgstr "Liste d’adresse email séparées par des virgules. Les signalements seron transmis à ces adresses."
+msgstr "Liste d’adresses email séparées par des virgules. Les signalements seron transmis à ces adresses."
 
 msgid "Avatars subhead"
 msgstr "Avatars"
@@ -223,19 +223,19 @@ msgid "Max width label"
 msgstr "Largeur maximale"
 
 msgid "Max width help"
-msgstr "La largeur maximum autorisée pour les avatars, en pixel."
+msgstr "La largeur maximum autorisée pour les avatars, en pixels."
 
 msgid "Max height label"
 msgstr "Hauteur maximale"
 
 msgid "Max height help"
-msgstr "La hauteur maximum autorisée pour les avatars, en pixel."
+msgstr "La hauteur maximum autorisée pour les avatars, en pixels."
 
 msgid "Max size label"
 msgstr "Poids maximal"
 
 msgid "Max size help"
-msgstr "Poids maximum autorisé pour l’avatar, en octet."
+msgstr "Poids maximum autorisé pour l’avatar, en octets."
 
 msgid "Avatar quality label"
 msgstr "Qualité"
@@ -271,7 +271,7 @@ msgid "Allow new label"
 msgstr "Autoriser les nouveaux enregistrements"
 
 msgid "Allow new help"
-msgstr "Controle si ce forum accepte les nouveaux enregistrements. A ne désactiver que dans des circonstances particulières."
+msgstr "Contrôle si ce forum accepte les nouveaux enregistrements. A ne désactiver que dans des circonstances particulières."
 
 msgid "Verify label"
 msgstr "Vérifier les enregistrements"
@@ -289,7 +289,7 @@ msgid "Use rules label"
 msgstr "Règles utilisateur du forum"
 
 msgid "Use rules help"
-msgstr "Si activée, les utilisateurs devront accepter les règles lorsqu’ils s’inscriront (indiquez le texte ci-dessous). The rules will always be available through a link at the bottom of the page."
+msgstr "Si activé, les utilisateurs devront accepter les règles lorsqu’ils s’inscriront (indiquez le texte ci-dessous). Les règles seront toujours disponibles via un lien en haut de la page."
 
 msgid "Rules label"
 msgstr "Entrez vos règles ici (HTML)"
@@ -298,16 +298,16 @@ msgid "Rules help"
 msgstr "Si vous avez activé les règles ci-dessus vous devez saisir quelque chose ici, sinon, elles seront désactivées. Ce texte ne sera pas traité comme les messages ordinaires et peut contenir du code HTML."
 
 msgid "Use privacy label"
-msgstr "Privacy Policy"
+msgstr "Politique de confidentialité"
 
 msgid "Use privacy help"
-msgstr "When enabled, users must agree to privacy policy when registering (enter text below). The policy will always be available through a link at the bottom of the page."
+msgstr "Si activé, les utilisateurs doivent accepter la politique de confidentialité à l'enregistrement (entrer le texte ci-dessous). La politique sera toujours disponible via un lien en haut de la page."
 
 msgid "Privacy label"
-msgstr "Enter your privacy policy (HTML)"
+msgstr "Entrer votre politique de confidentialité (HTML)"
 
 msgid "Privacy help"
-msgstr "If you enabled privacy above you have to enter something here, otherwise it will be disabled."
+msgstr "Si vous avez activé la politique de confidentialité, vous devez entrer quelque chose ici, sinon la règle sera désactivée."
 
 msgid "E-mail default label"
 msgstr "Réglages email par défaut"
@@ -319,7 +319,7 @@ msgid "Announcement subhead"
 msgstr "Annonces"
 
 msgid "Display announcement label"
-msgstr "Affiche de l’annonce"
+msgstr "Affichage de l’annonce"
 
 msgid "Display announcement help"
 msgstr "Activer ceci pour afficher le message suivant dans le forum."
@@ -400,7 +400,7 @@ msgid "Allow PM label"
 msgstr "Messages privés"
 
 msgid "Allow PM help"
-msgstr "Autoriser les messages privés. Les réglages pour les groupes individuels sont ici <a href="%2$s">%1$s</a>."
+msgstr "Autoriser les messages privés. Les réglages pour les groupes individuels sont ici <a href=\"%2$s\">%1$s</a>."
 
 msgid "Allow oauth label"
 msgstr "Authentification OAuth"
@@ -457,25 +457,25 @@ msgid "User has reactioned label"
 msgstr "L’utilisateur a réagi"
 
 msgid "User has reactioned help"
-msgstr "Surligner les réactions que l’utilisateur a sélectionné pour le message affiché. Désactiver si vous expérimentez des surcharges serveur."
+msgstr "Surligner les réactions que l’utilisateur a sélectionnées pour le message affiché. Désactiver si vous expérimentez des surcharges serveur."
 
 msgid "Auto language detection label"
-msgstr "Détection automatique du langage"
+msgstr "Détection automatique de la langue"
 
 msgid "Auto language detection help"
-msgstr "Détecter automatiquement le langage de l’invité en se basant sur les données de sa requête au serveur, ou retourner le langage par défaut si la détection échoue."
+msgstr "Détecter automatiquement la langue de l’invité en se basant sur les données de sa requête au serveur, ou retourner la langue par défaut si la détection échoue."
 
 msgid "Cron for email label"
 msgstr "Utilisation de  Cron"
 
 msgid "Cron for email help"
-msgstr "<b>ATTENTION!!!</b> Avant d'activer, ajouter la tache au planificateur de taches (cron or analogue), qui lancera &apos;<code>php cli.php send_mail</code>&apos; toutes les quelques minutes. Sans cette tache, les emails ne seront pas envoyés."
+msgstr "<b>ATTENTION!!!</b> Avant d'activer, ajouter la tâche au planificateur de taches (cron ou équivalent), qui lancera &apos;<code>php cli.php send_mail</code>&apos; toutes les quelques minutes. Sans cette tache, les emails ne seront pas envoyés."
 
 msgid "Hide e-mail label"
 msgstr "Cacher le champ de l'email"
 
 msgid "Hide e-mail help"
-msgstr "Cacher le champ de l'adresse invité si celui si n'est pas requis."
+msgstr "Cacher le champ de l'adresse invité si celui-ci n'est pas requis."
 
 msgid "Disable email label"
 msgstr "Sans email"
@@ -496,7 +496,7 @@ msgid "Topic hashtags help"
 msgstr "Autoriser l'ajout de hashtags aux conversations à la création ou l'édition. Ces hashtags apparaitront dans la liste des sujets."
 
 msgid "Topic bookmarks label"
-msgstr "Marque pages de sujets"
+msgstr "Marque-pages de sujets"
 
 msgid "Topic bookmarks help"
 msgstr "Autoriser les utilisateurs à marquer les sujets de façon à ce qu'ils les retrouvent facilement."
@@ -523,10 +523,10 @@ msgid "Notifications email help"
 msgstr "Les utilisateurs peuvent choisir de recevoir les notifications via email."
 
 msgid "Notifications telebot label"
-msgstr "via telegram bot"
+msgstr "Via un bot Telegram"
 
 msgid "Notifications telebot help"
-msgstr "Users can choose to receive notifications via telegram bot."
+msgstr "Les utilisateurs peuvent choisir de recevoir les notifications via un bot Telegram."
 
 msgid "Telebot subhead"
 msgstr "Telegram bot"
@@ -550,7 +550,7 @@ msgid "Cron for telebot label"
 msgstr "Utilisation de  Cron"
 
 msgid "Cron for telebot help"
-msgstr "<b>ATTENTION!!!</b> Avant d'activer, ajouter la tache au planificateur de taches (cron or analogue), qui lancera &apos;<code>php cli.php send_telegram</code>&apos; chaque minute."
+msgstr "<b>ATTENTION!!!</b> Avant d'activer, ajouter la tâche au planificateur de tâches (cron ou équivalent), qui lancera &apos;<code>php cli.php send_telegram</code>&apos; chaque minute."
 
 msgid "Configure mail senders"
-msgstr "Configure email senders"
+msgstr "Configurer les fournisseurs de messagerie"

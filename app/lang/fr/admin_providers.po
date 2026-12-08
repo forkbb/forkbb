@@ -43,7 +43,7 @@ msgid "google"
 msgstr "Google"
 
 msgid "vkid"
-msgstr "identifiant VK"
+msgstr "VK ID"
 
 msgid "telegram"
 msgstr "Telegram"
@@ -88,7 +88,7 @@ msgid "State error"
 msgstr "Erreur dans les paramètres. Votre adresse IP a peut-être changé."
 
 msgid "Token error: %s"
-msgstr "Echec de la recupération d’un jeton d’accès: %s."
+msgstr "Echec de la récupération d’un jeton d’accès: %s."
 
 msgid "cURL disabled"
 msgstr "L’extension cURL est désactivée dans PHP et allow_url_fopen est sur OFF."
@@ -103,7 +103,7 @@ msgid "No new regs"
 msgstr "Ce forum n’accepte pas de nouveaux enregistrements."
 
 msgid "Email message"
-msgstr "Cet email reçu de %s appartient à un utilisateur enregistré.<br>Peut être êtes vous enregistré via un autre fournisseur ou erreur identifiant + mot de passe?"
+msgstr "Cet email reçu de %s appartient à un utilisateur enregistré.<br>Peut être êtes-vous enregistré via un autre fournisseur ou erreur identifiant + mot de passe?"
 
 msgid "Already linked to you"
 msgstr "Ce compte est déjà lié à votre utilisateur."
@@ -112,7 +112,7 @@ msgid "Already linked to another"
 msgstr "Ce compte est déjà lié à un autre utilisateur."
 
 msgid "Email registered by another"
-msgstr "Cet adresse email recue de %s est enregistré par un autre utilisateur."
+msgstr "Cette adresse email reçue de %s est enregistrée par un autre utilisateur."
 
 msgid "Account linked"
 msgstr "Compte lié."
@@ -124,13 +124,13 @@ msgid "Email label"
 msgstr "Email"
 
 msgid "Verified label"
-msgstr "Email verifié"
+msgstr "Email vérifié"
 
 msgid "Account removed"
 msgstr "Compte retiré."
 
 msgid "First time Register?"
-msgstr "Vous êtes ici pour la première fois. Voulez vous vous enregistrer?"
+msgstr "Vous êtes ici pour la première fois. Voulez-vous vous enregistrer?"
 
 msgid "Email banned"
 msgstr "Cette adresse email reçue de %s est bannie."

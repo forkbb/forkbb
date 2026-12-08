@@ -19,7 +19,7 @@ msgid "Moved"
 msgstr "Déplacé"
 
 msgid "Sticky"
-msgstr "Accroché"
+msgstr "Epinglé"
 
 msgid "Closed"
 msgstr "Fermé"
@@ -34,7 +34,7 @@ msgid "Empty forum"
 msgstr "Le forum est vide."
 
 msgid "Topic %s was not found in the database"
-msgstr "La discussion №%s n’a pas été trouvée dans la base de données"
+msgstr "La discussion n° %s n’a pas été trouvée dans la base de données"
 
 msgid "Last post <a href=\"%1$s\">%2$s</a>"
 msgstr "<small>Dernier message </small><a href=\"%1$s\">%2$s</a>"
@@ -46,7 +46,7 @@ msgid "Subscribe forum"
 msgstr "Recevoir un mail de notification pour les nouvelles discussions"
 
 msgid "Unsubscribe forum"
-msgstr "Se désinscrire de la notification par mail à la création de nouveaux sujets de discussions"
+msgstr "Se désinscrire de la notification par mail à la création de nouveaux sujets de discussion"
 
 msgid "Topic list"
 msgstr "Liste des discussions"

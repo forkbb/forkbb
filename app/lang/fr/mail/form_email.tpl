@@ -1,10 +1,10 @@
 Subject: {!mailSubject!}
 
-Hello {!username!},
+Bonjour {!username!},
 
 '{!sender!}' de '{!fTitle!}' vous a envoyé un message. Vous pouvez répondre à '{!sender!}' en répondant à ce message.
 
-Contenu du message:
+Contenu du message :
 -----------------------------------------------------------------------
 
 {!mailMessage!}
@@ -12,4 +12,4 @@ Contenu du message:
 -----------------------------------------------------------------------
 
 --
-{!fMailer!} Mailer
+{!fMailer!} 

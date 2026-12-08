@@ -16,7 +16,7 @@ msgid "Display e-mail label"
 msgstr "Afficher l’adresse mail aux autres utilisateurs"
 
 msgid "Hide allow form label"
-msgstr "Cacher l’adresse mail mais autorises l’envoi de mails via le site"
+msgstr "Cacher l’adresse mail mais autoriser l’envoi de mails via le site"
 
 msgid "Hide both label"
 msgstr "Cacher l’adresse mail et interdire l’envoi de mails via le site"

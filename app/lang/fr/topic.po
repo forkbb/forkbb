@@ -28,10 +28,10 @@ msgid "Promote user title"
 msgstr "Promotion utilisateur"
 
 msgid "IP address logged"
-msgstr "<span> addresse</span> IP"
+msgstr "<span> Adresse</span> IP"
 
 msgid "Note"
-msgstr "Note:"
+msgstr "Note :"
 
 msgid "%s post"
 msgid_plural "%s posts"
@@ -39,7 +39,7 @@ msgstr[0] "%s<span> message</span>"
 msgstr[1] "%s<span> messages</span>"
 
 msgid "Registered: %s"
-msgstr "<span>Inscrit le: </span>%s"
+msgstr "<span>Inscrit le : </span>%s"
 
 msgid "Website"
 msgstr "<span>Site web</span>"
@@ -84,10 +84,10 @@ msgid "Re"
 msgstr "Re: "
 
 msgid "Preview"
-msgstr "Previsualiser"
+msgstr "Prévisualiser"
 
 msgid "Warnings"
-msgstr "Attention:"
+msgstr "Attention :"
 
 msgid "Reply"
 msgstr "Répondre"
@@ -99,16 +99,16 @@ msgid "Visitors online"
 msgstr "Utilisateurs enregistrés en ligne sur cette discussion: <b>%1$s</b>, invités: <b>%2$s</b>."
 
 msgid "Online users"
-msgstr "En ligne:"
+msgstr "En ligne :"
 
 msgid "Stats info"
-msgstr "Informations sur la discussion:"
+msgstr "Informations sur la discussion :"
 
 msgid "Merge posts"
-msgstr "Combiner avec la précedente (si votre)"
+msgstr "Combiner avec le précedent (si vôtre)"
 
 msgid "Message %s was not found in the database"
-msgstr "Le message %s n’a pas été trouvé dans la base de données"
+msgstr "Le message %s n’a pas été trouvé dans la base de données."
 
 msgid "Admin note"
 msgstr "Note de l’administration"
@@ -117,13 +117,13 @@ msgid "Subscribe topic"
 msgstr "Recevoir un mail de notification pour les nouveaux messages"
 
 msgid "Unsubscribe topic"
-msgstr "Ne plus recevoir de mail de notifications de nouveaux messages"
+msgstr "Ne plus recevoir de mail de notification de nouveaux messages"
 
 msgid "Post list"
 msgstr "Messages"
 
 msgid "%1$s (%2$s max size)"
-msgstr "%1$s (taille maximum %2$s )"
+msgstr "%1$s (taille maximum %2$s)"
 
 msgid "Attachments"
 msgstr "Pièces jointes"
@@ -138,22 +138,22 @@ msgid "This is solution. %1$s (%2$s)"
 msgstr "Ceci est la solution. %1$s (%2$s)"
 
 msgid "Table of content"
-msgstr "Table de contenu"
+msgstr "Table des matières"
 
 msgid "Go to solution"
 msgstr "Aller à la solution"
 
 msgid "To draft"
-msgstr "Vers brouillons"
+msgstr "Vers les brouillons"
 
 msgid "To pre-moderation"
-msgstr "Vers pré-moderation"
+msgstr "Vers la pré-moderation"
 
 msgid "Bookmark"
-msgstr "Marque page"
+msgstr "Marque-page"
 
 msgid "Unbookmark"
-msgstr "Enlever marque page"
+msgstr "Enlever marque-page"
 
 msgid "Save to bookmarks"
 msgstr "Sauver cette discussion dans vos favoris"

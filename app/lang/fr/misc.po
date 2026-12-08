@@ -43,7 +43,7 @@ msgid "Report redirect"
 msgstr "Message signalé."
 
 msgid "Report post"
-msgstr "Discussion signalée"
+msgstr "Signaler le message"
 
 msgid "Reason"
 msgstr "Raison"
@@ -55,13 +55,13 @@ msgid "Subscribe redirect"
 msgstr "Votre insciption à été enregistrée."
 
 msgid "Unsubscribe redirect"
-msgstr "Votre insciption à été supprimée."
+msgstr "Votre inscription à été supprimée."
 
 msgid "Moderate"
 msgstr "Modérer"
 
 msgid "Select for moderation"
-msgstr "Selectionner pour modération"
+msgstr "Sélectionner pour modération"
 
 msgid "Move"
 msgstr "Déplacer"
@@ -88,7 +88,7 @@ msgid "Unstick"
 msgstr "Désépingler"
 
 msgid "Move topic title"
-msgid_plural "Titre déplacer discussions"
+msgid_plural "Move topics title"
 msgstr[0] "Déplacer la discussion"
 msgstr[1] "Déplacer les discussions"
 
@@ -102,7 +102,7 @@ msgid "Nowhere to move"
 msgstr "Pas de forums dans lesquels vous pouvez déplacer des discussions."
 
 msgid "Leave redirect"
-msgstr "Leave redirect topic(s)"
+msgstr "Laisser un lien de redirection"
 
 msgid "Move topic redirect"
 msgid_plural "Move topics redirect"
@@ -117,7 +117,7 @@ msgstr[1] "Supprimer les discussions"
 msgid "Delete topics redirect"
 msgid_plural "Delete topics redirect"
 msgstr[0] "Discussion éffacée."
-msgstr[1] "Les discussion ont été effacées."
+msgstr[1] "Les discussions ont été effacées."
 
 msgid "Open topic redirect"
 msgid_plural "Open topics redirect"
@@ -181,13 +181,13 @@ msgstr[0] "Message effacé."
 msgstr[1] "Messages effacés."
 
 msgid "Topic «%s»"
-msgstr "Discussion «%s»"
+msgstr "Discussion « %s »"
 
 msgid "Post «%1$s by %2$s»"
-msgstr "Message «%1$s par %2$s»"
+msgstr "Message « %1$s par %2$s »"
 
 msgid "All posts will be posted in the «%s» topic"
-msgstr "Tous les messages seront envoyés dans la discussion «%s» ."
+msgstr "Tous les messages seront envoyés dans la discussion « %s »."
 
 msgid "Action not available"
 msgstr "Action non valide."
@@ -197,8 +197,8 @@ msgstr "Vous devez sélectionner au moins un objet pour cette action."
 
 msgid "Open topic title"
 msgid_plural "Open topics title"
-msgstr[0] "Discussion ouverte"
-msgstr[1] "Discussions ouvertes"
+msgstr[0] "Ouvrir la discussion"
+msgstr[1] "Ouvrir les discussions"
 
 msgid "Close topic title"
 msgid_plural "Close topics title"
@@ -237,7 +237,7 @@ msgid "Move topic btn"
 msgid_plural "Move topics btn"
 msgstr[0] "Déplacer la discussion"
 msgstr[1] "Déplacer les discussions"
-msgstr[2] "Déplacer les discussions"
+
 
 msgid "Open topic btn"
 msgid_plural "Open topics btn"
@@ -247,7 +247,7 @@ msgstr[1] "Ouvrir les discussions"
 msgid "Close topic btn"
 msgid_plural "Close topics btn"
 msgstr[0] "Fermer la discussion"
-msgstr[1] "Fermer les discussion"
+msgstr[1] "Fermer les discussions"
 
 msgid "Merge btn"
 msgstr "Fusionner les discussions"
@@ -260,7 +260,7 @@ msgstr[1] "Désépingler les discussions"
 msgid "Stick btn"
 msgid_plural "Stick btn"
 msgstr[0] "Epingler la discussion"
-msgstr[1] "Epingler les dicussions"
+msgstr[1] "Epingler les discussions"
 
 msgid "Split btn"
 msgstr "Scinder la discussion"
@@ -281,13 +281,13 @@ msgid "Link btn"
 msgstr "Redirection"
 
 msgid "Only one topic is permissible"
-msgstr "Une seule discussion devrait être séléctionnée pour gérer les liens vers celle ci."
+msgstr "Une seule discussion devrait être sélectionnée pour gérer les liens vers celle-ci."
 
 msgid "Control of redirects title"
-msgstr "Controle des discussions redirigées"
+msgstr "Contrôle des discussions redirigées"
 
 msgid "Need full topic for this operation"
-msgstr "Vous devez sélectionner une discussion à part entière pour cette operation."
+msgstr "Vous devez sélectionner une discussion à part entière pour cette opération."
 
 msgid "Forum label"
 msgstr "Forum"

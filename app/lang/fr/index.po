@@ -16,34 +16,34 @@ msgid "Empty board"
 msgstr "Vide."
 
 msgid "Newest user: %s"
-msgstr "Dernier utilisateur enregistré: <span translate="no">%s</span>"
+msgstr "Dernier utilisateur enregistré : <span translate=\"no\">%s</span>"
 
 msgid "Newest user: <a href="%2$s">%1$s</a>"
-msgstr "Dernier utilisateur enregistré: <a href="%2$s" translate="no">%1$s</a>"
+msgstr "Dernier utilisateur enregistré: <a href=\"%2$s\" translate=\"no\">%1$s</a>"
 
 msgid "No of users: %s"
-msgstr "Utilisateurs: <b>%s</b>"
+msgstr "Utilisateurs : <b>%s</b>"
 
 msgid "No of topics: %s"
-msgstr "Discussions: <b>%s</b>"
+msgstr "Discussions : <b>%s</b>"
 
 msgid "No of posts: %s"
-msgstr "Messages: <b>%s</b>"
+msgstr "Messages : <b>%s</b>"
 
 msgid "Online users"
-msgstr "En ligne:"
+msgstr "En ligne :"
 
 msgid "Stats info"
-msgstr "Informations:"
+msgstr "Informations :"
 
 msgid "Board stats"
 msgstr "Statistiques"
 
 msgid "Most online"
-msgstr "Nombre maximum d’utilisateurs (%1$s) , %2$s"
+msgstr "Nombre maximum d’utilisateurs (%1$s), %2$s"
 
 msgid "User info"
 msgstr "Informations sur l’utilisateur"
 
 msgid "Visitors online"
-msgstr "Membres en lignes: <b>%1$s</b>, invités: <b>%2$s</b>."
+msgstr "Membres en ligne: <b>%1$s</b>, invités: <b>%2$s</b>."

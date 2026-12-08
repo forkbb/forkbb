@@ -13,4 +13,4 @@ msgstr ""
 "Language: fr\n"
 
 msgid "Host info"
-msgstr "L’adresse IP est: %1$s<br><a href=\"%2$s\">Montrer plus d’utilisateurs pour cette IP</a><br><br><div class=\"f-js-ipinfo\" data-ip=\"%1$s\">...</div>"
+msgstr "L’adresse IP est : %1$s<br><a href=\"%2$s\">Montrer plus d’utilisateurs pour cette IP</a><br><br><div class=\"f-js-ipinfo\" data-ip=\"%1$s\">...</div>"

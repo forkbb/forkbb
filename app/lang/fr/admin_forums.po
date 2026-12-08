@@ -94,7 +94,7 @@ msgid "Redirect help"
 msgstr "Disponible uniquement dans un forum vide."
 
 msgid "Group permissions info"
-msgstr "Dans ce formulaire, vous pouvez accorder des permission spécifiques du forum pour chaque groupe d’utilisateurs. Si vous n’avez fait aucun changement aux permissions de groupe du forum, ce que vous voyez ci dessous est la configuration par défaut basée sur les réglages dans <a href=\"%1$s\">%2$s</a>. Les administrateurs ayant toujours les pleins pouvoirs, ils sont exclus. Les permissions qui diffèrent de l’état d’origine pour le groupe d’utilisateurs sont affichées en rouge. La &quot;Read forum&quot; case à cocher sera désactivée si le groupe en question n’a pas &quot;Read board&quot; permission. Pour les forum redirigés, seule la permission &quot;Read forum&quot; est modifiable."
+msgstr "Dans ce formulaire, vous pouvez accorder des permissions spécifiques du forum pour chaque groupe d’utilisateurs. Si vous n’avez fait aucun changement aux permissions de groupe du forum, ce que vous voyez ci dessous est la configuration par défaut basée sur les réglages dans <a href=\"%1$s\">%2$s</a>. Les administrateurs ayant toujours les pleins pouvoirs, ils sont exclus. Les permissions qui diffèrent de l’état d’origine pour le groupe d’utilisateurs sont affichées en rouge. La case à cocher « Lire le forum » sera désactivée si le groupe en question n’a pas la permission « Lire le forum / le site ». Pour les forums redirigés, seule la permission « Lire le forum » est modifiable."
 
 msgid "Read forum label"
 msgstr "lire le forum"
@@ -112,7 +112,7 @@ msgid "Parent label"
 msgstr "Parent"
 
 msgid "Parent help"
-msgstr "Categorie ou forum pour la localisation de ce forum."
+msgstr "Catégorie ou forum pour la localisation de ce forum."
 
 msgid "Not selected"
 msgstr "Non sélectionné"
@@ -130,7 +130,7 @@ msgid "Count messages label"
 msgstr "Compter les messages utilisateurs"
 
 msgid "Count messages help"
-msgstr "Si OUI, alors les nouveaux messages des utilisateurs du forum verront leur compteur de messages croitre dans leur profil. Vous pouvez recalculer les messages de tous les utilisateurs ici <a href=\"%1$s\">%2$s</a>."
+msgstr "Si OUI, alors les nouveaux messages des utilisateurs du forum verront leur compteur de messages croître dans leur profil. Vous pouvez recalculer les messages de tous les utilisateurs ici <a href=\"%1$s\">%2$s</a>."
 
 msgid "<span></span>"
 msgstr "<span></span>"
@@ -139,7 +139,7 @@ msgid "Friendly name label"
 msgstr "Nom de l’URL"
 
 msgid "Friendly name help"
-msgstr "Un identifiant sur la base duquel les adresses de ce forum seront généréees. Peut consister en lettres latines, nombres, tiret_souligné ou tiret."
+msgstr "Un identifiant sur la base duquel les adresses de ce forum seront générées. Peut consister en lettres latines, nombres, tiret_souligné ou tiret."
 
 msgid "Use solution label"
 msgstr "autoriser 'Solution'"
@@ -148,25 +148,25 @@ msgid "Use solution help"
 msgstr "Autoriser le forum à marquer un message comme étant la solution au premier message de la discussion."
 
 msgid "Use custom fields label"
-msgstr "Utiliser des champs modifiés"
+msgstr "Utiliser des champs personnalisés"
 
 msgid "Use custom fields help"
-msgstr "Autoriser des champs modifiés à être utilisés lors de la création de discussions. N’affecte pas les discussions existantes."
+msgstr "Autoriser des champs personnalisés à être utilisés lors de la création de discussions. N’affecte pas les discussions existantes."
 
 msgid "Customize fields"
-msgstr "modifier les champs"
+msgstr "Personnaliser les champs"
 
 msgid "Custom fields head"
-msgstr "champs modifiés"
+msgstr "Champs personnalisés"
 
 msgid "Add field"
 msgstr "Ajouter un champ"
 
 msgid "Field name label"
-msgstr "nom du champ"
+msgstr "Nom du champ"
 
 msgid "Add field head"
-msgstr "ajouter un champ ( head )"
+msgstr "Ajouter un champ"
 
 msgid "Edit field head"
 msgstr "Modifier le champ"

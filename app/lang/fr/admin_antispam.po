@@ -25,19 +25,19 @@ msgid "Hidden checkboxes label"
 msgstr "Cases à cocher invisibles"
 
 msgid "Hidden checkboxes help"
-msgstr "Ajouter des cases à cocher invisibles aux formulaires auquels les bots ont accés. Formulaire: enregistrement, message invité, premier message utilisateur."
+msgstr "Ajouter des cases à cocher invisibles aux formulaires auxquels les bots ont accès. Formulaire: enregistrement, message invité, premier message utilisateur."
 
 msgid "Use javascript label"
 msgstr "Utiliser javascript"
 
 msgid "Use javascript help"
-msgstr "Ajouter un champ calculé en javascript aux champs du formulaire. Formulaire: enregistrement, message invité, premier message utilisateur."
+msgstr "Ajouter un champ calculé en javascript aux champs du formulaire. Formulaires : enregistrement, message invité, premier message utilisateur."
 
 msgid "Use pre-moderation label"
-msgstr "Utiliser la pré-moderation"
+msgstr "Utiliser la pré-modération"
 
 msgid "Use pre-moderation help"
-msgstr "Pré-soumettre les nouveaux sujets/messages pour modération. Voir <a href="%2$s">%1$s</a>, <a href="%4$s">%3$s</a> et les sections individuelles pour réglages spécifiques."
+msgstr "Pré-soumettre les nouveaux sujets/messages pour modération. Voir <a href=\"%2$s\">%1$s</a>, <a href=\"%4$s\">%3$s</a> et les sections individuelles pour réglages spécifiques."
 
 msgid "Hidden bots subhead"
 msgstr "bots cachés"
@@ -46,10 +46,10 @@ msgid "Temporarily block label"
 msgstr "Blocage temporaire"
 
 msgid "Temporarily block help"
-msgstr "Bloquer temporairement les adresses IP de robots cachés détéctés (se font passer pour de navigateurs, mais chargent uniquement le code html). Le blocage est actif à la troisième visite du forum. Blocage désactivé après écoulement du compteur depuis la dernière visite."
+msgstr "Bloquer temporairement les adresses IP de robots cachés détectés (se font passer pour de navigateurs, mais chargent uniquement le code html). Le blocage est actif à la troisième visite du forum. Blocage désactivé après écoulement du compteur depuis la dernière visite."
 
 msgid "Challenge page label"
-msgstr "Challenge page"
+msgstr "Page de vérification"
 
 msgid "Challenge page help"
-msgstr "Show guests (and hidden bots) the challenge page instead of the contents of the requested board page. This works based on the temporary block."
+msgstr "Montrer aux invités (et aux bots cachés) la page de vérification au lieu du contenu de la page demandée. Ceci fonctionne sur le principe du blocage temporaire."
