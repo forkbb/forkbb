@@ -16,7 +16,7 @@ msgid "Webmaster e-mail label"
 msgstr "Correo electrónico del webmaster"
 
 msgid "Webmaster e-mail help"
-msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta. <b>Debe coincidir con la configuración SMTP.</b>"
+msgstr "Esta es la dirección desde la que se enviarán todos los correos electrónicos enviados por la junta."
 
 msgid "SMTP address label"
 msgstr "Dirección del servidor SMTP"
@@ -80,3 +80,9 @@ msgstr "Email sender updated."
 
 msgid "Confirm delete help"
 msgstr "Confirm delete"
+
+msgid "Email max recipients label"
+msgstr "Destinatarios máximos"
+
+msgid "Email max recipients help"
+msgstr "El número máximo de destinatarios para un correo electrónico. Depende de tu servidor de correo."

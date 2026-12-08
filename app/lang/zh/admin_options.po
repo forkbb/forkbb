@@ -330,12 +330,6 @@ msgstr "公告消息（HTML）"
 msgid "Announcement message help"
 msgstr ""
 
-msgid "Email max recipients label"
-msgstr "最大收件人数"
-
-msgid "Email max recipients help"
-msgstr "一封邮件的最大收件人数量。取决于您的邮件服务器。"
-
 msgid "All caps message label"
 msgstr "全大写消息"
 

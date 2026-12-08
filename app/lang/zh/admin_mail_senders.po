@@ -16,7 +16,7 @@ msgid "Webmaster e-mail label"
 msgstr "站长邮箱"
 
 msgid "Webmaster e-mail help"
-msgstr "论坛发送的所有邮件将使用此地址作为发件人。<b>必须与SMTP设置匹配。</b>"
+msgstr "论坛发送的所有邮件将使用此地址作为发件人。"
 
 msgid "SMTP address label"
 msgstr "SMTP服务器地址"
@@ -80,3 +80,9 @@ msgstr "Email sender updated."
 
 msgid "Confirm delete help"
 msgstr "Confirm delete"
+
+msgid "Email max recipients label"
+msgstr "最大收件人数"
+
+msgid "Email max recipients help"
+msgstr "一封邮件的最大收件人数量。取决于您的邮件服务器。"

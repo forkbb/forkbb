@@ -16,7 +16,7 @@ msgid "Webmaster e-mail label"
 msgstr "Почта Вебмастера"
 
 msgid "Webmaster e-mail help"
-msgstr "Этот электронный адрес будет показан в поле &quot;От кого&quot; при рассылке с форума. <b>Он должен соответствовать параметрам настройки SMTP.</b>"
+msgstr "Этот электронный адрес будет показан в поле &quot;От кого&quot; при рассылке с форума."
 
 msgid "SMTP address label"
 msgstr "Сервер SMTP"
@@ -80,3 +80,9 @@ msgstr "Почтовый отправитель обновлен."
 
 msgid "Confirm delete help"
 msgstr "Подтверждаю удаление"
+
+msgid "Email max recipients label"
+msgstr "Макс. получателей"
+
+msgid "Email max recipients help"
+msgstr "Максимальное количество получателей в одном письме. Зависит от вашего почтового сервера."

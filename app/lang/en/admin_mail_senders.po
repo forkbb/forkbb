@@ -16,7 +16,7 @@ msgid "Webmaster e-mail label"
 msgstr "Webmaster email"
 
 msgid "Webmaster e-mail help"
-msgstr "This is the address that all emails sent by the board will be addressed from. <b>Must match the SMTP settings.</b>"
+msgstr "This is the address that all emails sent by the board will be addressed from."
 
 msgid "SMTP address label"
 msgstr "SMTP server address"
@@ -80,3 +80,9 @@ msgstr "Email sender updated."
 
 msgid "Confirm delete help"
 msgstr "Confirm delete"
+
+msgid "Email max recipients label"
+msgstr "Max recipients"
+
+msgid "Email max recipients help"
+msgstr "The maximum number of recipients for one email. Depends on your mail server."

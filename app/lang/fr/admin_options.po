@@ -330,12 +330,6 @@ msgstr "Message d’annonce (HTML)"
 msgid "Announcement message help"
 msgstr ""
 
-msgid "Email max recipients label"
-msgstr "Maximum de destinataires"
-
-msgid "Email max recipients help"
-msgstr "Le nombre maximum de destinataires pour un email. Dépend de votre serveur de mails."
-
 msgid "All caps message label"
 msgstr "Message en Capitales"
 
