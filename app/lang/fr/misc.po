@@ -52,10 +52,10 @@ msgid "Reason desc"
 msgstr "Entrer une courte explication de pourquoi vous signalez ce message"
 
 msgid "Subscribe redirect"
-msgstr "Votre insciption à été enregistrée."
+msgstr "Votre inscription a été enregistrée."
 
 msgid "Unsubscribe redirect"
-msgstr "Votre inscription à été supprimée."
+msgstr "Votre inscription a été supprimée."
 
 msgid "Moderate"
 msgstr "Modérer"
@@ -116,7 +116,7 @@ msgstr[1] "Supprimer les discussions"
 
 msgid "Delete topics redirect"
 msgid_plural "Delete topics redirect"
-msgstr[0] "Discussion éffacée."
+msgstr[0] "Discussion effacée."
 msgstr[1] "Les discussions ont été effacées."
 
 msgid "Open topic redirect"
@@ -237,7 +237,7 @@ msgid "Move topic btn"
 msgid_plural "Move topics btn"
 msgstr[0] "Déplacer la discussion"
 msgstr[1] "Déplacer les discussions"
-
+msgstr[2] "Déplacer les discussions"									 
 
 msgid "Open topic btn"
 msgid_plural "Open topics btn"
