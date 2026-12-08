@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace ForkBB\Core;
 
+use ArrayObject;
 use ForkBB\Core\Container;
 use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Core\Exceptions\SmtpException;
@@ -31,7 +32,6 @@ class Mail
     ];
     protected string $response;
     protected ?array $domains = null;
-    protected bool $useSMTP;
     protected array $senders;
     protected array $protocol = [
         'no'  => '',
@@ -56,17 +56,24 @@ class Mail
         foreach ($senders as $sender => $set) {
             if (true !== $set['use']) {
                 continue;
-            }
 
-            $hp = \explode(':', $set['host'], 2);
+            } elseif (empty($set['host'])) {
+                $eol             = \in_array($eol, ["\r\n", "\n", "\r"], true) ? $eol : \PHP_EOL;
+                $hp              = [0 => '', 1 => 0];
+                $set['protocol'] = 'no';
 
-            if (
-                empty($hp[1])
-                || ! \is_int($hp[1] + 0)
-                || $hp[1] < 1
-                || $hp[1] > 65535
-            ) {
-                $hp[1] = 25;
+            } else {
+                $eol = "\r\n";
+                $hp  = \explode(':', $set['host'], 2);
+
+                if (
+                    empty($hp[1])
+                    || ! \is_int($hp[1] + 0)
+                    || $hp[1] < 1
+                    || $hp[1] > 65535
+                ) {
+                    $hp[1] = 25;
+                }
             }
 
             $filter = null;
@@ -81,7 +88,7 @@ class Mail
                     )
                 );
 
-                if (! empty($ends)) {
+                if (! empty($cnds)) {
                     $filter = [
                         'sign' => $sign,
                         'cnds' => $cnds,
@@ -89,7 +96,7 @@ class Mail
                 }
             }
 
-            $this->senders[] = [
+            $this->senders[] = new ArrayObject([
                 'sender'  => $sender,
                 'host'    => $this->protocol[$set['protocol']] . $hp[0],
                 'port'    => (int) $hp[1],
@@ -101,16 +108,8 @@ class Mail
                 'auth'    => 0,
                 'log'     => '',
                 'ok'      => true,
-            ];
-        }
-
-        if (empty($this->senders)) {
-            $this->useSMTP = false;
-            $this->EOL     = \in_array($eol, ["\r\n", "\n", "\r"], true) ? $eol : \PHP_EOL;
-
-        } else {
-            $this->useSMTP = true;
-            $this->EOL     = "\r\n";
+                'eol'     => $eol,
+            ], ArrayObject::ARRAY_AS_PROPS);
         }
     }
 
@@ -204,9 +203,9 @@ class Mail
         ];
         $this->message = '';
 
-        foreach ($this->senders as &$set) {
-            $set['log'] = '';
-            $set['ok']  = true;
+        foreach ($this->senders as $set) {
+            $set->log = '';
+            $set->ok  = true;
         }
 
         unset($set);
@@ -361,7 +360,9 @@ class Mail
         $file = \rtrim($this->folder, '\\/') . '/' . $this->language . '/mail/' . $tpl;
 
         if (! \is_file($file)) {
-            throw new MailException("The template isn't found ({$file}).");
+            $this->errors[] = "The template isn't found ({$file}).";
+
+            return $this;
         }
 
         $tpl  = \trim(\file_get_contents($file));
@@ -380,17 +381,23 @@ class Mail
         }
 
         if (! \preg_match('%^(.+?)(?:\r\n\r\n|\n\n|\r\r)(.+)$%s', $tpl, $matches)) {
-            throw new MailException("Unknown format template ({$file}).");
+            $this->errors[] = "Unknown format template ({$file}).";
+
+            return $this;
         }
 
         foreach (\preg_split('%\r\n|\n|\r%', $matches[1]) as $line) {
             list($type, $value)  = \array_map('\\trim', \explode(':', $line, 2));
 
             if (! isset($this->tplHeaders[$type])) {
-                throw new MailException("Unknown template header: {$type}.");
+                $this->errors[] = "Unknown template header: {$type}.";
+
+                return $this;
 
             } elseif ('' == $value) {
-                throw new MailException("Empty template header: {$type}.");
+                $this->errors[] = "Empty template header: {$type}.";
+
+                return $this;
             }
 
             if ('Subject' === $type) {
@@ -409,14 +416,22 @@ class Mail
      */
     public function setMessage(string $message): Mail
     {
-        $this->message = \str_replace("\0", $this->EOL,
-                            \str_replace(["\r\n", "\n", "\r"], "\0",
-                                \str_replace("\0", '', \trim($message))
-                            )
-                        );
-//        $this->message = wordwrap ($this->message, 75, $this->EOL, false);
+        $this->message = \trim($message);
 
         return $this;
+    }
+
+    /**
+     * Подготавливает сообщение к отправке
+     */
+    protected function preMessage(string $message): string
+    {
+        return \str_replace("\0", $this->EOL,
+            \str_replace(["\r\n", "\n", "\r"], "\0",
+                \str_replace("\0", '', \trim($message))
+            )
+        );
+        // wordwrap ($message, 75, $this->EOL, false);
     }
 
     /**
@@ -424,8 +439,7 @@ class Mail
      */
     public function send(int|array|null $data = null): bool
     {
-        $this->errors = [];
-        $priority     = 5;
+        $priority = 5;
 
         if (\is_int($data)) {
             $priority = $data;
@@ -437,19 +451,23 @@ class Mail
             $this->to            = $data['to'];
             $this->headers       = $data['headers'];
             $this->message       = $data['message'];
-            $this->maxRecipients = $data['max'];
+//            $this->maxRecipients = $data['max'];
         }
 
         if (empty($this->to)) {
-            throw new MailException('No recipient for the email.');
-        }
+            $this->errors[] = 'No recipient for the email.';
 
-        if (! isset($this->headers['Subject'])) {
-            throw new MailException('The subject of the email is empty.');
-        }
+            return false;
 
-        if ('' === \trim($this->message)) {
-            throw new MailException('The body of the email is empty.');
+        } elseif (! isset($this->headers['Subject'])) {
+            $this->errors[] = 'The subject of the email is empty.';
+
+            return false;
+
+        } elseif ('' === \trim($this->message)) {
+            $this->errors[] = 'The body of the email is empty.';
+
+            return false;
         }
 
         $this->headers['Date'] = \gmdate('r');
@@ -462,7 +480,7 @@ class Mail
                 'to'      => $this->to,
                 'headers' => $this->headers,
                 'message' => $this->message,
-                'max'     => $this->maxRecipients,
+//                'max'     => $this->maxRecipients,
             ];
 
             if (true === $this->c->MailQueue->push($data, $priority)) {
@@ -470,12 +488,28 @@ class Mail
             }
         }
 
-        if (true === $this->useSMTP) {
-            return $this->smtp();
+        if (empty($this->senders)) {
+            $this->errors[] = 'The list of senders is empty.';
 
-        } else {
-            return $this->mail();
+            return false;
         }
+
+        foreach($this->senders as $set) {
+            $this->EOL = $set->eol;
+
+            if (empty($set->host)) {
+                $this->mail($set);
+
+            } else {
+                $this->smtp($set);
+            }
+
+            if (empty($this->to)) { // ???? может while?
+                return true;
+            }
+        }
+
+        return empty($this->to);
     }
 
     /**
@@ -483,24 +517,33 @@ class Mail
      *
      * @return bool
      */
-    protected function mail(): bool
+    protected function mail(ArrayObject $set): bool
     {
-        if (! $this->setFrom($this->c->config->o_webmaster_email, $this->c->config->o_board_title)) {
-            throw new MailException("Bad sender for mail(): {$this->c->config->o_webmaster_email}");
+        $to = $this->applyFilter($this->to, $set->filter);
+
+        if (empty($to)) {
+            return true;
+
+        } elseif (! $this->setFrom($set->sender, $this->c->config->o_board_title)) {
+            $set->ok  = false;
+            $errors[] = "Bad sender for mail(): {$set->sender}";
+
+            return false;
         }
 
         $received = [];
         $headers  = $this->headers;
         $subject  = $headers['Subject'];
+        $message  = $this->preMessage($this->message);
 
         unset($headers['Subject']);
 
         if (
-            1 === \count($this->to)
+            1 === \count($to)
             || $this->maxRecipients <= 1
         ) {
-            foreach ($this->to as $email => $name) {
-                $result = \mail($this->formatAddress($email, $name), $subject, $this->message, $headers);
+            foreach ($to as $email => $name) {
+                $result = \mail($this->formatAddress($email, $name), $subject, $message, $headers);
 
                 if (true === $result) {
                     $received[$email] = $email;
@@ -511,8 +554,7 @@ class Mail
             }
 
         } else {
-            $to        = $this->from;
-            $arrArrBcc = \array_chunk($this->to, $this->maxRecipients, true);
+            $arrArrBcc = \array_chunk($to, $this->maxRecipients, true);
 
             foreach ($arrArrBcc as $arrBcc) {
                 $tmpReceived = [];
@@ -525,7 +567,7 @@ class Mail
                 unset($name);
 
                 $headers['Bcc'] = \implode(', ', $arrBcc);
-                $result         = \mail($to, $subject, $this->message, $headers);
+                $result         = \mail($this->from, $subject, $message, $headers);
 
                 if (true === $result) {
                     $received = \array_merge($received, $tmpReceived);
@@ -544,119 +586,113 @@ class Mail
     /**
      * Отправка письма через smtp
      */
-    protected function smtp(): bool
+    protected function smtp(ArrayObject $set): bool
     {
-        $message = $this->EOL
-            . \str_replace("\n.", "\n..", $this->EOL . $this->message)
+        $to = $this->applyFilter($this->to, $set->filter);
+
+        if (empty($to)) {
+            return true;
+
+        } elseif (! $this->setFrom($set->sender, $this->c->config->o_board_title)) {
+            $set->ok  = false;
+            $errors[] = "Bad sender for smtp: {$set->sender}";
+
+            return false;
+        }
+
+        $received = [];
+        $headers  = $this->strHeaders($this->headers);
+        $message  = $this->EOL
+            . \str_replace("\n.", "\n..", $this->EOL . $this->preMessage($this->message))
             . $this->EOL
             . '.'
             . $this->EOL;
-        $headers = $this->strHeaders($this->headers);
 
-        foreach($this->senders as &$set) {
-            $received = [];
+        try {
+            if (false === $set->connect) {
+                return false;
 
-            if (! $this->setFrom($set['sender'], $this->c->config->o_board_title)) {
-                $set['ok']      = false;
-                $this->errors[] = "Bad sender for smtp: {$set['sender']}";
+            } elseif (null === $set->connect) {
+                $level = $this->c->ErrorHandler->logOnly(\E_WARNING);
 
-                continue;
-            }
+                $this->toLog($set, 'CONNECT', true);
 
-            $to = $this->applyFilter($this->to, $set['filter']);
+                $set->connect = \fsockopen($set->host, $set->port, $errno, $errstr, $set->timeout);
 
-            if (empty($to)) {
-                continue;
-            }
+                $this->c->ErrorHandler->logOnly($level);
 
-            try {
-                if (false === $set['connect']) {
-                    continue;
+                if (false === $set->connect) {
+                    $set->ok        = false;
+                    $error          = "Couldn't connect to smtp host \"{$set->host}:{$set->port}\" ({$errno}) ({$errstr}).";
+                    $this->errors[] = $error;
 
-                } elseif (null === $set['connect']) {
-                    $level = $this->c->ErrorHandler->logOnly(\E_WARNING);
+                    $this->toLog($set, $error, null);
 
-                    $this->toLog($set, 'CONNECT', true);
-
-                    $set['connect'] = \fsockopen($set['host'], $set['port'], $errno, $errstr, $set['timeout']);
-
-                    $this->c->ErrorHandler->logOnly($level);
-
-                    if (false === $set['connect']) {
-                        $set['ok']      = false;
-                        $error          = "Couldn't connect to smtp host \"{$set['host']}:{$set['port']}\" ({$errno}) ({$errstr}).";
-                        $this->errors[] = $error;
-
-                        $this->toLog($set, $error, null);
-
-                        continue;
-                    }
-
-                    \stream_set_timeout($set['connect'], $set['timeout']);
-
-                    $this->smtpData($set, null, ['220']);
+                    return false;
                 }
 
-                if (
-                    1 === \count($to)
-                    || $this->maxRecipients <= 1
-                ) {
-                    $this->smtpHello($set);
+                \stream_set_timeout($set->connect, $set->timeout);
 
-                    foreach ($to as $email => $name) {
-                        $this->smtpData($set, "MAIL FROM:<{$this->from}>", ['250']);
+                $this->smtpData($set, null, ['220']);
+            }
+
+            if (
+                1 === \count($to)
+                || $this->maxRecipients <= 1
+            ) {
+                $this->smtpHello($set);
+
+                foreach ($to as $email => $name) {
+                    $this->smtpData($set, "MAIL FROM:<{$this->from}>", ['250']);
+                    $this->smtpData($set, "RCPT TO:<{$email}>", ['250', '251']);
+                    $this->smtpData($set, 'DATA', ['354']);
+
+                    $addr = $this->formatAddress($email, $name);
+
+                    $this->smtpData($set,
+                        "To: {$addr}{$this->EOL}{$headers}{$message}",
+                        ['250'],
+                        "To: {$addr}{$this->EOL}{$headers}<email body>",
+                    );
+
+                    $received[$email] = $email;
+                }
+
+            } else {
+                $arrRecipients = \array_chunk($to, $this->maxRecipients, true);
+
+                $this->smtpHello($set);
+
+                foreach ($arrRecipients as $recipients) {
+                    $this->smtpData($set, "MAIL FROM:<{$this->from}>", ['250']);
+
+                    $tmpReceived = [];
+
+                    foreach ($recipients as $email => $name) {
                         $this->smtpData($set, "RCPT TO:<{$email}>", ['250', '251']);
-                        $this->smtpData($set, 'DATA', ['354']);
 
-                        $addr = $this->formatAddress($email, $name);
-
-                        $this->smtpData($set,
-                            "To: {$addr}{$this->EOL}{$headers}{$message}",
-                            ['250'],
-                            "To: {$addr}{$this->EOL}{$headers}<email body>",
-                        );
-
-                        $received[$email] = $email;
+                        $tmpReceived[$email] = $email;
                     }
 
-                } else {
-                    $arrRecipients = \array_chunk($to, $this->maxRecipients, true);
+                    $this->smtpData($set, 'DATA', ['354']);
+                    $this->smtpData($set,
+                        $headers . $message,
+                        ['250'],
+                        $headers . '<email body>',
+                    );
 
-                    $this->smtpHello($set);
-
-                    foreach ($arrRecipients as $recipients) {
-                        $this->smtpData($set, "MAIL FROM:<{$this->from}>", ['250']);
-
-                        $tmpReceived = [];
-
-                        foreach ($recipients as $email => $name) {
-                            $this->smtpData($set, "RCPT TO:<{$email}>", ['250', '251']);
-
-                            $tmpReceived[$email] = $email;
-                        }
-
-                        $this->smtpData($set, 'DATA', ['354']);
-                        $this->smtpData($set,
-                            $headers . $message,
-                            ['250'],
-                            $headers . '<email body>',
-                        );
-
-                        $received = \array_merge($received, $tmpReceived);
-                    }
+                    $received = \array_merge($received, $tmpReceived);
                 }
-
-            } catch (MailException $e) {
-                $set['ok']      = false;
-                $this->errors[] = $e->getMessage();
-
-                $this->toLog($set, $e->getMessage(), null);
             }
 
-            $this->to = \array_diff_key($this->to, $received);
+        } catch (MailException $e) {
+            $set->ok        = false;
+            $this->errors[] = $e->getMessage();
+
+            $this->toLog($set, $e->getMessage(), null);
         }
 
-        unset($set);
+        $this->to = \array_diff_key($this->to, $received);
 
         return empty($this->to);
     }
@@ -732,17 +768,17 @@ class Mail
     /**
      * Hello SMTP server
      */
-    protected function smtpHello(array &$set): void
+    protected function smtpHello(ArrayObject $set): void
     {
-        switch ($set['auth']) {
+        switch ($set->auth) {
             case 1:
                 $this->smtpData($set, 'EHLO ' . $this->hostname(), ['250']);
 
                 return;
             case 0:
                 if (
-                    '' !== $set['user']
-                    && '' !== $set['pass']
+                    '' !== $set->user
+                    && '' !== $set->pass
                 ) {
                     $code = $this->smtpData($set, 'EHLO ' . $this->hostname(), ['250', '500', '501', '502', '550']);
 
@@ -757,7 +793,7 @@ class Mail
 
                             $level  = $this->c->ErrorHandler->logOnly(\E_WARNING);
                             $crypto = \stream_socket_enable_crypto(
-                                $set['connect'],
+                                $set->connect,
                                 true,
                                 \STREAM_CRYPTO_METHOD_TLS_CLIENT
                             );
@@ -784,30 +820,30 @@ class Mail
                                         \substr($this->response, 4)
                                     )
                                 );
-                                $digest    = \hash_hmac('md5', $challenge, $set['pass']);
-                                $cramMd5   = \base64_encode("{$set['user']} {$digest}");
+                                $digest    = \hash_hmac('md5', $challenge, $set->pass);
+                                $cramMd5   = \base64_encode("{$set->user} {$digest}");
 
                                 $this->smtpData($set, $cramMd5, ['235'], '<HMAC-MD5>');
 
-                                $set['auth'] = 1;
+                                $set->auth = 1;
 
                                 return;
 
                             } elseif (isset($methods['LOGIN'])) {
                                 $this->smtpData($set, 'AUTH LOGIN', ['334']);
-                                $this->smtpData($set, \base64_encode($set['user']), ['334'], '<Base64(login)>');
-                                $this->smtpData($set, \base64_encode($set['pass']), ['235'], '<Base64(password)>');
+                                $this->smtpData($set, \base64_encode($set->user), ['334'], '<Base64(login)>');
+                                $this->smtpData($set, \base64_encode($set->pass), ['235'], '<Base64(password)>');
 
-                                $set['auth'] = 1;
+                                $set->auth = 1;
 
                                 return;
 
                             } elseif (isset($methods['PLAIN'])) {
-                                $plain = \base64_encode("\0{$set['user']}\0{$set['pass']}");
+                                $plain = \base64_encode("\0{$set->user}\0{$set->pass}");
 
                                 $this->smtpData($set, "AUTH PLAIN {$plain}", ['235'], 'AUTH PLAIN <Base64(login password)>');
 
-                                $set['auth'] = 1;
+                                $set->auth = 1;
 
                                 return;
 
@@ -821,20 +857,20 @@ class Mail
                             && ! isset($extn['AUTH'])
                         ) {
                             if (\function_exists('\\stream_socket_enable_crypto')) {
-                                throw new SmtpException("The server \"{$set['host']}:{$set['port']}\" requires STARTTLS.");
+                                throw new SmtpException("The server \"{$set->host}:{$set->port}\" requires STARTTLS.");
 
                             } else {
-                                throw new SmtpException("The server \"{$set['host']}:{$set['port']}\" requires STARTTLS, but \stream_socket_enable_crypto() was not found.");
+                                throw new SmtpException("The server \"{$set->host}:{$set->port}\" requires STARTTLS, but \stream_socket_enable_crypto() was not found.");
                             }
                         }
 
-                        $set['auth'] = 1;
+                        $set->auth = 1;
 
                         return;
                     }
                 }
             default:
-                $set['auth'] = -1;
+                $set->auth = -1;
 
                 $this->smtpData('HELO ' . $this->hostname(), ['250']);
         }
@@ -845,17 +881,17 @@ class Mail
      * Проверяет ответ
      * Возвращает код ответа
      */
-    protected function smtpData(array &$set, ?string $data, ?array $responseOptions, ?string $logData = null): string
+    protected function smtpData(ArrayObject $set, ?string $data, ?array $responseOptions, ?string $logData = null): string
     {
         $level = $this->c->ErrorHandler->logOnly(\E_WARNING);
 
         if (
-            \is_resource($set['connect'])
+            \is_resource($set->connect)
             && null !== $data
         ) {
             $this->toLog($set, $logData ?? $data, true);
 
-            if (false === \fwrite($set['connect'], $data . $this->EOL)) {
+            if (false === \fwrite($set->connect, $data . $this->EOL)) {
                 $this->c->ErrorHandler->logOnly($level);
 
                 throw new SmtpException('Couldn\'t send data to mail server.');
@@ -866,10 +902,10 @@ class Mail
         $responseCode   = '';
 
         while (
-            \is_resource($set['connect'])
-            && ! \feof($set['connect'])
+            \is_resource($set->connect)
+            && ! \feof($set->connect)
         ) {
-            $get = \fgets($set['connect'], 512);
+            $get = \fgets($set->connect, 512);
 
             if (false === $get) {
                 $this->c->ErrorHandler->logOnly($level);
@@ -936,12 +972,12 @@ class Mail
     }
 
     /**
-     * Сохраняет $data в лог $set['log']
+     * Сохраняет $data в лог $set->log
      */
-    protected function toLog(array &$set, string $data, ?bool $status): void
+    protected function toLog(ArrayObject $set, string $data, ?bool $status): void
     {
-        if (empty($set['log'])) {
-            $set['log'] = "Host: {$set['host']}:{$set['port']}\n---\n";
+        if (empty($set->log)) {
+            $set->log = "Host: {$set->host}:{$set->port}\n---\n";
         }
 
         $d = \date('Y-m-d H:i:s');
@@ -951,7 +987,7 @@ class Mail
             default => '------',
         };
 
-        $set['log'] .= "{$d} {$s} {$data}\n";
+        $set->log .= "{$d} {$s} {$data}\n";
     }
 
     /**
@@ -963,16 +999,16 @@ class Mail
 
         foreach ($this->senders as $set) {
             if (
-                empty($set['log'])
+                empty($set->log)
                 || (
                     true === $onlyBad
-                    && false !== $set['ok']
+                    && false !== $set->ok
                 )
             ) {
                 continue;
             }
 
-            $result[$set['sender']] = $set['log'];
+            $result[$set->sender] = $set->log;
         }
 
         return $result;
@@ -983,8 +1019,8 @@ class Mail
      */
     public function __destruct()
     {
-        foreach($this->senders as &$set) {
-            if (\is_resource($set['connect'])) {
+        foreach($this->senders as $set) {
+            if (\is_resource($set->connect)) {
                 try {
                     $this->smtpData($set, 'QUIT', null);
 
@@ -992,7 +1028,7 @@ class Mail
                     //????
                 }
 
-                \fclose($set['connect']);
+                \fclose($set->connect);
             }
         }
     }
