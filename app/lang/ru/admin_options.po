@@ -252,12 +252,6 @@ msgstr "Почта Админа"
 msgid "Admin e-mail help"
 msgstr "Адрес электронной почты администратора форума."
 
-msgid "Webmaster e-mail label"
-msgstr "Почта Вебмастера"
-
-msgid "Webmaster e-mail help"
-msgstr "Этот электронный адрес будет показан в поле &quot;От кого&quot; при рассылке с форума. Должен соответствовать настройкам локального почтового сервера, который используется для отправки электронной почты через функцию mail() в PHP."
-
 msgid "Forum subscriptions label"
 msgstr "Подписки разделов"
 
@@ -565,4 +559,4 @@ msgid "Cron for telebot help"
 msgstr "<b>ВНИМАНИЕ!!!</b> Прежде чем включать, добавьте задание в ваш планировщик заданий (cron или аналог), которое будет запускать &apos;<code>php app/cli.php send_telegram</code>&apos; каждую минуту."
 
 msgid "Configure mail senders"
-msgstr "Настроить отправителей почты (SMTP)"
+msgstr "Настроить отправителей почты"

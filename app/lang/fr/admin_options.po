@@ -252,12 +252,6 @@ msgstr "Email de l’administrateur"
 msgid "Admin e-mail help"
 msgstr "L’adresse mail de l’administrateur de ce forum."
 
-msgid "Webmaster e-mail label"
-msgstr "Email du webmaster"
-
-msgid "Webmaster e-mail help"
-msgstr "Ceci est l’adresse de la part de qui tous les emails envoyés par ce forum seront adressés. Must match the settings of the local mail server used to send email via the mail() function in PHP."
-
 msgid "Forum subscriptions label"
 msgstr "Abonnements au forum"
 
@@ -565,4 +559,4 @@ msgid "Cron for telebot help"
 msgstr "<b>ATTENTION!!!</b> Avant d'activer, ajouter la tache au planificateur de taches (cron or analogue), qui lancera &apos;<code>php cli.php send_telegram</code>&apos; chaque minute."
 
 msgid "Configure mail senders"
-msgstr "Configure email senders (SMTP)"
+msgstr "Configure email senders"

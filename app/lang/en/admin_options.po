@@ -252,12 +252,6 @@ msgstr "Admin email"
 msgid "Admin e-mail help"
 msgstr "The email address of the board administrator."
 
-msgid "Webmaster e-mail label"
-msgstr "Webmaster email"
-
-msgid "Webmaster e-mail help"
-msgstr "This is the address that all emails sent by the board will be addressed from. Must match the settings of the local mail server used to send email via the mail() function in PHP."
-
 msgid "Forum subscriptions label"
 msgstr "Forum subscriptions"
 
@@ -565,4 +559,4 @@ msgid "Cron for telebot help"
 msgstr "<b>ATTENTION!!!</b> Before turning on, add the task to your task planner (cron or analog), which will run &apos;<code>php cli.php send_telegram</code>&apos; every minute."
 
 msgid "Configure mail senders"
-msgstr "Configure email senders (SMTP)"
+msgstr "Configure email senders"

@@ -1926,23 +1926,20 @@ class Update extends Admin
         $config = $this->c->config;
 
         if (null === $config->a_email_senders) {
-            $set = [];
-
-            if (! empty($config->o_smtp_host)) {
-                $set[$config->o_webmaster_email] = [
-                    'host'     => $config->o_smtp_host,
-                    'user'     => $config->o_smtp_user,
-                    'pass'     => $config->o_smtp_pass,
-                    'protocol' => 1 === $config->b_smtp_ssl ? 'ssl' : 'no',
-                    'filter'   => '',
-                    'use'      => true,
-                ];
-            }
-
-            $config->a_email_senders = $set;
+            $set                             = [];
+            $set[$config->o_webmaster_email] = [
+                'host'     => (string) $config->o_smtp_host,
+                'user'     => (string) $config->o_smtp_user,
+                'pass'     => (string) $config->o_smtp_pass,
+                'protocol' => 1 === $config->b_smtp_ssl && ! empty($config->o_smtp_host) ? 'ssl' : 'no',
+                'filter'   => '',
+                'use'      => true,
+            ];
+            $config->a_email_senders         = $set;
         }
 
         unset($config->i_email_max_recipients);
+        unset($config->o_webmaster_email);
         unset($config->o_smtp_host);
         unset($config->o_smtp_user);
         unset($config->o_smtp_pass);

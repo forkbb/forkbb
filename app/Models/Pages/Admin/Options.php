@@ -90,7 +90,6 @@ class Options extends Admin
                     'i_avatars_size'          => 'required|integer|min:0|max:9999999',
                     'i_avatars_quality'       => 'required|integer|min:0|max:100',
                     'o_admin_email'           => 'required|string:trim|email',
-                    'o_webmaster_email'       => 'exist|string:trim|email',
                     'b_forum_subscriptions'   => 'required|integer|in:0,1',
                     'b_topic_subscriptions'   => 'required|integer|in:0,1',
                     'b_email_use_cron'        => 'required|integer|in:0,1',
@@ -139,7 +138,6 @@ class Options extends Admin
                 ])->addMessages([
                     'o_board_title'     => 'Must enter title message',
                     'o_admin_email'     => 'Invalid e-mail message',
-                    'o_webmaster_email' => 'Invalid webmaster e-mail message',
                 ]);
 
             $valid = $v->validation($_FILES + $_POST);
@@ -826,15 +824,6 @@ class Options extends Admin
                     'caption'        => 'Admin e-mail label',
                     'help'           => 'Admin e-mail help',
                     'required'       => true,
-                    'pattern'        => '.+@.+',
-                    'autocapitalize' => 'off',
-                ],
-                'o_webmaster_email' => [
-                    'type'           => 'text',
-                    'maxlength'      => (string) $this->c->MAX_EMAIL_LENGTH,
-                    'value'          => $config->o_webmaster_email,
-                    'caption'        => 'Webmaster e-mail label',
-                    'help'           => 'Webmaster e-mail help',
                     'pattern'        => '.+@.+',
                     'autocapitalize' => 'off',
                 ],
