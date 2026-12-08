@@ -20,7 +20,6 @@ use ForkBB\Models\PM\Cnst;
 use ForkBB\Models\PM\PPost;
 use ForkBB\Models\PM\PTopic;
 use ForkBB\Models\User\User;
-use ForkBB\Core\Exceptions\MailException;
 use InvalidArgumentException;
 use function \ForkBB\__;
 
