@@ -22,7 +22,7 @@ msgid "SMTP address label"
 msgstr "SMTP服务器地址"
 
 msgid "SMTP address help"
-msgstr "用于发送邮件的外部SMTP服务器地址。如果SMTP服务器不使用默认端口25，可以指定自定义端口号（例如：smtp.gmail.com:465）。"
+msgstr "用于发送邮件的外部SMTP服务器地址。如果SMTP服务器不使用默认端口25，可以指定自定义端口号（例如：smtp.gmail.com:465）。留空则使用本地邮件程序。"
 
 msgid "SMTP username label"
 msgstr "SMTP用户名"

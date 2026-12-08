@@ -217,7 +217,7 @@ class MailSenders extends Admin
                 ])->addRules([
                     'token'          => 'token:AdminMailSender',
                     'sender'         => $new ? 'required|string:trim|email|not_in:' . \implode(',', \array_keys($senders)) : 'absent', // ???? , & | в адресах?
-                    'host'           => 'required|string:trim|max:255',
+                    'host'           => 'exist|string:trim|max:255',
                     'protocol'       => 'required|string|in:no,ssl,tls',
                     'user'           => 'exist|string:trim|max:255',
                     'pass'           => 'exist|string:trim|max:255',
@@ -346,7 +346,6 @@ class MailSenders extends Admin
                             'value'     => $set['host'] ?? '',
                             'caption'   => 'SMTP address label',
                             'help'      => 'SMTP address help',
-                            'required'  => true,
                         ],
                         'protocol' => [
                             'type'    => 'radio',

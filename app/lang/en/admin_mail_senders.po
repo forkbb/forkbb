@@ -22,7 +22,7 @@ msgid "SMTP address label"
 msgstr "SMTP server address"
 
 msgid "SMTP address help"
-msgstr "The address of an external SMTP server to send emails with. You can specify a custom port number if the SMTP server doesn't run on the default port 25 (example: smtp.gmail.com:465)."
+msgstr "The address of an external SMTP server to send emails with. You can specify a custom port number if the SMTP server doesn't run on the default port 25 (example: smtp.gmail.com:465). Leave blank to use the local mail program."
 
 msgid "SMTP username label"
 msgstr "SMTP username"
