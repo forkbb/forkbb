@@ -237,7 +237,6 @@ msgid "Move topic btn"
 msgid_plural "Move topics btn"
 msgstr[0] "Déplacer la discussion"
 msgstr[1] "Déplacer les discussions"
-msgstr[2] "Déplacer les discussions"									 
 
 msgid "Open topic btn"
 msgid_plural "Open topics btn"
