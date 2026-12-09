@@ -157,27 +157,52 @@ switch ($command) {
      * Отправка писем из очереди
      * php cli.php send_mail [--log={1|2}]
      *
-     * --log=1 - пишет в лог, если есть выполненные задания или скрипт не смог получить эксклюзивную блокировку
+     * --log=1 - пишет в лог, если есть выполненные/неуспешные задания или скрипт не смог получить эксклюзивную блокировку
      * --log=2 - пишет в лог в любом случае
      */
     case 'send_mail':
         $c->user = $c->users->create(['id' => 0, 'group_id' => FORK_GROUP_GUEST]);
 
-        $result = $c->MailQueue->execute(function (array $data) use ($c) {
-            return $c->Mail->send($data);
-        });
+        $completed = 0;
+        $failed    = 0;
+        $result    = $c->MailQueue->execute($completed, $failed);
 
         if (
             ! empty($arguments['log'])
             && (
-                '2' == $arguments['log']
+                '2' === $arguments['log']
                 || (
-                    '1' == $arguments['log']
-                    && 0 !== $result
+                    '1' === $arguments['log']
+                    && (
+                        false === $result
+                        || 0 !== $completed
+                        || 0 !== $failed
+                    )
                 )
             )
         ) {
-            $c->Log->debug('CLI send_mail. Tasks completed: ' . (false === $result ? 'false' : $result), [
+            if (false === $result) {
+                $message = ' Execution locked.';
+
+            } elseif (
+                0 === $completed
+                && 0 === $failed
+            ) {
+                $message = ' No tasks.';
+
+            } else {
+                $message = '';
+
+                if (0 !== $completed) {
+                    $message .= " Tasks completed: {$completed}.";
+                }
+
+                if (0 !== $failed) {
+                    $message .= " Tasks failed: {$failed}.";
+                }
+            }
+
+            $c->Log->debug("CLI send_mail.{$message}", [
                 'time'    => \number_format(\microtime(true) - FORK_START, 3, '.', ''),
                 'headers' => false,
             ]);
@@ -217,9 +242,9 @@ switch ($command) {
         if (
             ! empty($arguments['log'])
             && (
-                '2' == $arguments['log']
+                '2' === $arguments['log']
                 || (
-                    '1' == $arguments['log']
+                    '1' === $arguments['log']
                     && 0 !== $result
                 )
             )

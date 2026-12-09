@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace ForkBB\Core\Mail;
 
+use ForkBB\Core\Container;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -25,7 +26,7 @@ class FileQueue
      */
     protected $lock;
 
-    public function __construct(string $path)
+    public function __construct(string $path, protected Container $c)
     {
         $path = \rtrim($path, '\\/');
 
@@ -59,13 +60,11 @@ class FileQueue
     /**
      * Выполняет существующие задания
      */
-    public function execute($handler): int|false
+    public function execute(int &$completed, int &$failed): bool
     {
         if (false === $this->lock()) {
             return false;
         }
-
-        $count = 0;
 
         foreach ($this->getIdList() as $file) {
             $data = \file_get_contents("{$this->path}/{$file}");
@@ -74,20 +73,22 @@ class FileQueue
                 continue;
             }
 
-            $data = \json_decode($data, true, 512, \JSON_THROW_ON_ERROR);
-
-            $result = $handler($data);
+            $data   = \json_decode($data, true, 512, \JSON_THROW_ON_ERROR);
+            $result = $this->c->Mail->send($data);
 
             if (true === $result) {
-                ++$count;
+                ++$completed;
 
                 \unlink("{$this->path}/{$file}");
+
+            } else {
+                ++$failed;
             }
         }
 
         $this->unlock();
 
-        return $count;
+        return true;
     }
 
     /**
