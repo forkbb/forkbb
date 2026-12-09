@@ -19,7 +19,7 @@ msgid "Rebuild index head"
 msgstr "Reconstruction de l’index de recherche"
 
 msgid "Rebuild index info"
-msgstr "Si vous avez ajouté, modifié ou supprimé des messages manuellement dans la base de données ou si vous avez des problèmes de recherche, vous devriez reconstruire l’index de recherche. Pour de meilleures performances, vous devriez passer le forum en mode maintenance durant la reconstruction. <b>Reconstruire l’index de recherche peut prendre un certain temps et va accroitre la charge du serveur durant le processus!</b>"
+msgstr "Si vous avez ajouté, modifié ou supprimé des messages manuellement dans la base de données ou si vous avez des problèmes de recherche, vous devriez reconstruire l’index de recherche. Pour de meilleures performances, vous devriez passer le forum en mode maintenance durant la reconstruction. <b>Reconstruire l’index de recherche peut prendre un certain temps et va accroître la charge du serveur durant le processus!</b>"
 
 msgid "Posts per cycle label"
 msgstr "Messages par cycle"
@@ -31,7 +31,7 @@ msgid "Starting post label"
 msgstr "ID du message de départ"
 
 msgid "Starting post help"
-msgstr "L’ID du message de départ pour la reconstruction. La valeur pas défaut est le premier ID disponible dans la base de données. En principe, vous ne devriez pas avoir à changer cela."
+msgstr "L’ID du message de départ pour la reconstruction. La valeur par défaut est le premier ID disponible dans la base de données. En principe, vous ne devriez pas avoir à changer cela."
 
 msgid "Empty index label"
 msgstr "Effacer l’index"
@@ -58,7 +58,7 @@ msgid "Maintenance mode label"
 msgstr "Activé"
 
 msgid "Maintenance mode help"
-msgstr "Quand activé, le forum sera uniquement accessible aux administrateurs connectés avant l’activation. Ceci devrait être utilisé si le forum nécessecite d’être arrété temporairement pour maintenance.<br><b>ATTENTION! Ne pas se déconnecter du forum en mode maintenance. Vous serez dans l’incapacité de vous connecter à nouveau.</b>"
+msgstr "Quand activé, le forum sera uniquement accessible aux administrateurs connectés avant l’activation. Ceci devrait être utilisé si le forum nécessite d’être arrêté temporairement pour maintenance.<br><b>ATTENTION! Ne pas se déconnecter du forum en mode maintenance. Vous serez dans l’incapacité de vous connecter à nouveau.</b>"
 
 msgid "Maintenance message label"
 msgstr "Message de maintenance (HTML)"

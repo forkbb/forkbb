@@ -40,16 +40,16 @@ msgid "SMTP password help"
 msgstr "Mot de passe pour le serveur SMTP. Entrer un mot de passe seulement si cela est requis par le serveur SMTP."
 
 msgid "Security protocol label"
-msgstr "Security protocol"
+msgstr "Protocole de sécurité"
 
 msgid "Security protocol help"
-msgstr "Encrypt data transmission between the board and the SMTP server. Ne devrait être utilisé que si le serveur SMTP le requiert, et que votre version de PHP supporte SSL."
+msgstr "Chiffrer les données transmises entre le forum et le serveur SMTP. Ne devrait être utilisé que si le serveur SMTP le requiert, et que votre version de PHP supporte SSL."
 
 msgid "Mail Senders"
-msgstr "Email senders"
+msgstr "Fournisseurs de messagerie"
 
 msgid "Sender label"
-msgstr "Sender"
+msgstr "Fournisseur de messagerie"
 
 msgid "Position label"
 msgstr "Position"
@@ -58,28 +58,28 @@ msgid "Allow label"
 msgstr "Autoriser"
 
 msgid "Mail senders updated redirect"
-msgstr "The email senders table has been updated."
+msgstr "La table des fournisseurs de messagerie a été mise à jour."
 
 msgid "New sender"
-msgstr "New sender"
+msgstr "Nouveau fournisseur de messagerie"
 
 msgid "Email filter label"
-msgstr "Email filter"
+msgstr "Filtre email"
 
 msgid "Email filter help"
-msgstr "To restrict the use of the current sender.<br>Examples:<br>1. <code><b>@gmail.com,.org</b></code> — use the sender only for Gmail email addresses (<i><b>*@gmail.com</b></i>) and all domains within the <i><b>.org</b></i> zone;<br>2. <code><b>!user@examle.com,@mail.ru</b></code> — do not use the sender for the email address <i><b>user@examle.com</b></i> or for any addresses ending in <i><b>@mail.ru</b></i>."
+msgstr "Pour restreindre l'usage du fournisseur courant.<br>Exemples:<br>1. <code><b>@gmail.com,.org</b></code> — utiliser ce fournisseur uniquement pour les adresses Gmail(<i><b>*@gmail.com</b></i>) et pour tous les domaines de la zone <i><b>.org</b></i> ;<br>2. <code><b>!user@exemple.com,@mail.ru</b></code> — ne pas utiliser ce fournisseur pour cette adresse email <i><b>user@exemple.com</b></i> ou pour aucunes adresses finissant en <i><b>@mail.ru</b></i>."
 
 msgid "Sender deleted redirect"
-msgstr "Email sender deleted."
+msgstr "Fournisseur de messagerie effacé."
 
 msgid "Sender added redirect"
-msgstr "Email sender added."
+msgstr "Fournisseur de messagerie ajouté."
 
 msgid "Sender updated redirect"
-msgstr "Email sender updated."
+msgstr "Fournisseur de messagerie mis à jour."
 
 msgid "Confirm delete help"
-msgstr "Confirm delete"
+msgstr "Confirmer l'effacement"
 
 msgid "Email max recipients label"
 msgstr "Maximum de destinataires"

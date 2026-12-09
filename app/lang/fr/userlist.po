@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=2; plural=(n >= 1);\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: ForkBB\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
@@ -13,10 +13,10 @@ msgstr ""
 "Language: fr\n"
 
 msgid "User search head"
-msgstr "Rechercher utilisateur"
+msgstr "Rechercher un utilisateur"
 
 msgid "User sort head"
-msgstr "classer les utilisateurs"
+msgstr "Classer les utilisateurs"
 
 msgid "User search info"
 msgstr "Utiliser le caractère générique (*) et le point d’interrogation (?) pour les correspondances partielles."
@@ -36,7 +36,7 @@ msgstr[0] "<b>%s</b><small> message,</small>"
 msgstr[1] "<b>%s</b><small> messages,</small>"
 
 msgid "<small>registered: </small><b>%s</b>"
-msgstr "<small>inscrit le: </small><b>%s</b>"
+msgstr "<small>inscrit le : </small><b>%s</b>"
 
 msgid "No users found"
 msgstr "Pas d’utilisateur trouvé correspondant à vos critères."
@@ -45,7 +45,7 @@ msgid "Search btn"
 msgstr "Rechercher"
 
 msgid "Sort users by"
-msgstr "Classer la liste d’utilisateur par"
+msgstr "Classer la liste d’utilisateurs par"
 
 msgid "Sort by name"
 msgstr "Nom"
@@ -60,7 +60,7 @@ msgid "User sort order"
 msgstr "Ordre de classement de la liste utilisateur"
 
 msgid "Ascending"
-msgstr "Ascendant"
+msgstr "Croissant"
 
 msgid "Descending"
-msgstr "Descendant"
+msgstr "Décroissant"

@@ -19,10 +19,10 @@ msgid "Censored word label"
 msgstr "Mot censuré"
 
 msgid "Replacement label"
-msgstr "mot(s) de remplacement "
+msgstr "Mot(s) de remplacement"
 
 msgid "Censor words label"
-msgstr "mot censuré"
+msgstr "Activer la censure de mots"
 
 msgid "Censor words help"
 msgstr "Activer ceci pour censurer des mots spécifiques sur le forum."

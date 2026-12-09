@@ -25,10 +25,9 @@ msgid "Reg cancel"
 msgstr "Vous n’avez pas accepté les règles du forum."
 
 msgid "Agree"
-msgstr "Agréer"
-
+msgstr "Accepter
 msgid "Reg email"
-msgstr "Merci de vous être enregistré. Un mail avec un lien à cliquer pour activer votre compte a été envoyé à l’adresse fournie. Si celui ci ne vous parvenait pas vous pouvez contacter l’administrateur de ce forum à <a href=\"mailto:%1$s\">%1$s</a>."
+msgstr "Merci de vous être enregistré. Un mail avec un lien à cliquer pour activer votre compte a été envoyé à l’adresse fournie. Si celui-ci ne vous parvenait pas vous pouvez contacter l’administrateur de ce forum à <a href=\"mailto:%1$s\">%1$s</a>."
 
 msgid "Reg complete"
 msgstr "Enregistrement finalisé. Vous pouvez accéder au forum."
@@ -37,10 +36,10 @@ msgid "Email help"
 msgstr "Veuillez entrer une adresse mail valide."
 
 msgid "Email help2"
-msgstr "Veuillez entrer une adresse mail valide. Celle ci sera utilisée pour activer votre compte sur ce forum."
+msgstr "Veuillez entrer une adresse mail valide. Celle-ci sera utilisée pour activer votre compte sur ce forum."
 
 msgid "Error welcom mail"
-msgstr "Erreur lors de l’envoi du mail. Utilisez le lien de redéfinition d’un nouveau mot de passe pour activer votre compte, ou contactez l’administrateur à <a href=\"mailto:%1$s\">%1$s</a>."
+msgstr "Erreur lors de l’envoi du mail. Utilisez le lien de réinitialisation du mot de passe pour activer votre compte, ou contactez l’administrateur à <a href=\"mailto:%1$s\">%1$s</a>."
 
 msgid "Agree and privacy %s"
-msgstr "J'accepte les règles et la <a href="%s">politique de confidentialité</a>"
+msgstr "J'accepte les règles et la <a href=\"%s\">politique de confidentialité</a>"

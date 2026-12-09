@@ -13,16 +13,16 @@ msgstr ""
 "Language: fr\n"
 
 msgid "Details"
-msgstr "Details:"
+msgstr "Details :"
 
 msgid "Name"
-msgstr "Nom du package"
+msgstr "Nom de l'extension"
 
 msgid "Description"
 msgstr "Description"
 
 msgid "Release date"
-msgstr "date de parution"
+msgstr "Date de parution"
 
 msgid "Homepage"
 msgstr "page d'accueil"
@@ -31,10 +31,10 @@ msgid "Licence"
 msgstr "Licence"
 
 msgid "Requirements"
-msgstr "Exigences:"
+msgstr "Exigences :"
 
 msgid "Authors"
-msgstr "Auteur(s):"
+msgstr "Auteur(s) :"
 
 msgid "php"
 msgstr "version PHP"
@@ -49,16 +49,16 @@ msgid "Disabled"
 msgstr "Désactivé"
 
 msgid "Disabled, package changed"
-msgstr "Désactivé, logiciel changé"
+msgstr "Désactivé, paquet changé"
 
 msgid "Enabled"
 msgstr "Activé"
 
 msgid "Enabled, package changed"
-msgstr "Activé, mais le logiciel à changé!"
+msgstr "Activé, mais le paquet a changé !"
 
 msgid "Crash"
-msgstr "Crash, logiciel non trouvé!"
+msgstr "Crash, paquet non trouvé !"
 
 msgid "Install_"
 msgstr "Installer"
@@ -67,7 +67,7 @@ msgid "Uninstall_"
 msgstr "Désinstaller"
 
 msgid "Enable_"
-msgstr "activer"
+msgstr "Activer"
 
 msgid "Disable_"
 msgstr "Désactiver"
@@ -79,7 +79,7 @@ msgid "Downdate_"
 msgstr "Annuler la mise à jour"
 
 msgid "Package version"
-msgstr "Version du pack logiciel"
+msgstr "Version de l'extension"
 
 msgid "Extension not found"
 msgstr "Extension non trouvée."
@@ -127,7 +127,7 @@ msgid "Bad symlink"
 msgstr "Mauvais lien."
 
 msgid "Target '%s' not found"
-msgstr "Cible '%s' non trouvé."
+msgstr "Cible '%s' non trouvée."
 
 msgid "Link '%s' already exists"
 msgstr "Le lien '%s' existe déjà."

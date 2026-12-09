@@ -13,7 +13,7 @@ msgstr ""
 "Language: fr\n"
 
 msgid "Log name"
-msgstr "Log name"
+msgstr "Nom du journal"
 
 msgid "Level emergency"
 msgstr "Urgence"

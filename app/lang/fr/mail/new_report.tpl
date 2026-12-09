@@ -1,9 +1,9 @@
-Subject: Rapport ({!forumId!}) - '{!topicSubject!}'
+Subject: Signalement ({!forumId!}) - '{!topicSubject!}'
 
 L'utilisateur '{!username!}' a signalé le message suivant : {!postLink!}
 
-Raison: {!reason!}
+Raison : {!reason!}
 
 --
-{!fMailer!} Mailer
+{!fMailer!}
 (Ne pas répondre à ce message)

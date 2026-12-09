@@ -67,7 +67,7 @@ msgid "Hidden text"
 msgstr "Texte caché"
 
 msgid "Announcement"
-msgstr "Annonce:"
+msgstr "Annonce :"
 
 msgid "Options"
 msgstr "Options"
@@ -85,7 +85,7 @@ msgid "The ban expires %s"
 msgstr "Le bannissement expire après %s"
 
 msgid "Ban message for you"
-msgstr "L'administrateur/modérateur qui vous à banni à laisser ce message:"
+msgstr "L'administrateur/modérateur qui vous a banni a laissé ce message :"
 
 msgid "Ban message contact %s"
 msgstr "Pour contester ce bannissement vous pouvez contacter <a href=\"mailto:%1$s\">%1$s</a>."
@@ -115,16 +115,16 @@ msgid "Redirecting..."
 msgstr "<br><a href=\"%s\">Redirection…</a>"
 
 msgid "on"
-msgstr "allumé"
+msgstr "activé"
 
 msgid "off"
-msgstr "éteint"
+msgstr "désactivé"
 
 msgid "Last post"
-msgstr "dernier message"
+msgstr "Dernier message"
 
 msgid "by %s"
-msgstr "par <span translate="no">%s</span>"
+msgstr "par <span translate=\"no\">%s</span>"
 
 msgid "New posts"
 msgstr "Nouveaux messages"
@@ -178,17 +178,17 @@ msgid "Replies"
 msgstr "Réponses"
 
 msgid "%s Reply"
-msgid_plural "%s Réponses"
+msgid_plural "%s Replies"
 msgstr[0] "<b class=\"f-num\">%s</b><span class=\"f-txt\"> Réponse</span>"
 msgstr[1] "<b class=\"f-num\">%s</b><span class=\"f-txt\"> Réponses</span>"
 
 msgid "%s View"
-msgid_plural "%s Vues"
+msgid_plural "%s Views"
 msgstr[0] "<b class=\"f-num\">%s</b><span class=\"f-txt\"> Vue</span>"
 msgstr[1] "<b class=\"f-num\">%s</b><span class=\"f-txt\"> Vues</span>"
 
 msgid "Pages"
-msgstr "Pages:"
+msgstr "Pages :"
 
 msgid "Page %s"
 msgstr "Page %s"
@@ -197,10 +197,10 @@ msgid "Page %1$s of %2$s"
 msgstr "Page %1$s sur %2$s ·"
 
 msgid "Image link"
-msgstr "image"
+msgstr "Image"
 
 msgid "%s wrote"
-msgstr "<span translate="no">%s</span> à écrit:"
+msgstr "<span translate=\"no\">%s</span> a écrit :"
 
 msgid "Previous"
 msgstr "Précédent"
@@ -239,10 +239,10 @@ msgid "Home page"
 msgstr "Page d’accueil"
 
 msgid "User list"
-msgstr "liste d’utilisateurs"
+msgstr "Liste d’utilisateurs"
 
 msgid "List of users"
-msgstr "liste d’utilisateurs"
+msgstr "Liste d’utilisateurs"
 
 msgid "Rules"
 msgstr "Règles"
@@ -260,13 +260,13 @@ msgid "Search"
 msgstr "Recherche"
 
 msgid "Search topics and posts"
-msgstr "Recherche messages et discussions"
+msgstr "Rechercher des messages et discussions"
 
 msgid "Register"
 msgstr "S’enregistrer"
 
 msgid "Login"
-msgstr "Entrer"
+msgstr "Se connecter"
 
 msgid "Profile"
 msgstr "Profil"
@@ -290,7 +290,7 @@ msgid "PM"
 msgstr "MP"
 
 msgid "PM %s"
-msgstr "<span class="f-spantxtpm">MP </span><b>(%s)</b>"
+msgstr "<span class=\"f-spantxtpm\">MP </span><b>(%s)</b>"
 
 msgid "Private messages"
 msgstr "Messages privés"
@@ -299,19 +299,19 @@ msgid "Send PM"
 msgstr "Envoyer un message privé"
 
 msgid "Board footer"
-msgstr "Pied de page forum:"
+msgstr "Pied de page forum :"
 
 msgid "Powered by"
 msgstr "Propulsé par <a href=\"https://forkbb.org\">ForkBB</a>"
 
 msgid "Debug table"
-msgstr "Informations de débugging:"
+msgstr "Informations de débogage :"
 
 msgid "Generated in %1$s, %2$s queries"
 msgstr "Généré en %1$s secondes, %2$s requêtes exécutées"
 
 msgid "Memory %1$s, Peak %2$s"
-msgstr "Usage mémoire: %1$s (Pic: %2$s)"
+msgstr "Usage mémoire : %1$s (Pic : %2$s)"
 
 msgid "Query times"
 msgstr "Temps (s)"
@@ -320,37 +320,37 @@ msgid "Query"
 msgstr "Requête"
 
 msgid "The most recent posts at %s board"
-msgstr "Le plus récent message sur \"%s\" ."
+msgstr "Les messages les plus récents sur \"%s\" ."
 
 msgid "The most recent posts in %s forum"
-msgstr "Le plus récent message sur \"%s\"."
+msgstr "Les messages les plus récents dans le forum \"%s\"."
 
 msgid "The most recent posts in %s topic"
-msgstr "Le plus récent message sur \"%s\" sujets."
+msgstr "Les messages les plus récents dans la discussion \"%s\" ."
 
 msgid "RSS reply"
 msgstr "Re: "
 
 msgid "RSS active topics feed"
-msgstr "RSS active topics feed"
+msgstr "Flux RSS des discussions actives"
 
 msgid "Atom active topics feed"
-msgstr "Atom active topics feed"
+msgstr "Flux Atom des discussions actives"
 
 msgid "RSS forum feed"
-msgstr "RSS forum feed"
+msgstr "Flux RSS du forum"
 
 msgid "Atom forum feed"
-msgstr "Atom forum feed"
+msgstr "Flux Atom du forum"
 
 msgid "RSS topic feed"
-msgstr "RSS topic feed"
+msgstr "Flux RSS de la discussion"
 
 msgid "Atom topic feed"
-msgstr "Atom topic feed"
+msgstr "Flux Atom de la discussion"
 
 msgid "After time"
-msgstr "Added later"
+msgstr "Ajouté plus tard"
 
 msgid "After time s"
 msgstr " s"
@@ -362,7 +362,7 @@ msgid "After time H"
 msgstr " h"
 
 msgid "After time d"
-msgstr " d"
+msgstr " j"
 
 msgid "New reports"
 msgstr "<a href=\"%s\">Il y a de nouveaux signalements</a>"
@@ -401,22 +401,22 @@ msgid "Find latest active topics"
 msgstr "Trouver les derniers sujets actifs"
 
 msgid "Unanswered topics"
-msgstr "Discussions sans réponses"
+msgstr "Discussions sans réponse"
 
 msgid "Find unanswered topics"
 msgstr "Trouver des discussions sans réponse"
 
 msgid "Topics with your posts"
-msgstr "Discussion avec vos messages"
+msgstr "Discussions avec vos messages"
 
 msgid "Find topics with your posts"
 msgstr "Trouver les discussions avec vos messages"
 
 msgid "Male"
-msgstr "Mâle"
+msgstr "Homme"
 
 msgid "Female"
-msgstr "Femelle"
+msgstr "Femme"
 
 msgid "Save changes"
 msgstr "Enregistrer"
@@ -443,7 +443,7 @@ msgid "Subscribe"
 msgstr "S’abonner"
 
 msgid "Post from topic %s"
-msgstr "Ce message à été déplacé de la discussion &quot;%s&quot;"
+msgstr "Ce message a été déplacé de la discussion &quot;%s&quot;"
 
 msgid "The search may be case sensitive"
 msgstr "La recherche peut être sensible à la casse pour les langues non latines."
@@ -494,7 +494,7 @@ msgid ":shock:"
 msgstr "Choqué"
 
 msgid "Drafts (%s)"
-msgstr "<span class="f-spantxtpm">Brouillons </span><b>(%s)</b>"
+msgstr "<span class=\"f-spantxtpm\">Brouillons </span><b>(%s)</b>"
 
 msgid "Your drafts"
 msgstr "Vos brouillons"
@@ -512,13 +512,13 @@ msgid "bb hide %s posts"
 msgstr "Ce contenu est visible pour les utilisateurs totalisant %s ou plus de messages."
 
 msgid "Pre-moderation"
-msgstr "Pre-moderation"
+msgstr "Pré-modération"
 
 msgid "Queue of new topics and posts for moderation"
 msgstr "Liste des nouveaux sujets et messages pour modération"
 
 msgid "Pre-moderation (%s)"
-msgstr "<span class="f-spantxtpm">Pre-moderation </span><b>(%s)</b>"
+msgstr "<span class=\"f-spantxtpm\">Pré-modération </span><b>(%s)</b>"
 
 msgid "Temporary IP blocking"
 msgstr "Votre IP a été bloquée temporairement."
@@ -527,7 +527,7 @@ msgid "Topic bookmarks"
 msgstr "Sujets favoris"
 
 msgid "Find topic bookmarks"
-msgstr "Trouvers les sujets dans vos favoris"
+msgstr "Trouver les sujets dans vos favoris"
 
 msgid "Detecting bots on board"
 msgstr "Bonjour !<br><br>Si vous êtes humain, rafraîchissez cette page, ou cliquez sur ce <a href=\"%s\">lien</a>."

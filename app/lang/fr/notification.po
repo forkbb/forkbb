@@ -22,19 +22,19 @@ msgid "You been quoted and mentioned"
 msgstr "⚠ Vous avez été cité et mentionné dans cette discussion"
 
 msgid "Topic %1$s Post %2$s User %3$s"
-msgstr "[url=%2$s]message [/url] par [b]%3$s[/b] dans le sujet \"[i]%1$s[/i]\"."
+msgstr "[url=%2$s]Message [/url] par [b]%3$s[/b] dans le sujet \"[i]%1$s[/i]\"."
 
 msgid "Notification subject title"
 msgstr "🔔 Notifications"
 
 msgid "New PM: %s"
-msgstr "📨 Nouveau message personnel \"%s\""
+msgstr "📨 Nouveau message privé \"%s\""
 
 msgid "User %1$s sent PM. Located %2$s"
-msgstr "[b]%1$s[/b] vous a envoyé un message personnel.\nCe message se situe [url]%2$s[/url]."
+msgstr "[b]%1$s[/b] vous a envoyé un message privé.\nCe message se situe ici [url]%2$s[/url]."
 
 msgid "New post"
-msgstr "💬 New post"
+msgstr "💬 Nouvelle publication"
 
 msgid "New topic"
-msgstr "📄 New topic"
+msgstr "📄 Nouveau sujet"

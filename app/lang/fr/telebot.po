@@ -34,10 +34,10 @@ msgid "Setting information"
 msgstr "Vous pouvez configurer ce bot dans votre profil de forum."
 
 msgid "Bot is connected, set it up"
-msgstr "Le bot est connecté, configurer le dans votre profil sur le forum."
+msgstr "Le bot est connecté, configurez-le dans votre profil sur le forum."
 
 msgid "Delete telebot"
 msgstr "Désactiver ce bot"
 
 msgid "Delete telebot info"
-msgstr "Une fois que vous aurez désactivé ce bot, vous pouvez effacer le chat avec celui ci dans l'application Telegram (mais ne le bloquez pas)."
+msgstr "Une fois que vous aurez désactivé ce bot, vous pouvez effacer le chat avec celui-ci dans l'application Telegram (mais ne le bloquez pas)."

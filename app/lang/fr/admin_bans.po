@@ -13,7 +13,7 @@ msgstr ""
 "Language: fr\n"
 
 msgid "No user message"
-msgstr "Aucun utilisateur enregistré sous ce nom d\'utilisateur. Si vous souhaitez ajouter un bannissement n’étant pas associé à un nom d’utilisateur veuillez laisser le champ du nom d’utilisateur vide."
+msgstr "Aucun utilisateur enregistré sous ce nom d'utilisateur. Si vous souhaitez ajouter un bannissement n’étant pas associé à un nom d’utilisateur veuillez laisser le champ du nom d’utilisateur vide."
 
 msgid "No user ID message"
 msgstr "Aucun utilisateur inscrit avec cet ID."
@@ -34,19 +34,19 @@ msgid "Cannot ban guest message"
 msgstr "L’utilisateur invité ne peut être banni."
 
 msgid "Invalid IP message (%s)"
-msgstr "Vous avez entré une IP/plage d’IP invalide.(%s)."
+msgstr "Vous avez entré une IP/plage d’IP invalide (%s)."
 
 msgid "Invalid e-mail message"
 msgstr "L’adresse électronique (ex. : utilisateur@domaine.com) ou le nom de domaine d’adresse électronique (ex. : domaine.com) que vous avez indiqué est invalide."
 
 msgid "Invalid date message"
-msgstr "Vous avez entré une une date de fin invalide. Le bannissement doit être d'au moins un jour."
+msgstr "Vous avez entré une date de fin invalide. Le bannissement doit être d'au moins un jour."
 
 msgid "Ban added redirect"
 msgstr "Bannissement ajouté."
 
 msgid "Ban edited redirect"
-msgstr "Bannissement edité."
+msgstr "Bannissement modifié."
 
 msgid "Ban removed redirect"
 msgstr "Bannissement supprimé."
@@ -58,10 +58,10 @@ msgid "Add ban subhead"
 msgstr "Ajouter un bannissement"
 
 msgid "Edit ban head"
-msgstr "Editer bannissement"
+msgstr "Modifier le bannissement"
 
 msgid "Edit ban subhead"
-msgstr "Editer le sous-titre de bannissement "
+msgstr "Modifier le bannissement "
 
 msgid "Username label"
 msgstr "Utilisateur"
@@ -100,10 +100,10 @@ msgid "Order by expire"
 msgstr "tri par date d’expiration"
 
 msgid "Ascending"
-msgstr "Montant"
+msgstr "Croissant"
 
 msgid "Descending"
-msgstr "Descendant"
+msgstr "Décroissant"
 
 msgid "Submit search"
 msgstr "Soumettre la recherche"
@@ -112,7 +112,7 @@ msgid "E-mail label"
 msgstr "Email"
 
 msgid "E-mail help"
-msgstr "L’adresse email ou le domaine que vous vouhaitez bannir (e.g. someone@somewhere.com, somewhere.com or .com)."
+msgstr "L’adresse email ou le domaine que vous vouhaitez bannir (exemple: someone@somewhere.com, somewhere.com or .com)."
 
 msgid "IP label"
 msgstr "Ip ou plage ip"
@@ -127,13 +127,13 @@ msgid "Ban message help"
 msgstr "Message qui sera affiché à l’utilisateur lors de ses prochaines visites au forum."
 
 msgid "Message expiry subhead"
-msgstr "Date d’expiration du message"
+msgstr "Message et expiration"
 
 msgid "Expire date label"
 msgstr "Date d'expiration"
 
 msgid "Expire date help"
-msgstr "La date à laquelle le bannissement va prendre fin automatiquement (format: yyyy-mm-dd). Laisser vide pour une suppression manuelle."
+msgstr "La date à laquelle le bannissement va prendre fin automatiquement (format: aaaa-mm-jj). Laisser vide pour une suppression manuelle."
 
 msgid "Results head"
 msgstr "Résultats de recherche"
@@ -145,7 +145,7 @@ msgid "Results e-mail head"
 msgstr "Email"
 
 msgid "Results IP address head"
-msgstr "IP/IP-ranges"
+msgstr "IP / Plages d’IP"
 
 msgid "Results expire head"
 msgstr "Expiration"
@@ -160,7 +160,7 @@ msgid "Results actions head"
 msgstr "Actions"
 
 msgid "Search results legend"
-msgstr "Selectionner comment voir les résultats de recherche"
+msgstr "Sélectionner comment voir les résultats de recherche"
 
 msgid "No bans found"
 msgstr "Aucun bannissement trouvé qui respecte ces critères."

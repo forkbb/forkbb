@@ -1,4 +1,4 @@
-Subject: Reply to topic: {!topicSubject!}
+Subject: Réponse au sujet: {!topicSubject!}
 Content-Type: text/html; charset=UTF-8
 
 <html lang="fr" dir="ltr">
@@ -10,7 +10,7 @@ Content-Type: text/html; charset=UTF-8
 <body>
   <p>'{{replier}}' a répondu à la discussion '<a href="{!topicLink!}">{{topicSubject}}</a>' que vous suivez. Il se peut qu’il y ait davantage de nouvelles réponses, mais ce sera la seule notification jusqu’à ce que vous visitiez à nouveau le forum.</p>
   <p></p>
-  <p>Contenu du message:</p>
+  <p>Contenu du message :</p>
   <p>-----------------------------------------------------------------------</p>
   <p></p>
   <div class="f-post-body">
@@ -21,10 +21,10 @@ Content-Type: text/html; charset=UTF-8
   <p></p>
   <p>-----------------------------------------------------------------------</p>
   <p></p>
-  <p>Vous pouvez vous désabonner de cette discussion en visitant <a href="{!unsubscribeLink!}">link</a> et cliquer {!button!} sur le bouton situé en bas de page.</p>
+  <p>Vous pouvez vous désabonner de cette discussion en visitant <a href="{!unsubscribeLink!}">ce lien</a> et cliquer sur le bouton {!button!} situé en bas de page.</p>
   <p></p>
   <p>--</p>
-  <p>{{fMailer}} Mailer</p>
+  <p>{{fMailer}} </p>
   <p>(Ne pas répondre à ce message)</p>
 </body>
 </html>

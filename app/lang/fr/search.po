@@ -16,7 +16,7 @@ msgid "User search"
 msgstr "Recherche utilisateur"
 
 msgid "Search info"
-msgstr "Pour une recherche par mot clef, entrer un ou des termes à rechercher. Séparer ces termes par des espaces. Utiliser AND, OR et NOT (et, ou et pas) pour affiner la recherche. Pour une recherche par auteur, entrer le nom d’utilisateur de l’auteur des messages que vous recherchez. Utilisez le caratère générique * pour des correpondances partielles."
+msgstr "Pour une recherche par mot clef, entrer un ou des termes à rechercher. Séparer ces termes par des espaces. Utiliser AND, OR et NOT (et, ou et pas) pour affiner la recherche. Pour une recherche par auteur, entrer le nom d’utilisateur de l’auteur des messages que vous recherchez. Utilisez le caractère générique * pour des correspondances partielles."
 
 msgid "Keyword search"
 msgstr "Recherche par mot(s) clef"
@@ -46,7 +46,7 @@ msgid "Message only"
 msgstr "Textes des messages seulement"
 
 msgid "Topic only"
-msgstr "Titre des discussion seulement"
+msgstr "Titre des discussions seulement"
 
 msgid "Sort by"
 msgstr "Classé par"
@@ -73,10 +73,10 @@ msgid "Sort by forum"
 msgstr "Forum"
 
 msgid "Ascending"
-msgstr "Ascendant"
+msgstr "Croissant"
 
 msgid "Descending"
-msgstr "Descendant"
+msgstr "Décroissant"
 
 msgid "Show as"
 msgstr "Montrer les résultats comme"
@@ -94,7 +94,7 @@ msgid "Quick search new"
 msgstr "Nouvelle"
 
 msgid "Quick search latest_active_topics"
-msgstr "Dernièrs sujets actifs"
+msgstr "Derniers sujets actifs"
 
 msgid "Quick search unanswered_topics"
 msgstr "Non répondus"
@@ -121,19 +121,19 @@ msgid "Quick search show_last"
 msgstr "Derniers messages"
 
 msgid "Quick search topic_bookmarks"
-msgstr "Topics from your bookmarks"
+msgstr "Sujets dans vos marque-pages"
 
 msgid "Search query: %s"
-msgstr "Requête: «%s»"
+msgstr "Requête: « %s »"
 
 msgid "Search query: %1$s and Author: %2$s"
-msgstr "Requête: «%1$s» - Auteur: «%2$s»"
+msgstr "Requête: « %1$s » - Auteur: « %2$s »"
 
 msgid "No hits"
-msgstr "Aucun résultat ne corresopnd à vos critères de recherche."
+msgstr "Aucun résultat ne correspond à vos critères de recherche."
 
 msgid "Too many coincidences"
-msgstr "Trop de coincidences."
+msgstr "Trop de coïncidences."
 
 msgid "Go to post"
 msgstr "Aller au message"
@@ -163,28 +163,28 @@ msgid "Forum indent"
 msgstr "◦ ◦ "
 
 msgid "There is no word for search: '%s'"
-msgstr "Il n’y a pas de mot à rechercher: '%s'"
+msgstr "Il n’y a pas de mot à rechercher : '%s'"
 
 msgid "Logical operator at the end of the search query: '%s'"
-msgstr "Opérateur logique à la fin de la requête: '%s'"
+msgstr "Opérateurs logiques à la fin de la requête : '%s'"
 
 msgid "The order of brackets is broken: '%s'"
-msgstr "L’ordre des parenthèses est invalide: '%s'"
+msgstr "L’ordre des parenthèses est invalide : '%s'"
 
 msgid "Empty subquery: '%s'"
-msgstr "Sous requête vide: '%s'"
+msgstr "Sous requête vide : '%s'"
 
 msgid "Logical operator at the end of the search subquery: '%s'"
-msgstr "Opérateur logique à la fin de la sous requête: '%s'"
+msgstr "Opérateurs logiques à la fin de la sous-requête : '%s'"
 
 msgid "Logical operator at the beginning of the search (sub)query: '%s'"
-msgstr "Opérateur logique au début de la (sous)requête: '%s'"
+msgstr "Opérateurs logiques au début de la (sous)requête : '%s'"
 
 msgid "Logical operators follow one after another: '%s'"
-msgstr "Opérateurs logique à la suite l’un de l’autre: '%s'"
+msgstr "Opérateurs logiques à la suite l’un de l’autre : '%s'"
 
 msgid "Set up"
-msgstr "Installation"
+msgstr "Configurer"
 
 msgid "Odd number of quotes: '%s'"
-msgstr "Nombre étrange de guillemets: '%s'"
+msgstr "Nombre impair de guillemets: '%s'"

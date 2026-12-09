@@ -28,13 +28,13 @@ msgid "Answer type label"
 msgstr "Nombre de réponses"
 
 msgid "Answer type help"
-msgstr "Nombre aximum de réponses pour le vote."
+msgstr "Nombre maximum de réponses pour le vote."
 
 msgid "Answer %s label"
 msgstr "Réponse %s"
 
 msgid "Question number %s is preceded by an empty question"
-msgstr "Question numéro %s est précédée par une question vide."
+msgstr "La question numéro %s est précédée par une question vide."
 
 msgid "For question number %s, the structure of answers is broken"
 msgstr "Pour la question numéro %s, la structure des réponses est invalide."
@@ -43,10 +43,10 @@ msgid "Answer number %1$s is preceded by an empty answer (question number %2$s)"
 msgstr "La réponse %1$s est précédée par une réponse vide (question numéro %2$s)."
 
 msgid "For question number %s, there is no value for the maximum number of answers for voting"
-msgstr "Pour la question numéro %s, il n’y a pas de valeur pour le maximum de réponse."
+msgstr "Pour la question numéro %s, il n’y a pas de valeur pour le maximum de réponses."
 
 msgid "For question number %s, the maximum number of answers for voting more answers"
-msgstr "Pour la question numéro %s, Le nombre maximum de réponses ."
+msgstr "Pour la question numéro %s, le nombre maximum de réponses dépasse le nombre de réponses proposées."
 
 msgid "Requires at least two answers per question (%s)"
 msgstr "Requiert au moins deux réponses par question (%s)."
@@ -61,7 +61,7 @@ msgid "You can choose up to %s answers"
 msgstr "Vous pouvez choisir jusqu’à %s réponses."
 
 msgid "In total voted: %s"
-msgstr "Votes total: %s"
+msgstr "Total des votes: %s"
 
 msgid "Poll duration label"
 msgstr "Durée"
@@ -79,28 +79,28 @@ msgid "This poll is closed"
 msgstr "Ce sondage est fermé."
 
 msgid "Poll results are hidden up to %s voters"
-msgstr "Les résultat du sondages sont cachés jusqu’à %s votants."
+msgstr "Les résultats du sondage sont cachés jusqu’à %s votants."
 
 msgid "You voted"
-msgstr "Vous avez votés."
+msgstr "Vous avez voté."
 
 msgid "Guest cannot vote"
 msgstr "Les invités ne peuvent participer."
 
 msgid "Poll status is undefined"
-msgstr "Le status du sondage est indéfini."
+msgstr "Le statut du sondage est indéfini."
 
 msgid "Vote"
-msgstr "Vote"
+msgstr "Voter"
 
 msgid "You cannot vote on this poll"
-msgstr "vous ne pouvez pas voter ici."
+msgstr "Vous ne pouvez pas voter ici."
 
 msgid "No vote on question %s"
 msgstr "Pas de vote sur la question %s."
 
 msgid "The selected answer is not present in question %s"
-msgstr "La réponse sélectionnée nest pas présente sur la question %s."
+msgstr "La réponse sélectionnée n'est pas présente sur la question %s."
 
 msgid "Too many answers selected in question %s"
 msgstr "Trop de réponses sélectionnées pour la question %s."

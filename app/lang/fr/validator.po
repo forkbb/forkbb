@@ -22,31 +22,31 @@ msgid "Passphrase help"
 msgstr "La phrase de passe doit contenir au moins 16 caractères, avec de multiples mots séparés par des espaces (sensible à la casse)."
 
 msgid "Short passphrase"
-msgstr "Short passphrase. Add another word to it."
+msgstr "Phrase de passe trop courte. Ajoutez-y un autre mot."
 
 msgid "Many repeated chars passphrase"
-msgstr "There are many identical characters in the passphrase. More diverse words should be used."
+msgstr "Il y a trop de caractères identiques dans votre phrase de passe. Des mots plus variés devraient être utilisés."
 
 msgid "Critically vulnerable passphrase"
-msgstr "Critically weak passphrase. Please create a new one consisting of several words."
+msgstr "Phrase de passe bien trop faible. Veuillez en créer une nouvelle composée de plus de mots."
 
 msgid "Very vulnerable passphrase"
-msgstr "Very weak passphrase. Add two more words to it."
+msgstr "Phrase de passe très faible. Ajoutez-y deux mots."
 
 msgid "Vulnerable passphrase"
-msgstr "Weak passphrase. Add another word to it."
+msgstr "Phrase de passe faible. Ajoutez-y un mot."
 
 msgid "Login format"
-msgstr "Le nom d’utilsateur doit commencer par une lettre. Peut contenir lettres, nombvres, espaces, points, tirets et tirets soulignés."
+msgstr "Le nom d’utilisateur doit commencer par une lettre. Peut contenir lettres, nombres, espaces, points, tirets et tirets soulignés."
 
 msgid "Banned email"
 msgstr "L’adresse email entrée est bannie de ce forum."
 
 msgid "Username censor"
-msgstr "Le nom d’utilsateur que vous avez entré contient au moins un mot censuré."
+msgstr "Le nom d’utilisateur que vous avez entré contient au moins un mot censuré."
 
 msgid "Banned username"
-msgstr "Le nom d’utilsateur que vous avez entré est banni de ce forum."
+msgstr "Le nom d’utilisateur que vous avez entré est banni de ce forum."
 
 msgid "Username not unique"
 msgstr "Le nom d’utilsateur que vous avez entré existe déjà."
@@ -58,7 +58,7 @@ msgid "Dupe email (OAuth)"
 msgstr "Quelqu’un est déjà enregistré sur ce forum avec cette adresse mail (OAuth)."
 
 msgid "Account email flood"
-msgstr "Ce compte à déjà demandé une réinitialisation de phrase de passe récemment. Veuillez attendre %s minutes avant de recommencer."
+msgstr "Ce compte a déjà demandé une réinitialisation de phrase de passe récemment. Veuillez attendre %s minutes avant de recommencer."
 
 msgid "Old browser"
 msgstr "Veuillez mettre à jour votre navigateur."
@@ -67,7 +67,7 @@ msgid "Bad browser"
 msgstr "Veuillez mettre à jour votre navigateur."
 
 msgid "Username contains consecutive spaces"
-msgstr "Le nom d’utilsateur contient des espaces consécutifs."
+msgstr "Le nom d’utilisateur contient des espaces consécutifs."
 
 msgid "Flood message"
 msgstr "Veuillez attendre %s secondes et essayez d’envoyer à nouveau."
@@ -88,7 +88,7 @@ msgid "Found [/%1$s] tag for single [%1$s] tag"
 msgstr "Trouvé marqueur [/%1$s] pour simple marqueur [%1$s] ."
 
 msgid "No attributes in [%1$s] tag"
-msgstr "Pas d’attributs dand l’étiquette [%1$s]."
+msgstr "Pas d’attributs dans l’étiquette [%1$s]."
 
 msgid "Primary attribute is forbidden in [%1$s] tag"
 msgstr "Le premier attribut est interdit dans le marqueur [%1$s]."
@@ -106,7 +106,7 @@ msgid "Body of [%1$s] tag does not match pattern"
 msgstr "Le corps du marqueur [%1$s] ne correspond pas au motif."
 
 msgid "[%1$s] tag was opened within itself, this is not allowed"
-msgstr "Le marqueur [%1$s] esst ouvert dans lui même, ce qui est interdit."
+msgstr "Le marqueur [%1$s] est ouvert dans lui même, ce qui est interdit."
 
 msgid "Missing attribute '%2$s' in [%1$s] tag"
 msgstr "Attribut manquant '%2$s' dans le marqueur [%1$s]."
@@ -115,19 +115,19 @@ msgid "All tags are empty"
 msgstr "Tous les marqueurs sont vides."
 
 msgid "The depth of the tag tree is greater than %1$s"
-msgstr "La profondeur de l’arbre de marqueurs est plus grand que %1$s."
+msgstr "La profondeur de l’arbre de marqueurs est plus grande que %1$s."
 
 msgid "[%1$s] tag is enclosed in itself more than %2$s times"
-msgstr "Le marqueur [%1$s] est inclu en lui même plus que %2$s fois."
+msgstr "Le marqueur [%1$s] est inclus en lui-même plus de %2$s fois."
 
 msgid "Invalid closing %1$s tag. Expected closing %2$s tag"
-msgstr "Marqueur de fermeture invalide &lt;/ %1$s &gt; tag. Attendu le marqueur &lt;/ %2$s &gt; ."
+msgstr "Marqueur de fermeture invalide &lt;/ %1$s &gt;. Attendu le marqueur &lt;/ %2$s &gt; ."
 
 msgid "%2$s attribute is not allowed in %1$s tag"
-msgstr "L’attribut '%2$s' nvest pas autorisé dans le marqueur &lt; %1$s &gt; ."
+msgstr "L’attribut '%2$s' n'est pas autorisé dans le marqueur &lt; %1$s &gt; ."
 
 msgid "Attempting to insert JavaScript into %2$s attribute of %1$s tag"
-msgstr "Tentative d’insérer du  JavaScript dans l’attribut '%2$s' due marqueur &lt; %1$s &gt; ."
+msgstr "Tentative d’insérer du  JavaScript dans l’attribut '%2$s' du marqueur &lt; %1$s &gt; ."
 
 msgid "Invalid value for %2$s attribute [=%3$s] of %1$s tag"
 msgstr "Valeur invalide pour le '%2$s' attribut [=%3$s] du marqueur &lt; %1$s &gt; ."
@@ -148,10 +148,10 @@ msgid "The :alias should be absent"
 msgstr "Le champ :alias est superflu."
 
 msgid "The :alias is required"
-msgstr "Le champ :alias est recquis."
+msgstr "Le champ :alias est requis."
 
 msgid "The :alias must be string"
-msgstr "Le champ :alias doit être une chaine de caractères."
+msgstr "Le champ :alias doit être une chaîne de caractères."
 
 msgid "The :alias must be numeric"
 msgstr "Le champ :alias doit être numérique."

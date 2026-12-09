@@ -40,10 +40,10 @@ msgid "Moderated by"
 msgstr "Modéré par"
 
 msgid "Mark all as read"
-msgstr Marqué toutes les discussions comme lues
+msgstr "Marquer toutes les discussions comme lues"
 
 msgid "Mark forum read"
-msgstr "Marqué ce forum comme lu"
+msgstr "Marquer ce forum comme lu"
 
 msgid "All is read"
 msgstr "Tout est lu"

@@ -16,7 +16,7 @@ msgid "User activity"
 msgstr "Activité utilisateur"
 
 msgid "Activate email sent"
-msgstr "Un email e été envoyé à l’adresse spécifiée avec les instructions pour aciver cette adresse mail. Si celui ci ne vous arrive pas, vous pouvez contacter l’administrateur <a href=\"mailto:%1$s\">%1$s</a>."
+msgstr "Un email a été envoyé à l’adresse spécifiée avec les instructions pour aciver cette adresse mail. Si celui ci ne vous arrive pas, vous pouvez contacter l’administrateur <a href=\"mailto:%1$s\">%1$s</a>."
 
 msgid "Email instructions"
 msgstr "Un email contenant un lien d’activation vous sera envoyé à cette adresse. Vous devrez cliquer sur le lien contenu dans ce mail pour activer votre adresse."
@@ -28,7 +28,7 @@ msgid "New email"
 msgstr "Nouvelle adresse email "
 
 msgid "New or old email"
-msgstr "Nouvelle ou ancienne (pour confimation) adresse email"
+msgstr "Nouvelle ou ancienne (pour confirmation) adresse email"
 
 msgid "Delete avatar"
 msgstr "Effacer l’avatar"
@@ -37,7 +37,7 @@ msgid "Profile redirect"
 msgstr "Profil mis à jour."
 
 msgid "%s's profile"
-msgstr "profil de %s"
+msgstr "Profil de %s"
 
 msgid "Email info"
 msgstr "Email"
@@ -55,7 +55,7 @@ msgid "Posts info"
 msgstr "Total de messages"
 
 msgid "Show posts"
-msgstr "Montrer les message de l’utilisateur"
+msgstr "Montrer les messages de l’utilisateur"
 
 msgid "Topics info"
 msgstr "Total de discussions"
@@ -79,7 +79,7 @@ msgid "Signature"
 msgstr "Signature"
 
 msgid "Sig max size"
-msgstr "Longueur max: <b>%1$s</b> caractères / Lignes max: <b>%2$s</b>"
+msgstr "Longueur max. : <b>%1$s</b> caractères / Lignes max. : <b>%2$s</b>"
 
 msgid "Leave blank"
 msgstr "Laisser vide pour utiliser les valeurs par défaut du forum."
@@ -91,7 +91,7 @@ msgid "Notify label"
 msgstr "Notification par message"
 
 msgid "Notify info"
-msgstr "Inclure un texte avec les nouveaux messages la notification par mail aux nouveaux messages."
+msgstr "Inclure le texte des nouveaux messages à la notification par mail de nouveaux messages."
 
 msgid "Auto notify label"
 msgstr "S’abonner automatiquement aux discussions"
@@ -103,7 +103,7 @@ msgid "Smilies label"
 msgstr "Smileys"
 
 msgid "Smilies info"
-msgstr "Montrer les smileys en icones graphiques."
+msgstr "Montrer les smileys en icônes graphiques."
 
 msgid "Images label"
 msgstr "Images dans les messages"
@@ -121,7 +121,7 @@ msgid "Reaction label"
 msgstr "Réactions"
 
 msgid "Reaction info"
-msgstr "Montrer les reactions aux messages."
+msgstr "Montrer les réactions aux messages."
 
 msgid "Avatars label"
 msgstr "Avatars"
@@ -139,10 +139,10 @@ msgid "Style"
 msgstr "Style"
 
 msgid "Admin note"
-msgstr "Note dS’administration"
+msgstr "Note d’administration"
 
 msgid "Admin note help"
-msgstr "Pour les administrateurs and modérateurs."
+msgstr "Pour les administrateurs et modérateurs."
 
 msgid "Delete user"
 msgstr "Supprimer"
@@ -193,7 +193,7 @@ msgid "New avatar"
 msgstr "Nouvel avatar"
 
 msgid "New avatar info"
-msgstr "L’avatar sera automatiquement redimmensionné en <b>%1$s</b>x<b>%2$s</b> pixels. L’avatar sera supprimé si sa taille dépasse <b>%3$s</b> octets (<i>%4$s</i>) après compression."
+msgstr "L’avatar sera automatiquement redimensionné en <b>%1$s</b>x<b>%2$s</b> pixels. L’avatar sera supprimé si sa taille dépasse <b>%3$s</b> octets (<i>%4$s</i>) après compression."
 
 msgid "IP"
 msgstr "IP"
@@ -202,7 +202,7 @@ msgid "IP title"
 msgstr "Montrer les informations IP"
 
 msgid "No signature after censoring"
-msgstr "Le texte de la signature à été effacé après censure"
+msgstr "Le texte de la signature a été effacé après censure"
 
 msgid "Signature has too many lines"
 msgstr "Trop de lignes dans la signature"
@@ -238,13 +238,13 @@ msgid "Confirm new passphrase"
 msgstr "Confirmer la nouvelle phrase de passe"
 
 msgid "Passphrases updated"
-msgstr "Votre phrase de passe à été mise à jour. Vous pouvez maintenant vous enregistrer avec celle ci."
+msgstr "Votre phrase de passea été mise à jour. Vous pouvez maintenant vous connecter avec celle-ci."
 
 msgid "Passphrases updated redirect"
-msgstr "Phrase de passe mise à jour."
+msgstr "Phrase de passe mise a jour."
 
 msgid "Language"
-msgstr "Langage"
+msgstr "Langue"
 
 msgid "Essentials"
 msgstr "Essentiels"
@@ -253,7 +253,7 @@ msgid "Time zone"
 msgstr "Fuseau horaire"
 
 msgid "Default for language"
-msgstr "Langage par défaut"
+msgstr "Langue par défaut"
 
 msgid "For default"
 msgstr "Mettez ce champ à 0 pour les réglages par défaut."
@@ -334,7 +334,7 @@ msgid "No linked accounts"
 msgstr "Pas de comptes liés."
 
 msgid "Linked accounts"
-msgstr "Comptes liés
+msgstr "Comptes liés"
 
 msgid "Add account"
 msgstr "Ajouter un nouveau compte"
@@ -358,7 +358,7 @@ msgid "Confirm delete info"
 msgstr "<b>L’opération est irréversible!</b>"
 
 msgid "Your deleted redirect"
-msgstr "Votre profil à été supprimé."
+msgstr "Votre profil a été supprimé."
 
 msgid "Search config"
 msgstr "Configuration de la recherche"
@@ -373,7 +373,7 @@ msgid "Follow label"
 msgstr "Suivre"
 
 msgid "Update search config redirect"
-msgstr "Paramètres de la recherche mis à jours."
+msgstr "Paramètres de la recherche mis à jour."
 
 msgid "Select followed forums for %s and %s:"
 msgstr "Sélectionner les forum suivi pour <b><i>%s</i></b> et <b><i>%s</i></b>:"
@@ -436,7 +436,7 @@ msgid "Notify if I in post"
 msgstr "Notifier quand cité/mentionné"
 
 msgid "Notify about new PM"
-msgstr "Notify about new PM"
+msgstr "Notifier des nouveaux messages privés"
 
 msgid "Subscrs via notifications"
-msgstr "Subscriptions via notifications"
+msgstr "Abonnements via les notifications"

@@ -13,7 +13,7 @@ msgstr ""
 "Language: fr\n"
 
 msgid "Report zapped redirect"
-msgstr "Signalements marqués comme lu."
+msgstr "Signalements marqués comme lus."
 
 msgid "New reports "
 msgstr "Nouveaux signalements"
@@ -22,7 +22,7 @@ msgid "Post #%s"
 msgstr "Post #%s"
 
 msgid "Post #%s "
-msgstr "<a href=\"%6$s\">%5$s</a> » <a href=\"%4$s\">%3$s</a> » <a href=\"%2$s\">Post #%1$s</a>"
+msgstr "<a href=\"%6$s\">%5$s</a> » <a href=\"%4$s\">%3$s</a> » <a href=\"%2$s\">Message #%1$s</a>"
 
 msgid "Reported %s"
 msgstr "Signalé %s"
@@ -34,7 +34,7 @@ msgid "Reason"
 msgstr "Raison"
 
 msgid "Zap"
-msgstr "Marqué comme lu"
+msgstr "Marquer comme lu"
 
 msgid "No new reports"
 msgstr "Il n’y a pas de nouveaux signalements."

@@ -13,7 +13,7 @@ msgstr ""
 "Language: fr\n"
 
 msgid "Parser settings updated redirect"
-msgstr "Réglages de l’analyseur mis à jours."
+msgstr "Réglages de l’analyseur mis à jour."
 
 msgid "Parser settings head"
 msgstr "Réglages de l’analyseur"
@@ -40,7 +40,7 @@ msgid "Smilies mess label"
 msgstr "Smileys dans les messages"
 
 msgid "Smilies mess help"
-msgstr "Convertir smileys en petites icones graphiques"
+msgstr "Convertir les smileys en petites icones graphiques"
 
 msgid "Smilies sigs label"
 msgstr "Smileys dans les signatures"
@@ -52,13 +52,13 @@ msgid "Clickable links label"
 msgstr "Faire des liens cliquables"
 
 msgid "Clickable links help"
-msgstr "Quand activé, ForkBB détéctera automatiquement les adresses web dans les messages et les convertira en liens hypertextes cliquables."
+msgstr "Quand activé, ForkBB détectera automatiquement les adresses web dans les messages et les convertira en liens hypertextes cliquables."
 
 msgid "BBCode management"
-msgstr "gestion du BBCode"
+msgstr "Gestion du BBCode"
 
 msgid "Smilies management"
-msgstr "gestion des Smileys"
+msgstr "Gestion des Smileys"
 
 msgid "Smilies head"
 msgstr "Smileys"
@@ -127,7 +127,7 @@ msgid "BBCode head"
 msgstr "BBCode"
 
 msgid "BBCode list subhead"
-msgstr "BBCode list"
+msgstr "Liste des BBCodes"
 
 msgid "BBCode tag label"
 msgstr "Mot Clé"
@@ -172,16 +172,16 @@ msgid "Tag label"
 msgstr "Balise"
 
 msgid "Tag info"
-msgstr "nom du BB-code. Format de nom: <code>^[a-z\*][a-z\d-]{0,10}$</code>"
+msgstr "nom du BB-code. Format de nom: <code>^[a-z\\*][a-z\\d-]{0,10}$</code>"
 
 msgid "Type label"
 msgstr "Type"
 
 msgid "Type info"
-msgstr "BBCode type ..."
+msgstr "Type de BBCode..."
 
 msgid "New type info"
-msgstr "... ou un nouveau type. Format: <code>^[a-z][a-z\d-]{0,19}$</code>"
+msgstr "... ou un nouveau type. Format: <code>^[a-z][a-z\\d-]{0,19}$</code>"
 
 msgid "Parents label"
 msgstr "Type parent"
@@ -193,16 +193,16 @@ msgid "Handler label"
 msgstr "Gestionnaire"
 
 msgid "Handler info"
-msgstr "PHP code pour convertir le BBCode en HTML."
+msgstr "code PHP pour convertir le BBCode en HTML."
 
 msgid "Text handler label"
 msgstr "Gestionnaire de texte"
 
 msgid "Text handler info"
-msgstr "PHP code pour convertir le BBCode en texte."
+msgstr "Code PHP pour convertir le BBCode en texte."
 
 msgid "Recursive label"
-msgstr "Recursif"
+msgstr "Récursif"
 
 msgid "Recursive info"
 msgstr "Ceci est du BBCode récursif. Jusqu’à la fin de la récursion, l’analyseur ne répond pas à un autre BBCode."
@@ -214,7 +214,7 @@ msgid "Text only info"
 msgstr "Ce BBCode contient uniquement du texte."
 
 msgid "Tags only label"
-msgstr "Mot clés seulement"
+msgstr "Mots-clés seulement"
 
 msgid "Tags only info"
 msgstr "Ce BBCode contient uniquement un autre BBCode."
@@ -223,7 +223,7 @@ msgid "Pre label"
 msgstr "Pre"
 
 msgid "Pre info"
-msgstr "Dans ce BBCode, saut de ligne, tabulation et espaces adjacent ne seront pas modifiés."
+msgstr "Dans ce BBCode, les sauts de ligne, tabulations et espaces adjacents ne seront pas modifiés."
 
 msgid "Single label"
 msgstr "Simple"
@@ -241,7 +241,7 @@ msgid "Self nesting label"
 msgstr "Auto-imbriquation"
 
 msgid "Self nesting info"
-msgstr "Combien de fois ce BBCode peut se contenir lui même."
+msgstr "Combien de fois ce BBCode peut se contenir lui-même."
 
 msgid "No attr subhead"
 msgstr "Réglage de BBCode type [%s]..."
@@ -259,7 +259,7 @@ msgid "Body format info"
 msgstr "Expression régulière, définit le corps de ce BBCode."
 
 msgid "Def attr subhead"
-msgstr "Réglages pour BBCode de type [%s=<i>value</i>]..."
+msgstr "Réglages pour BBCode de type [%s=<i>valeur</i>]..."
 
 msgid "Allowed def_attr info"
 msgstr "Autoriser l’usage de ce BBCode avec un attribut primaire."
@@ -274,7 +274,7 @@ msgid "Format label"
 msgstr "Format"
 
 msgid "Format info"
-msgstr "Expression régulière, défini la règle pour cet attribut."
+msgstr "Expression régulière, définit la règle pour cet attribut."
 
 msgid "Other attr subhead"
 msgstr "Réglage pour BBCode de type [%1$s %2$s=<i>value</i>]..."
@@ -298,13 +298,13 @@ msgid "Tag name not specified"
 msgstr "Nom de mot clé non spécifié."
 
 msgid "PHP code error in Handler: %s"
-msgstr "Erreur PHP dans les gestionnaire: %s"
+msgstr "Code d'erreur PHP dans les gestionnaire : %s"
 
 msgid "PHP code error in Text handler: %s"
-msgstr "Code d’erreur PHP dans le gestionnaire de texte: %s"
+msgstr "Code d’erreur PHP dans le gestionnaire de texte : %s"
 
 msgid "Recursive and Tags only are enabled at the same time"
-msgstr "Recursif and mot clé seulement sont autorisés en même temps."
+msgstr "Recursif et mot clé seulement sont autorisés en même temps."
 
 msgid "Recursive and Single are enabled at the same time"
 msgstr "Recursif et Simple sont activés en même temps."

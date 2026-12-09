@@ -28,7 +28,7 @@ msgid "Confirm delete post"
 msgstr "Confirmer la suppression du message"
 
 msgid "Confirm delete topic"
-msgstr "Confirmer effacer la discussion (<b>Tous les messqges de cette discussion seront effacés</b>)"
+msgstr "Confirmer la suppression de la discussion (<b>Tous les messages de cette discussion seront effacés</b>)"
 
 msgid "Delete info"
 msgstr "Le message que vous avez choisi de supprimer"
@@ -40,7 +40,7 @@ msgid "Reply by"
 msgstr "Réponse par %1$s<br>Posté le %2$s"
 
 msgid "Topic by"
-msgstr "Discussion commencée par %1$s<br>crée le %2$s"
+msgstr "Discussion commencée par %1$s<br>créée le %2$s"
 
 msgid "Delete"
 msgstr "Supprimer"
@@ -52,4 +52,4 @@ msgid "Topic del redirect"
 msgstr "Discussion supprimée."
 
 msgid "Topic %s"
-msgstr "Discussion «%s»"
+msgstr "Discussion « %s »"

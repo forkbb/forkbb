@@ -28,7 +28,7 @@ msgid "Group added redirect"
 msgstr "Groupe ajouté."
 
 msgid "Group edited redirect"
-msgstr "Groupe edité."
+msgstr "Groupe modifié."
 
 msgid "Add group subhead"
 msgstr "Ajouter un nouveau groupe"
@@ -91,7 +91,7 @@ msgid "Promote users label"
 msgstr "Promouvoir l’utilisateur"
 
 msgid "Promote users help"
-msgstr "Vous pouvez promouvoir des utilisateurs dans un nouveau groupe automatiquement après un certain nombre de messages. Sélectionnez  &quot;%s&quot; pour désactiver. Pour des raisons de sécurité, vous n’êtes pas autorisé à sélectionner un groupe "administrateur". Les changements de groupe pour les utilisateurs touchés par ce paramètre prendra effet <b>immédiatement</b>."
+msgstr "Vous pouvez promouvoir des utilisateurs dans un nouveau groupe automatiquement après un certain nombre de messages. Sélectionnez  &quot;%s&quot; pour désactiver. Pour des raisons de sécurité, vous n’êtes pas autorisé à sélectionner un groupe \"administrateur\". Les changements de groupe pour les utilisateurs touchés par ce paramètre prendront effet <b>immédiatement</b>."
 
 msgid "Number for promotion label"
 msgstr "Nombre de messages pour promotion"
@@ -148,7 +148,7 @@ msgid "View user info label"
 msgstr "Voir les informations utilisateur"
 
 msgid "View user info help"
-msgstr "Autoriser les utlisateurs à voir la liste des utilisateur ainsi que les profils utilisateurs."
+msgstr "Autoriser les utlisateurs à voir la liste des utilisateurs ainsi que les profils utilisateurs."
 
 msgid "Post replies label"
 msgstr "Répondre aux messages"
@@ -184,13 +184,13 @@ msgid "Post links label"
 msgstr "Poster des liens"
 
 msgid "Post links help"
-msgstr "Autoriser les utilisateurs de ce groupe à inclure des liens dans leurs messages. Ce paramètre s’applique également aux signatures et au champ site Web du profil utilisateurs."
+msgstr "Autoriser les utilisateurs de ce groupe à inclure des liens dans leurs messages. Ce paramètre s’applique également aux signatures et au champ site Web du profil utilisateur."
 
 msgid "Set own title label"
 msgstr "L'utilisateur peut choisir son propre titre"
 
 msgid "Set own title help"
-msgstr "Autoriser les utilisateurs de ce groupe à choir leurs propres titres."
+msgstr "Autoriser les utilisateurs de ce groupe à choisir leurs propres titres."
 
 msgid "User search label"
 msgstr "Utiliser la recherche"
@@ -247,7 +247,7 @@ msgid "Create new group"
 msgstr "Créer un nouveau groupe"
 
 msgid "Edit group"
-msgstr "Modifier groupe"
+msgstr "Modifier le groupe"
 
 msgid "Invalid default group"
 msgstr "Groupe par défaut invalide."
@@ -295,7 +295,7 @@ msgid "PM limit label"
 msgstr "Limites"
 
 msgid "PM limit help"
-msgstr "Le nombre maximum de dialogue privés que peut avoir un utilisateur. Mettre à 0 pour désactiver."
+msgstr "Le nombre maximum de dialogues privés que peut avoir un utilisateur. Mettre à 0 pour désactiver."
 
 msgid "Upload subhead"
 msgstr "Envoi de fichier"
@@ -337,7 +337,7 @@ msgid "Use about me help"
 msgstr "Autoriser les utilisateurs de ce groupe à utiliser le champ &apos;A propos de moi&apos; dans leur profil."
 
 msgid "Use pre-moderation label"
-msgstr "Sujets de pré-moderation"
+msgstr "Sujets de pré-modération"
 
 msgid "Use pre-moderation help"
 msgstr "Soumettre les nouveaux sujets et messages des utilisateurs de ce groupe pour modération préalable."
