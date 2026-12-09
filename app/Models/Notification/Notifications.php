@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace ForkBB\Models\Notification;
 
-use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Models\Model;
 use ForkBB\Models\Forum\Forum;
 use ForkBB\Models\Notification\Notification;
@@ -244,42 +243,38 @@ class Notifications extends Model
             && ! $this->c->Online->isOnline($user)
         ) {
             $this->c->Lang->load('notification', $user->language);
+            $this->c->Lang->load('common', $user->language);
 
-            try {
-                $this->c->Lang->load('common', $user->language);
+            $tplData = [
+                'fMailer'  => $this->c->config->o_board_title,
+                'title'    => __($notification->title()),
+                'text'     => $this->c->Parser->parseMessage(__($notification->text()), true),
+                'userLink' => $user->link,
+            ];
+            $sent = $this->c->Mail
+                ->reset()
+                ->setMaxRecipients(1)
+                ->setFolder($this->c->DIR_LANG)
+                ->setLanguage($user->language)
+                ->setTo($user->email, $user->username)
+                ->setTpl('notification.tpl', $tplData)
+                ->send();
+            $errors = $this->c->Mail->getErrors();
 
-                $tplData = [
-                    'fMailer'  => $this->c->config->o_board_title,
-                    'title'    => __($notification->title()),
-                    'text'     => $this->c->Parser->parseMessage(__($notification->text()), true),
-                    'userLink' => $user->link,
-                ];
-
-                $this->c->Mail
-                    ->reset()
-                    ->setMaxRecipients(1)
-                    ->setFolder($this->c->DIR_LANG)
-                    ->setLanguage($user->language)
-                    ->setTo($user->email, $user->username)
-                    ->setTpl('notification.tpl', $tplData)
-                    ->send();
-
-            } catch (MailException $e) {
-                $this->c->Log->error('Notification: MailException', [
-                    'exception' => $e,
-                    'headers'   => false,
+            if (! $sent) {
+                $this->c->Log->error('Notification: Email(s) not sent', [
+                    'to'      => $this->c->Mail->getTo(),
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
                 ]);
 
-            } finally {
-                $smtpErrors = $this->c->Mail->getErrors();
-
-                if (! empty($smtpErrors)) {
-                    $this->c->Log->debug('Notification: SMTP errors & logs', [
-                        'errors'  => $smtpErrors,
-                        'logs'    => $this->c->Mail->getLogs(true),
-                        'headers' => false,
-                    ]);
-                }
+            } elseif (! empty($errors)) {
+                $this->c->Log->warning('Notification: Email(s) sent, but there are errors', [
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
+                ]);
             }
 
             $this->c->Lang->load('common', $this->c->user->language);

@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace ForkBB\Models\Pages\Profile;
 
-use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Models\Page;
 use ForkBB\Models\Pages\Profile;
 use function \ForkBB\__;
@@ -145,35 +144,30 @@ class Email extends Profile
                             'username'  => $this->curUser->username,
                             'link'      => $link,
                         ];
+                        $sent = $this->c->Mail
+                            ->reset()
+                            ->setMaxRecipients(1)
+                            ->setFolder($this->c->DIR_LANG)
+                            ->setLanguage($this->curUser->language)
+                            ->setTo($v->new_email, $this->curUser->username)
+                            ->setTpl('activate_email.tpl', $tplData)
+                            ->send(9);
+                        $errors = $this->c->Mail->getErrors();
 
-                        try {
-                            $sent = $this->c->Mail
-                                ->reset()
-                                ->setMaxRecipients(1)
-                                ->setFolder($this->c->DIR_LANG)
-                                ->setLanguage($this->curUser->language)
-                                ->setTo($v->new_email, $this->curUser->username)
-                                ->setTpl('activate_email.tpl', $tplData)
-                                ->send(9);
-
-                        } catch (MailException $e) {
-                            $sent = false;
-
-                            $this->c->Log->error('Email activation: MailException', [
-                                'exception' => $e,
-                                'headers'   => false,
+                        if (! $sent) {
+                            $this->c->Log->error('Email activation: Email not sent', [
+                                'to'      => $this->c->Mail->getTo(),
+                                'errors'  => $errors,
+                                'logs'    => $this->c->Mail->getLogs(true),
+                                'headers' => false,
                             ]);
 
-                        } finally {
-                            $smtpErrors = $this->c->Mail->getErrors();
-
-                            if (! empty($smtpErrors)) {
-                                $this->c->Log->debug('Email activation: SMTP errors & logs', [
-                                    'errors'  => $smtpErrors,
-                                    'logs'    => $this->c->Mail->getLogs(true),
-                                    'headers' => false,
-                                ]);
-                            }
+                        } elseif (! empty($errors)) {
+                            $this->c->Log->warning('Email activation: Email sent, but there are errors', [
+                                'errors'  => $errors,
+                                'logs'    => $this->c->Mail->getLogs(true),
+                                'headers' => false,
+                            ]);
                         }
                     }
 

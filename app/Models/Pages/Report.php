@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace ForkBB\Models\Pages;
 
-use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Models\Page;
 use ForkBB\Models\Post\Post;
 use ForkBB\Models\Report\Report as ReportModel;
@@ -72,28 +71,23 @@ class Report extends Page
                     case 2:
                         $this->c->reports->insert($report);
                     case 1:
-                        try {
-                            $result = $this->sendReport($report);
+                        $result = $this->sendReport($report);
+                        $errors = $this->c->Mail->getErrors();
 
-                        } catch (MailException $e) {
-                            $result = false;
-
-                            $this->c->Log->error('Report: MailException', [
-                                'user'      => $this->user->fLog(),
-                                'exception' => $e,
-                                'headers'   => false,
+                        if (! $result) {
+                            $this->c->Log->error('Report: Email(s) not sent', [
+                                'to'      => $this->c->Mail->getTo(),
+                                'errors'  => $errors,
+                                'logs'    => $this->c->Mail->getLogs(true),
+                                'headers' => false,
                             ]);
 
-                        } finally {
-                            $smtpErrors = $this->c->Mail->getErrors();
-
-                            if (! empty($smtpErrors)) {
-                                $this->c->Log->debug('Report: SMTP errors & logs', [
-                                    'errors'  => $smtpErrors,
-                                    'logs'    => $this->c->Mail->getLogs(true),
-                                    'headers' => false,
-                                ]);
-                            }
+                        } elseif (! empty($errors)) {
+                            $this->c->Log->warning('Report: Email(s) sent, but there are errors', [
+                                'errors'  => $errors,
+                                'logs'    => $this->c->Mail->getLogs(true),
+                                'headers' => false,
+                            ]);
                         }
 
                         break;
@@ -105,6 +99,7 @@ class Report extends Page
 
                 if ($this->user->g_report_flood > 0) {
                     $this->user->last_report_sent = \time();
+
                     $this->c->users->update($this->user);
                 }
 

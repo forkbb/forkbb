@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace ForkBB\Models\Pages;
 
-use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Models\Page;
 use ForkBB\Models\User\User;
 use function \ForkBB\__;
@@ -81,41 +80,41 @@ class Email extends Page
                 $v->validation($_POST)
                 && 0 === $floodSize
             ) {
-                try {
-                    if ($this->sendEmail($v->getData())) {
-                        if ($this->user->g_email_flood > 0) {
-                            $this->user->last_email_sent = \time();
-                            $this->c->users->update($this->user);
-                        }
+                $sent   = $this->sendEmail($v->getData());
+                $errors = $this->c->Mail->getErrors();
 
-                        $this->c->Log->info('Email send: ok', [
-                            'user'      => $this->user->fLog(),
-                            'recipient' => $this->curUser->fLog(),
-                        ]);
+                if ($sent) {
+                    if ($this->user->g_email_flood > 0) {
+                        $this->user->last_email_sent = \time();
 
-                        return $this->c->Redirect->url($v->redirect)->message('Email sent redirect', FORK_MESS_SUCC);
+                        $this->c->users->update($this->user);
                     }
 
-                } catch (MailException $e) {
-                    $this->c->Log->error('Email send: MailException', [
-                        'user'      => $this->user->fLog(),
-                        'exception' => $e,
-                        'headers'   => false,
-                    ]);
-
-                } finally {
-                    $smtpErrors = $this->c->Mail->getErrors();
-
-                    if (! empty($smtpErrors)) {
-                        $this->c->Log->debug('Email send: SMTP errors & logs', [
-                            'errors'  => $smtpErrors,
+                    if (! empty($errors)) {
+                        $this->c->Log->warning('Email send: Email sent, but there are errors', [
+                            'errors'  => $errors,
                             'logs'    => $this->c->Mail->getLogs(true),
                             'headers' => false,
                         ]);
                     }
-                }
 
-                return $this->c->Message->message('When sending email there was an error', true, 4200);
+                    $this->c->Log->info('Email send: ok', [
+                        'user'      => $this->user->fLog(),
+                        'recipient' => $this->curUser->fLog(),
+                    ]);
+
+                    return $this->c->Redirect->url($v->redirect)->message('Email sent redirect', FORK_MESS_SUCC);
+
+                } else {
+                    $this->c->Log->error('Email send: Email not sent', [
+                        'to'      => $this->c->Mail->getTo(),
+                        'errors'  => $errors,
+                        'logs'    => $this->c->Mail->getLogs(true),
+                        'headers' => false,
+                    ]);
+
+                    return $this->c->Message->message('When sending email there was an error', true, 4200);
+                }
             }
 
             $this->fIswev = $v->getErrors();

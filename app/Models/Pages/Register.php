@@ -12,7 +12,6 @@ namespace ForkBB\Models\Pages;
 
 use ForkBB\Core\Image;
 use ForkBB\Core\Validator;
-use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Models\Page;
 use ForkBB\Models\Pages\RegLogTrait;
 use ForkBB\Models\Provider\Driver;
@@ -348,32 +347,29 @@ class Register extends Page
                 'username'  => $user->username,
                 'userLink'  => $user->link,
             ];
+            $sent = $this->c->Mail
+                ->reset()
+                ->setFolder($this->c->DIR_LANG)
+                ->setLanguage($this->config->o_default_lang)
+                ->setTo($this->config->o_mailing_list)
+                ->setTpl('new_user.tpl', $tplData)
+                ->send(8);
+            $errors = $this->c->Mail->getErrors();
 
-            try {
-                $this->c->Mail
-                    ->reset()
-                    ->setFolder($this->c->DIR_LANG)
-                    ->setLanguage($this->config->o_default_lang)
-                    ->setTo($this->config->o_mailing_list)
-                    ->setTpl('new_user.tpl', $tplData)
-                    ->send(8);
-
-            } catch (MailException $e) {
-                $this->c->Log->error('Registration: notification to admins, MailException', [
-                    'exception' => $e,
-                    'headers'   => false,
+            if (! $sent) {
+                $this->c->Log->error('Registration: notification to admins, Email(s) not sent', [
+                    'to'      => $this->c->Mail->getTo(),
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
                 ]);
 
-            } finally {
-                $smtpErrors = $this->c->Mail->getErrors();
-
-                if (! empty($smtpErrors)) {
-                    $this->c->Log->debug('Registration: notification to admins, SMTP errors & logs', [
-                        'errors'  => $smtpErrors,
-                        'logs'    => $this->c->Mail->getLogs(true),
-                        'headers' => false,
-                    ]);
-                }
+            } elseif (! empty($errors)) {
+                $this->c->Log->warning('Registration: notification to admins, Email(s) sent, but there are errors', [
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
+                ]);
             }
         }
 
@@ -401,36 +397,30 @@ class Register extends Page
                 'username'  => $user->username,
                 'link'      => $link,
             ];
+            $sent = $this->c->Mail
+                ->reset()
+                ->setMaxRecipients(1)
+                ->setFolder($this->c->DIR_LANG)
+                ->setLanguage($this->user->language)
+                ->setTo($email)
+                ->setTpl('welcome.tpl', $tplData)
+                ->send(9);
+            $errors = $this->c->Mail->getErrors();
 
-            try {
-                $sent = $this->c->Mail
-                    ->reset()
-                    ->setMaxRecipients(1)
-                    ->setFolder($this->c->DIR_LANG)
-                    ->setLanguage($this->user->language)
-                    ->setTo($email)
-                    ->setTpl('welcome.tpl', $tplData)
-                    ->send(9);
-
-            } catch (MailException $e) {
-                $this->c->Log->error('Registration: MailException', [
-                    'user'      => $user->fLog(),
-                    'exception' => $e,
-                    'headers'   => false,
+            if (! $sent) {
+                $this->c->Log->error('Registration: Email not sent', [
+                    'to'      => $this->c->Mail->getTo(),
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
                 ]);
 
-                $sent = false;
-
-            } finally {
-                $smtpErrors = $this->c->Mail->getErrors();
-
-                if (! empty($smtpErrors)) {
-                    $this->c->Log->debug('Registration: SMTP errors & logs', [
-                        'errors'  => $smtpErrors,
-                        'logs'    => $this->c->Mail->getLogs(true),
-                        'headers' => false,
-                    ]);
-                }
+            } elseif (! empty($errors)) {
+                $this->c->Log->warning('Registration: Email sent, but there are errors', [
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
+                ]);
             }
 
             // письмо активации аккаунта отправлено
@@ -483,32 +473,29 @@ class Register extends Page
                 'ip'        => $this->user->ip,
                 'userInDB'  => $userInDB->username,
             ];
+            $sent = $this->c->Mail
+                ->reset()
+                ->setFolder($this->c->DIR_LANG)
+                ->setLanguage($this->config->o_default_lang)
+                ->setTo($this->config->o_mailing_list)
+                ->setTpl('dupe_email_register.tpl', $tplData)
+                ->send(8);
+            $errors = $this->c->Mail->getErrors();
 
-            try {
-                $this->c->Mail
-                    ->reset()
-                    ->setFolder($this->c->DIR_LANG)
-                    ->setLanguage($this->config->o_default_lang)
-                    ->setTo($this->config->o_mailing_list)
-                    ->setTpl('dupe_email_register.tpl', $tplData)
-                    ->send(8);
-
-            } catch (MailException $e) {
-                $this->c->Log->error('Registration: notification to admins, MailException', [
-                    'exception' => $e,
-                    'headers'   => false,
+            if (! $sent) {
+                $this->c->Log->error('Registration: notification to admins, Email(s) not sent', [
+                    'to'      => $this->c->Mail->getTo(),
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
                 ]);
 
-            } finally {
-                $smtpErrors = $this->c->Mail->getErrors();
-
-                if (! empty($smtpErrors)) {
-                    $this->c->Log->debug('Registration: notification to admins, SMTP errors & logs', [
-                        'errors'  => $smtpErrors,
-                        'logs'    => $this->c->Mail->getLogs(true),
-                        'headers' => false,
-                    ]);
-                }
+            } elseif (! empty($errors)) {
+                $this->c->Log->warning('Registration: notification to admins, Email(s) sent, but there are errors', [
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
+                ]);
             }
         }
 

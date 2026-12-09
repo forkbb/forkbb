@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace ForkBB\Models\Pages;
 
 use ForkBB\Core\Validator;
-use ForkBB\Core\Exceptions\MailException;
 use ForkBB\Models\Page;
 use ForkBB\Models\Pages\RegLogTrait;
 use ForkBB\Models\User\User;
@@ -328,33 +327,30 @@ class Auth extends Page
                         'username'  => $tmpUser->username,
                         'link'      => $link,
                     ];
+                    $sent = $this->c->Mail
+                        ->reset()
+                        ->setMaxRecipients(1)
+                        ->setFolder($this->c->DIR_LANG)
+                        ->setLanguage($tmpUser->language)
+                        ->setTo($tmpUser->email, $tmpUser->username)
+                        ->setTpl('passphrase_reset.tpl', $tplData)
+                        ->send(9);
+                    $errors = $this->c->Mail->getErrors();
 
-                    try {
-                        $sent = $this->c->Mail
-                            ->reset()
-                            ->setMaxRecipients(1)
-                            ->setFolder($this->c->DIR_LANG)
-                            ->setLanguage($tmpUser->language)
-                            ->setTo($tmpUser->email, $tmpUser->username)
-                            ->setTpl('passphrase_reset.tpl', $tplData)
-                            ->send(9);
-
-                    } catch (MailException $e) {
-                        $this->c->Log->error('Passphrase reset: email form, MailException', [
-                            'exception' => $e,
-                            'headers'   => false,
+                    if (! $sent) {
+                        $this->c->Log->error('Passphrase reset: Email not sent', [
+                            'to'      => $this->c->Mail->getTo(),
+                            'errors'  => $errors,
+                            'logs'    => $this->c->Mail->getLogs(true),
+                            'headers' => false,
                         ]);
 
-                    } finally {
-                        $smtpErrors = $this->c->Mail->getErrors();
-
-                        if (! empty($smtpErrors)) {
-                            $this->c->Log->debug('Passphrase reset: SMTP errors & logs', [
-                                'errors'  => $smtpErrors,
-                                'logs'    => $this->c->Mail->getLogs(true),
-                                'headers' => false,
-                            ]);
-                        }
+                    } elseif (! empty($errors)) {
+                        $this->c->Log->warning('Passphrase reset: Email sent, but there are errors', [
+                            'errors'  => $errors,
+                            'logs'    => $this->c->Mail->getLogs(true),
+                            'headers' => false,
+                        ]);
                     }
 
                     if ($sent) {
