@@ -39,6 +39,7 @@ class Mail
         'tls' => 'tls://',
     ];
     protected array $errors;
+    protected int $countSent;
 
     public function __construct(array $senders, string $eol, protected string $pathToFile, protected Container $c) {
         /**
@@ -207,6 +208,8 @@ class Mail
             $set->log = '';
             $set->ok  = true;
         }
+
+        $this->countSent = 0;
 
         return $this;
     }
@@ -506,6 +509,8 @@ class Mail
             return false;
         }
 
+        $count = \count($this->to);
+
         foreach($this->senders as $set) {
             $this->EOL = $set->eol;
 
@@ -517,9 +522,11 @@ class Mail
             }
 
             if (empty($this->to)) { // ???? может while?
-                return true;
+                break;
             }
         }
+
+        $this->countSent = $count - \count($this->to);
 
         return empty($this->to);
     }
@@ -1024,6 +1031,14 @@ class Mail
         }
 
         return $result;
+    }
+
+    /**
+     * Возвращает количество отправленных писем
+     */
+    public function countSent(): int
+    {
+        return $this->countSent;
     }
 
     /**

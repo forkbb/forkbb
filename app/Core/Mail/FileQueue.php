@@ -83,6 +83,15 @@ class FileQueue
 
             } else {
                 ++$failed;
+
+                // замена задачи (оставить только неотправленных получателей)
+                if ($this->c->Mail->countSent() > 0) {
+                    $priority = 9 - $file[3];
+
+                    if (true === $this->push($this->c->Mail->getDataForQueue(), $priority)) {
+                        \unlink("{$this->path}/{$file}");
+                    }
+                }
             }
         }
 
