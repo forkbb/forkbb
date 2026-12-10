@@ -474,6 +474,8 @@ class Mail
             true === FORK_CLI
             && ! empty($data)
         ) {
+            $this->errors = [];
+
             $this->setDataFromQueue($data);
         }
 
