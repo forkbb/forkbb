@@ -75,14 +75,30 @@ class FileQueue
 
             $data   = \json_decode($data, true, 512, \JSON_THROW_ON_ERROR);
             $result = $this->c->Mail->send($data);
+            $errors = $this->c->Mail->getErrors();
 
             if (true === $result) {
                 ++$completed;
+
+                if (! empty($errors)) {
+                   $this->c->Log->warning('MailQueue: Email(s) sent, but there are errors', [
+                        'errors'  => $errors,
+                        'logs'    => $this->c->Mail->getLogs(true),
+                        'headers' => false,
+                    ]);
+                }
 
                 \unlink("{$this->path}/{$file}");
 
             } else {
                 ++$failed;
+
+                $this->c->Log->error('MailQueue: Email(s) not sent', [
+                    'to'      => $this->c->Mail->getTo(),
+                    'errors'  => $errors,
+                    'logs'    => $this->c->Mail->getLogs(true),
+                    'headers' => false,
+                ]);
 
                 // замена задачи (оставить только неотправленных получателей)
                 if ($this->c->Mail->countSent() > 0) {
