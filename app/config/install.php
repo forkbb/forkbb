@@ -73,10 +73,7 @@ return [
         'o_default_style'  => 'ForkBB',
         'i_redirect_delay' => 0,
         'b_maintenance'    => 0,
-        'o_smtp_host'      => '',
-        'o_smtp_user'      => '',
-        'o_smtp_pass'      => '',
-        'b_smtp_ssl'       => 0,
+        'a_email_senders'  => [],
     ],
 
     'shared' => [
@@ -123,13 +120,10 @@ return [
         ],
         'Lang' => \ForkBB\Core\Lang::class,
         'Mail' => [
-            'class' => \ForkBB\Core\Mail::class,
-            'host'  => '%config.o_smtp_host%',
-            'user'  => '%config.o_smtp_user%',
-            'pass'  => '%config.o_smtp_pass%',
-            'ssl'   => '%config.b_smtp_ssl%',
-            'eol'   => '%EOL%',
-            'file'  => '%DIR_CONFIG%/domains.default.php',
+            'class'   => \ForkBB\Core\Mail::class,
+            'senders' => '%config.a_email_senders%'
+            'eol'     => '%EOL%',
+            'file'    => '%DIR_CONFIG%/domains.default.php',
         ],
         'Func' => \ForkBB\Core\Func::class,
         'NormEmail' => \MioVisman\NormEmail\NormEmail::class,
