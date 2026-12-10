@@ -208,8 +208,6 @@ class Mail
             $set->ok  = true;
         }
 
-        unset($set);
-
         return $this;
     }
 
@@ -228,7 +226,7 @@ class Mail
      */
     public function addTo(string|array $email, string $name = ''): Mail
     {
-        if (! \is_array($email)) {
+        if (\is_string($email)) {
             $email = \preg_split('%[,\n\r]%', $email, -1, \PREG_SPLIT_NO_EMPTY);
         }
 
@@ -298,16 +296,17 @@ class Mail
      */
     protected function formatAddress(string $email, ?string $name): string
     {
-        if (
-            null === $name
-            || ! isset($name[0])
-        ) {
+        if (null === $name) {
+            return $email;
+        }
+
+        $name = $this->filterName($name);
+
+        if ('' === $name) {
             return $email;
 
         } else {
-            $name = $this->encodeText($this->filterName($name));
-
-            return \sprintf('"%s" <%s>', $name, $email);
+            return \sprintf('"%s" <%s>', $this->encodeText($name), $email);
         }
     }
 
@@ -435,6 +434,30 @@ class Mail
     }
 
     /**
+     * Возвращает массив текущих данных для очереди
+     */
+    public function getDataForQueue(): array
+    {
+        return [
+            'to'      => $this->to,
+            'headers' => $this->headers,
+            'message' => $this->message,
+//          'max'     => $this->maxRecipients,
+        ];
+    }
+
+    /**
+     * Устанавливает текущие данные из очереди
+     */
+    protected function setDataFromQueue(array $data): void
+    {
+        $this->to            = $data['to'];
+        $this->headers       = $data['headers'];
+        $this->message       = $data['message'];
+//      $this->maxRecipients = $data['max'];
+    }
+
+    /**
      * Отправляет письмо
      */
     public function send(int|array|null $data = null): bool
@@ -448,10 +471,7 @@ class Mail
             true === FORK_CLI
             && ! empty($data)
         ) {
-            $this->to            = $data['to'];
-            $this->headers       = $data['headers'];
-            $this->message       = $data['message'];
-//            $this->maxRecipients = $data['max'];
+            $this->setDataFromQueue($data);
         }
 
         if (empty($this->to)) {
@@ -475,17 +495,9 @@ class Mail
         if (
             true !== FORK_CLI
             && 1 === $this->c->config->b_email_use_cron
+            && true === $this->c->MailQueue->push($this->getDataForQueue(), $priority)
         ) {
-            $data = [
-                'to'      => $this->to,
-                'headers' => $this->headers,
-                'message' => $this->message,
-//                'max'     => $this->maxRecipients,
-            ];
-
-            if (true === $this->c->MailQueue->push($data, $priority)) {
-                return true;
-            }
+            return true;
         }
 
         if (empty($this->senders)) {
