@@ -33,14 +33,12 @@ $errorHandler = new ErrorHandlerCli();
 if (\is_file(__DIR__ . '/config/main.php')) {
     $c = new Container(include __DIR__ . '/config/main.php');
     $a = ['test', 'send_mail', 'delete_unused_files', 'send_telegram'];
-
-    if ($c->config->i_fork_revision < FORK_REVISION) {
-        exit();
-    }
+    $f = true;
 
 } elseif (\is_file(__DIR__ . '/config/install.php')) {
     $c = new Container(include __DIR__ . '/config/install.php');
     $a = ['install'];
+    $f = false;
 
 } else {
     throw new RuntimeException('Application is not configured');
@@ -50,6 +48,13 @@ $c->autoloader = $loader;
 
 $errorHandler->setContainer($c);
 \ForkBB\_init($c);
+
+if (
+    true === $f
+    && $c->config->i_fork_revision < FORK_REVISION
+) {
+    exit();
+}
 
 $c->PUBLIC_URL = $c->BASE_URL . '/public';
 
