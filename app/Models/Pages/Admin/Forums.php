@@ -741,6 +741,7 @@ class Forums extends Admin
             'btns'   => [
                 'new' => [
                     'type'  => 'btn',
+                    'class' => 'f-fbtn-new',
                     'value' => __('Add field'),
                     'href'  => $this->c->Router->link(
                         'AdminForumsFields',
