@@ -78,14 +78,14 @@
       <div id="fork-navdir">
         <input id="id-mn-checkbox" class="f-menu-checkbox" type="checkbox">
         <label id="id-mn-label" class="f-menu-toggle" for="id-mn-checkbox"><span class="f-menu-tsp">{!! __('Main menu') !!}</span></label>
-        <ul class="f-menu-items" itemscope itemtype="https://schema.org/SiteNavigationElement" role="menu">
+        <ul class="f-menu-items" itemscope itemtype="https://schema.org/SiteNavigationElement">
     @foreach ($p->fNavigation as $key => $val)
           <li id="fork-nav-{{ $key }}" class="f-menu-item"><!-- inline -->
             <a class="f-menu-a @if ($key == $p->fIndex) active @endif" href="{{ $val[0] }}" @if ($val[2]) title="{{ __($val[2]) }}" @endif itemprop="url">
               <span class="f-menu-span" itemprop="name">{!! __($val[1]) !!}</span>
             </a>
         @if ($val[3])
-            <ul class="f-submenu-items" itemscope itemtype="https://schema.org/SiteNavigationElement" role="menu">
+            <ul class="f-submenu-items" itemscope itemtype="https://schema.org/SiteNavigationElement">
             @foreach ($val[3] as $key => $val)
               <li id="fork-nav-{{ $key }}" class="f-menu-item">
                 @if ($val[0])
@@ -103,14 +103,14 @@
     @endforeach
         </ul>
     @if ($p->fNavigationUser)
-        <ul class="f-menu-user-items" itemscope itemtype="https://schema.org/SiteNavigationElement" role="menu">
+        <ul class="f-menu-user-items" itemscope itemtype="https://schema.org/SiteNavigationElement">
         @foreach ($p->fNavigationUser as $key => $val)
           <li id="fork-nav-{{ $key }}" @class(['f-menu-item', [$val[4] ?? null, 'f-mi-']])><!-- inline -->
             <a class="f-menu-a @if ($key == $p->fIndex) active @endif" href="{{ $val[0] }}" @if ($val[2]) title="{{ __($val[2]) }}" @endif itemprop="url">
               <span class="f-menu-span" itemprop="name">{!! __($val[1]) !!}</span>
             </a>
             @if ($val[3])
-            <ul class="f-submenu-items" itemscope itemtype="https://schema.org/SiteNavigationElement" role="menu">
+            <ul class="f-submenu-items" itemscope itemtype="https://schema.org/SiteNavigationElement">
                 @foreach ($val[3] as $key => $val)
               <li id="fork-nav-{{ $key }}" class="f-menu-item">
                     @if ($val[0])
