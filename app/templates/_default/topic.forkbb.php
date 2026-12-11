@@ -195,7 +195,7 @@
               <p class="f-post-customfield">
                 <span class="f-post-cf-name">{!! __($field['name']) !!}</span>
                 :
-                <span class="f-post-cf-value"> @if (1 === ($field['type'] ?? 0) && ! empty($field['value']))<a href="{{ url($field['value']) }}">{{ $field['value'] }}</a> @else{{ $field['value'] }} @endif</span>
+                <span class="f-post-cf-value"> @if (1 === ($field['type'] ?? 0) && ! empty($field['value']))<a href="{{ url($field['value']) }}" rel="ugc">{{ $field['value'] }}</a> @else{{ $field['value'] }} @endif</span>
               </p>
                 @endif
             @endforeach
