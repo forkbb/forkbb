@@ -189,6 +189,15 @@ msgstr "管理员、版主和主题作者"
 msgid "Admins only"
 msgstr "仅管理员和主题作者"
 
+msgid "Field type label"
+msgstr "Field type"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Url"
+msgstr "Link"
+
 msgid "Maximum length label"
 msgstr "最大长度"
 

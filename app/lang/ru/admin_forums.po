@@ -189,6 +189,15 @@ msgstr "Админы, модераторы раздела и автор темы
 msgid "Admins only"
 msgstr "Только админы и автор темы"
 
+msgid "Field type label"
+msgstr "Тип поля"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Url"
+msgstr "Ссылка"
+
 msgid "Maximum length label"
 msgstr "Максимальная длина"
 

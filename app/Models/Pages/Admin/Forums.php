@@ -837,6 +837,7 @@ class Forums extends Admin
                     'name'       => 'required|string|max:256',
                     'required'   => 'required|integer|in:0,1',
                     'visibility' => 'required|integer|in:1,2,3,4',
+                    'type'       => 'required|integer|in:0,1',
                     'maxlength'  => 'required|integer|min:1|max:10000',
                 ])->addAliases([
                 ])->addArguments([
@@ -902,6 +903,12 @@ class Forums extends Admin
                             ],
                             'value'   => $data['visibility'] ?? 4,
                             'caption' => 'Visibility label',
+                        ],
+                        'type' => [
+                            'type'    => 'radio',
+                            'value'   => $data['type'] ?? 0,
+                            'values'  => [0 => __('Text'), 1 => __('Url')],
+                            'caption' => 'Field type label',
                         ],
                         'maxlength' => [
                             'type'    => 'number',

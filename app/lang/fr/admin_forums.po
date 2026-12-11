@@ -189,6 +189,15 @@ msgstr "Administrateurs, modérateurs du forum et auteur de la discussion"
 msgid "Admins only"
 msgstr "Administrateurs seulement, et auteur de la discussion"
 
+msgid "Field type label"
+msgstr "Field type"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Url"
+msgstr "Link"
+
 msgid "Maximum length label"
 msgstr "Longueur maximum"
 
