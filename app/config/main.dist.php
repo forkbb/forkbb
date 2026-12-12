@@ -136,7 +136,7 @@ return [
         'Lang' => \ForkBB\Core\Lang::class,
         'Mail' => [
             'class'   => \ForkBB\Core\Mail::class,
-            'senders' => '%config.a_email_senders%'
+            'senders' => '%config.a_email_senders%',
             'eol'     => '%EOL%',
             'file'    => '%DIR_CONFIG%/domains.default.php',
         ],
