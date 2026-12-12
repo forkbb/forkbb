@@ -38,7 +38,7 @@ class Pass extends Profile
                     'token'     => 'token:EditUserPass',
                     'password'  => 'required|string|max:10000|check_password',
                     'new_pass'  => 'required|string|max:10000|password',
-                    'submit'    => 'required|string',
+                    'change'    => 'required|string',
                 ])->addAliases([
                     'new_pass'  => 'New passphrase',
                     'password'  => 'Your passphrase',
@@ -116,7 +116,7 @@ class Pass extends Profile
                 ],
             ],
             'btns'   => [
-                'submit' => [
+                'change' => [
                     'type'  => 'submit',
                     'value' => __('Submit'),
                 ],

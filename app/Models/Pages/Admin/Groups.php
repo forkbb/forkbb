@@ -91,7 +91,7 @@ class Groups extends Admin
                 ],
             ],
             'btns'   => [
-                'submit' => [
+                'add' => [
                     'type'  => 'submit',
                     'value' => __('Add'),
                 ],
@@ -124,7 +124,7 @@ class Groups extends Admin
                 ],
             ],
             'btns'   => [
-                'submit'  => [
+                'update'  => [
                     'type'  => 'submit',
                     'value' => __('Update'),
                 ],
