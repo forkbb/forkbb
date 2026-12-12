@@ -19,7 +19,7 @@ use InvalidArgumentException;
 \ini_set('log_errors', '1');
 
 define('FORK_START', $_SERVER['REQUEST_TIME_FLOAT'] ?? \microtime(true));
-define('FORK_REVISION', 100);
+define('FORK_REVISION', 101);
 
 \setlocale(\LC_ALL, 'C');
 \mb_language('uni');
