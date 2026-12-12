@@ -53,10 +53,11 @@ class Pass extends Profile
                 $this->c->users->update($this->curUser);
 
                 if ($this->rules->my) {
-//                    $auth = $this->c->Auth;
-//                    $auth->fIswev = [FORK_MESS_SUCC => [__('Passphrases updated')]];
-//                    return $auth->login([], 'GET', $this->curUser->username);
-                    return $this->c->Redirect->page('Login')->message('Passphrases updated', FORK_MESS_SUCC); // ???? нужна передача данных между скриптами не привязанная к пользователю
+                    $this->c->Cookie->deleteUser();
+                    $this->c->Online->delete($this->curUser, true);
+                    $this->c->users->updateLastVisit($this->curUser);
+
+                    return $this->c->Redirect->page('Login')->message('Passphrases updated', FORK_MESS_SUCC, 5); // ???? нужна передача данных между скриптами не привязанная к пользователю
 
                 } else {
                     return $this->c->Redirect->page('EditUserProfile', $args)->message('Passphrases updated redirect', FORK_MESS_SUCC);
