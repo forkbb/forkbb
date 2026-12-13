@@ -42,9 +42,6 @@ msgstr "Réponse par %1$s<br>Posté le %2$s"
 msgid "Topic by"
 msgstr "Discussion commencée par %1$s<br>créée le %2$s"
 
-msgid "Delete"
-msgstr "Supprimer"
-
 msgid "Post del redirect"
 msgstr "Message supprimé."
 

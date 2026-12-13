@@ -51,18 +51,6 @@ msgstr "Статистика сервера"
 msgid "Admin title"
 msgstr "Администрирование"
 
-msgid "Delete"
-msgstr "Удалить"
-
-msgid "Update"
-msgstr "Изменить"
-
-msgid "Add"
-msgstr "Добавить"
-
-msgid "Edit"
-msgstr "Править"
-
 msgid "Action"
 msgstr "Действие"
 

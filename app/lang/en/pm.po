@@ -192,9 +192,6 @@ msgstr "Blocked users"
 msgid "To archive"
 msgstr "To archive"
 
-msgid "Delete"
-msgstr "Delete"
-
 msgid "No dialogs"
 msgstr "You have not selected any dialogue for processing."
 

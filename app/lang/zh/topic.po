@@ -68,12 +68,6 @@ msgstr "已编辑"
 msgid "Report"
 msgstr "举报"
 
-msgid "Delete"
-msgstr "删除"
-
-msgid "Edit"
-msgstr "编辑"
-
 msgid "Quote"
 msgstr "引用"
 

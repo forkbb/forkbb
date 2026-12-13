@@ -192,9 +192,6 @@ msgstr "Utilisateurs bloqués"
 msgid "To archive"
 msgstr "Vers les archives"
 
-msgid "Delete"
-msgstr "Effacer"
-
 msgid "No dialogs"
 msgstr "Vous n’avez choisi aucune discussion à traiter."
 

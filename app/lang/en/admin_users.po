@@ -219,9 +219,6 @@ msgstr "Unselect all"
 msgid "Ban"
 msgstr "Ban"
 
-msgid "Delete"
-msgstr "Delete"
-
 msgid "Change group"
 msgstr "Change group"
 

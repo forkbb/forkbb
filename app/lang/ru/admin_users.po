@@ -219,9 +219,6 @@ msgstr "Отменить"
 msgid "Ban"
 msgstr "Бан"
 
-msgid "Delete"
-msgstr "Удалить"
-
 msgid "Change group"
 msgstr "Изменить группу"
 

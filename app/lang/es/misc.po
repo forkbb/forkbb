@@ -69,9 +69,6 @@ msgstr "Mover"
 msgid "Split"
 msgstr "Dividir"
 
-msgid "Delete"
-msgstr "Eliminar"
-
 msgid "Merge"
 msgstr "Unir"
 

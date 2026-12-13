@@ -192,9 +192,6 @@ msgstr "已屏蔽用户"
 msgid "To archive"
 msgstr "存档"
 
-msgid "Delete"
-msgstr "删除"
-
 msgid "No dialogs"
 msgstr "您没有选择任何对话进行处理。"
 

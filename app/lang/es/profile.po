@@ -339,9 +339,6 @@ msgstr "Cuentas vinculadas"
 msgid "Add account"
 msgstr "Añadir nueva cuenta"
 
-msgid "Delete"
-msgstr "Eliminar"
-
 msgid "Delete my profile"
 msgstr "Elminar perfil"
 

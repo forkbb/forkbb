@@ -69,9 +69,6 @@ msgstr "移动"
 msgid "Split"
 msgstr "分割"
 
-msgid "Delete"
-msgstr "删除"
-
 msgid "Merge"
 msgstr "合并"
 

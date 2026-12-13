@@ -42,9 +42,6 @@ msgstr "Автор сообщения: %1$s<br>Отправлено: %2$s"
 msgid "Topic by"
 msgstr "Автор темы: %1$s<br>Создана: %2$s"
 
-msgid "Delete"
-msgstr "Удалить"
-
 msgid "Post del redirect"
 msgstr "Сообщение удалено."
 

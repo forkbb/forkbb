@@ -27,6 +27,18 @@ msgstr ","
 msgid "lang_locales"
 msgstr "zh|zh_CN|zh_Hans|zh_Hans_CN"
 
+msgid "Add"
+msgstr "添加"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Update"
+msgstr "更新"
+
 msgid "Cancel"
 msgstr "取消"
 

@@ -42,9 +42,6 @@ msgstr "由 %1$s 回复<br>发表于 %2$s"
 msgid "Topic by"
 msgstr "由 %1$s 发起<br>创建于 %2$s"
 
-msgid "Delete"
-msgstr "删除"
-
 msgid "Post del redirect"
 msgstr "帖子已删除。"
 

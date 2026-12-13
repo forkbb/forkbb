@@ -68,12 +68,6 @@ msgstr "Edited"
 msgid "Report"
 msgstr "Report"
 
-msgid "Delete"
-msgstr "Delete"
-
-msgid "Edit"
-msgstr "Edit"
-
 msgid "Quote"
 msgstr "Quote"
 

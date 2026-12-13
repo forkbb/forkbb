@@ -21,12 +21,6 @@ msgstr "没有草稿"
 msgid "Page missing"
 msgstr "页面丢失"
 
-msgid "Delete"
-msgstr "删除"
-
-msgid "Edit"
-msgstr "编辑"
-
 msgid "Draft %s failed to load"
 msgstr "草稿 %s 加载失败。可能是因为父主题/论坛不可用。"
 

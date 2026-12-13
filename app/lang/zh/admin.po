@@ -51,18 +51,6 @@ msgstr "服务器统计"
 msgid "Admin title"
 msgstr "管理"
 
-msgid "Delete"
-msgstr "删除"
-
-msgid "Update"
-msgstr "更新"
-
-msgid "Add"
-msgstr "添加"
-
-msgid "Edit"
-msgstr "编辑"
-
 msgid "Action"
 msgstr "操作"
 

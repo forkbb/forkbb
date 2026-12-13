@@ -339,9 +339,6 @@ msgstr "已关联的账号"
 msgid "Add account"
 msgstr "添加新账号"
 
-msgid "Delete"
-msgstr "删除"
-
 msgid "Delete my profile"
 msgstr "删除个人资料"
 

@@ -219,9 +219,6 @@ msgstr "取消全选"
 msgid "Ban"
 msgstr "禁止"
 
-msgid "Delete"
-msgstr "删除"
-
 msgid "Change group"
 msgstr "更改组"
 

@@ -42,9 +42,6 @@ msgstr "Reply by %1$s<br>Posted %2$s"
 msgid "Topic by"
 msgstr "Topic started by %1$s<br>Created %2$s"
 
-msgid "Delete"
-msgstr "Delete"
-
 msgid "Post del redirect"
 msgstr "Post deleted."
 

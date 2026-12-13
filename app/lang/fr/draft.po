@@ -21,12 +21,6 @@ msgstr "Pas de brouillons"
 msgid "Page missing"
 msgstr "Page manquante"
 
-msgid "Delete"
-msgstr "Effacer"
-
-msgid "Edit"
-msgstr "Modifier"
-
 msgid "Draft %s failed to load"
 msgstr "Le brouillon %s n'a pu être chargé. Le forum ou la discussion rattachée n'existe problement plus."
 

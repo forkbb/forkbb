@@ -42,9 +42,6 @@ msgstr "Respuesta de %1$s<br>Publicado por %2$s"
 msgid "Topic by"
 msgstr "Tema iniciado por %1$s<br>Creado por %2$s"
 
-msgid "Delete"
-msgstr "Eliminar"
-
 msgid "Post del redirect"
 msgstr "Mensaje eliminado"
 

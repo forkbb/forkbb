@@ -69,9 +69,6 @@ msgstr "Déplacer"
 msgid "Split"
 msgstr "Scinder"
 
-msgid "Delete"
-msgstr "Effacer"
-
 msgid "Merge"
 msgstr "Concaténer"
 

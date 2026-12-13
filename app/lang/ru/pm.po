@@ -192,9 +192,6 @@ msgstr "Блокированные"
 msgid "To archive"
 msgstr "В Архив"
 
-msgid "Delete"
-msgstr "Удалить"
-
 msgid "No dialogs"
 msgstr "Вы не выбрали ни одного диалога для обработки."
 

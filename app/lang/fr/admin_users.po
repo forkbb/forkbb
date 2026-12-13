@@ -219,9 +219,6 @@ msgstr "Désélectionner tout"
 msgid "Ban"
 msgstr "Bannir"
 
-msgid "Delete"
-msgstr "Effacer"
-
 msgid "Change group"
 msgstr "Changer de groupe"
 

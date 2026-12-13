@@ -69,9 +69,6 @@ msgstr "Перенести"
 msgid "Split"
 msgstr "Разделить"
 
-msgid "Delete"
-msgstr "Удалить"
-
 msgid "Merge"
 msgstr "Объединить"
 
