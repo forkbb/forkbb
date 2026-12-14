@@ -154,3 +154,6 @@ msgstr "Sauver cette discussion dans vos favoris"
 
 msgid "Remove from bookmarks"
 msgstr "Retirer cette discussion de vos favoris"
+
+msgid "Topic author"
+msgstr "Topic author"

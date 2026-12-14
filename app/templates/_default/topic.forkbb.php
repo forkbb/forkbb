@@ -96,7 +96,7 @@
         @php $iswev = [FORK_MESS_ERR => [['Message %s was not found in the database', $id]]]; @endphp
         @include ('layouts/iswev')
     @else
-      <article id="p{!! (int) $post->id !!}" class="f-post @if (FORK_GEN_MAN == $post->user->gender) f-user-male @elseif (FORK_GEN_FEM == $post->user->gender) f-user-female @endif @if ($post->user->online) f-user-online @endif @if (1 === $post->postNumber) f-post-first @endif @if ($post->id === $p->model->solution) f-post-solution @endif">
+      <article id="p{!! (int) $post->id !!}" class="f-post @if (FORK_GEN_MAN == $post->user->gender) f-user-male @elseif (FORK_GEN_FEM == $post->user->gender) f-user-female @endif @if ($post->user->online) f-user-online @endif @if (1 === $post->postNumber) f-post-first @endif @if ($post->id === $p->model->solution) f-post-solution @endif @if (! $post->user->isGuest && $post->user->id === $p->model->poster_id) f-user-ts @endif">
         @if ($p->enableMod && $post->postNumber > 1)
         <input hidden id="checkbox-{!! (int) $post->id !!}" class="f-post-checkbox" type="checkbox" name="ids[{!! (int) $post->id !!}]" value="{!! (int) $post->id !!}" form="id-form-mod">
         @endif
@@ -144,6 +144,9 @@
         @endif
               <li class="f-usertitle">{{ $post->user->title() }}</li>
         @if (! $post->user->isGuest)
+            @if ($post->user->id === $p->model->poster_id)
+              <li class="f-usertitle-ts">{!! __('Topic author') !!}</li>
+            @endif
               <li class="f-userstatus">{!! __($post->user->online ? 'Online' : 'Offline') !!}</li>
         @endif
         @if ($p->userRules->showUserInfo && $p->userRules->showPostCount && $post->user->num_posts)

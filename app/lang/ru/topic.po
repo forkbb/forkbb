@@ -155,3 +155,6 @@ msgstr "Сохранить тему в ваши закладки"
 
 msgid "Remove from bookmarks"
 msgstr "Убрать тему из ваших закладок"
+
+msgid "Topic author"
+msgstr "Автор темы"
