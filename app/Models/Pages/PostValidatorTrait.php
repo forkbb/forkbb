@@ -338,6 +338,19 @@ trait PostValidatorTrait
         }
 
         if (
+            $this->user->isAdmin
+            && $first
+            && $edit
+            && ! $pm
+            && ! $about
+        ) {
+            $ruleTSRules = 'required|integer|in:0,1,2,3,6,7';
+
+        } else {
+            $ruleTSRules = 'absent';
+        }
+
+        if (
             $isAdmMod
 //            && $last
             && $edit
@@ -374,6 +387,7 @@ trait PostValidatorTrait
                 'subscribe'     => $ruleSubscribe,
                 'terms'         => 'absent',
                 'premoderation' => $rulePremoderation,
+                'ts_rules'      => $ruleTSRules,
                 'not_calc'      => $ruleNotCalc,
                 'preview'       => 'string',
                 'submit'        => $ruleSubmit,

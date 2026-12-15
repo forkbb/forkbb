@@ -343,6 +343,30 @@ trait PostFormTrait
             ];
         }
 
+        if (
+            $this->user->isAdmin
+            && $first
+            && $edit
+            && ! $pm
+            && ! $about
+        ) {
+            $this->c->Lang->load('admin_forums');
+
+            $fieldset['ts_rules'] = [
+                'type'    => 'select',
+                'options' => [
+                    0 => __('TS rules option 0'),
+                    1 => __('TS rules option 1'),
+                    2 => __('TS rules option 2'),
+                    3 => __('TS rules option 3'),
+                    6 => __('TS rules option 6'),
+                    7 => __('TS rules option 7'),
+                ],
+                'value'   => $vars['ts_rules'] ?? 0,
+                'caption' => 'TS rules label',
+            ];
+        }
+
         if ($fieldset) {
             $form['sets']['uesm-options'] = [
                 'legend' => 'Options',

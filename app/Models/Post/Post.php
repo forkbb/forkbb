@@ -126,11 +126,11 @@ class Post extends DataModel
         return $this->user->id === $this->c->user->id
             && (
                 (
-                    $this->id == $this->parent->first_post_id
+                    $this->id === $this->parent->first_post_id
                     && 1 === $this->c->user->g_delete_topics
                 )
                 || (
-                    $this->id != $this->parent->first_post_id
+                    $this->id !== $this->parent->first_post_id
                     && 1 === $this->c->user->g_delete_posts
                 )
             )
@@ -171,11 +171,40 @@ class Post extends DataModel
         } elseif ($this->c->user->isModerator($this)) {
             return true;
 
-        } elseif (0 !== $this->parent->closed) {
-            return false;
         }
 
-        return $this->user->id === $this->c->user->id
+        $ownPost   = $this->user->id === $this->c->user->id;
+        $openTopic = 0 === $this->parent->closed;
+
+        if ($this->parent->poster_id === $this->c->user->id) {
+            $tsRules = $this->parent->ts_rules ?: $this->parent->parent->ts_rules;
+
+            if ($tsRules > 1) {
+                $canECT = 6 === $tsRules || 7 === $tsRules;            // редакт. закрытый топик
+                $canEAP = 3 === $tsRules || 7 === $tsRules;            // редакт. все свои посты
+                $canEFP = $canEAP || 2 === $tsRules || 6 === $tsRules; // редакт. первый пост
+
+                if (
+                    $ownPost
+                    && (
+                        $canECT
+                        || $openTopic
+                    )
+                    && (
+                        $canEAP
+                        || (
+                            $canEFP
+                            && $this->id === $this->parent->first_post_id
+                        )
+                    )
+                ) {
+                    return true;
+                }
+            }
+        }
+
+        return $ownPost
+            && $openTopic
             && 1 === $this->c->user->g_edit_posts
             && (
                 0 === $this->c->user->g_deledit_interval

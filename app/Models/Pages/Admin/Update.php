@@ -25,7 +25,7 @@ class Update extends Admin
 {
     const PHP_MIN                    = '8.2.0';
     const REV_MIN_FOR_UPDATE         = 97;
-    const LATEST_REV_WITH_DB_CHANGES = 100;
+    const LATEST_REV_WITH_DB_CHANGES = 102;
     const LOCK_NAME                  = 'lock_update';
     const LOCK_TTL                   = 1800;
     const CONFIG_FILE                = 'main.php';
@@ -1967,6 +1967,17 @@ class Update extends Admin
         );
 
         $coreConfig->save();
+
+        return null;
+    }
+
+    /**
+     * rev.101 to rev.102
+     */
+    protected function stageNumber101(array $args): ?int
+    {
+        $this->c->DB->addField('::forums', 'ts_rules', 'TINYINT UNSIGNED', false, 1, null, 'premoderation');
+        $this->c->DB->addField('::topics', 'ts_rules', 'TINYINT UNSIGNED', false, 0, null, 'premoderation');
 
         return null;
     }

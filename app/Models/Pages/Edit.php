@@ -102,6 +102,7 @@ class Edit extends Page
                 'stick_fp'      => $topic->stick_fp,
                 'edit_post'     => $post->edit_post,
                 'premoderation' => $topic->premoderation,
+                'ts_rules'      => $topic->ts_rules,
             ];
         }
 
@@ -230,6 +231,10 @@ class Edit extends Page
 
             if (\is_string($v->hashtags)) {
                 $topic->hashtags = $v->hashtags;
+            }
+
+            if (\is_int($v->ts_rules)) {
+                $topic->ts_rules = $v->ts_rules;
             }
 
             // выделение темы

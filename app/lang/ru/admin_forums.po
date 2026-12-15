@@ -230,3 +230,24 @@ msgstr "Только новые темы"
 
 msgid "New topics and replies "
 msgstr "Новые темы и ответы"
+
+msgid "TS rules label"
+msgstr "Права автора темы"
+
+msgid "TS rules option 0"
+msgstr "Наследует права автора темы из раздела"
+
+msgid "TS rules option 1"
+msgstr "Наследует общие права доступа для группы автора"
+
+msgid "TS rules option 2"
+msgstr "Может редактировать первое сообщение и заголовок темы (без ограничений)"
+
+msgid "TS rules option 3"
+msgstr "Может редактировать все свои сообщения (без ограничений)"
+
+msgid "TS rules option 6"
+msgstr "Может редактировать первое сообщение и заголовок темы (без ограничений, даже если тема закрыта)"
+
+msgid "TS rules option 7"
+msgstr "Может редактировать все свои сообщения (без ограничений, даже если тема закрыта)"

@@ -882,6 +882,7 @@ class Install extends Admin
                 'parent_forum_id'   => ['INT(10) UNSIGNED', false, 0],
                 'use_solution'      => ['TINYINT(1)', false, 0],
                 'premoderation'     => ['TINYINT', false, 0],
+                'ts_rules'          => ['TINYINT UNSIGNED', false, 1],
                 'use_custom_fields' => ['TINYINT(1)', false, 0],
                 'custom_fields'     => ['TEXT', true],
             ],
@@ -1153,6 +1154,7 @@ class Install extends Admin
                 'cf_level'       => ['TINYINT UNSIGNED', false, 0],
                 'cf_data'        => ['TEXT', true],
                 'premoderation'  => ['TINYINT', false, 0],
+                'ts_rules'       => ['TINYINT UNSIGNED', false, 0],
             ],
             'PRIMARY KEY' => ['id'],
             'INDEXES' => [

@@ -373,6 +373,7 @@ class Forums extends Admin
                     'premoderation'        => 'required|integer|in:-1,0,1,2,3',
                     'no_sum_mess'          => 'required|integer|in:0,1',
                     'use_solution'         => 'required|integer|in:0,1',
+                    'ts_rules'             => 'required|integer|in:1,2,3,6,7',
                     'perms.*.read_forum'   => 'checkbox',
                     'perms.*.post_replies' => 'checkbox',
                     'perms.*.post_topics'  => 'checkbox',
@@ -394,6 +395,7 @@ class Forums extends Admin
             $forum->no_sum_mess   = $v->no_sum_mess;
             $forum->use_solution  = $v->use_solution;
             $forum->premoderation = $v->premoderation;
+            $forum->ts_rules      = $v->ts_rules;
 
             if ($forum->id > 0) {
                 $forum->use_custom_fields = $forum->redirect_url || empty($forum->custom_fields) ? 0 : $v->use_custom_fields;
@@ -545,6 +547,19 @@ class Forums extends Admin
                     'values'  => [1 => __('Yes'), 0 => __('No')],
                     'caption' => 'Use solution label',
                     'help'    => 'Use solution help',
+                ],
+                'ts_rules' => [
+                    'type'    => 'select',
+                    'options' => [
+//                        0 => __('TS rules option 0'),
+                        1 => __('TS rules option 1'),
+                        2 => __('TS rules option 2'),
+                        3 => __('TS rules option 3'),
+                        6 => __('TS rules option 6'),
+                        7 => __('TS rules option 7'),
+                    ],
+                    'value'   => $forum->ts_rules,
+                    'caption' => 'TS rules label',
                 ],
             ],
         ];
