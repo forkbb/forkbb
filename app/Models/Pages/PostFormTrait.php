@@ -380,6 +380,11 @@ trait PostFormTrait
             && ! $pm
             && $this->userRules->usePoll
         ) {
+            $form['sets']['uesm-poll-details'] = [
+                'details' => 'Poll legend',
+                'start'   => true,
+            ];
+
             $term = $edit && $model->parent->poll_term
                 ? $model->parent->poll_term
                 : $this->config->i_poll_term;
@@ -409,7 +414,6 @@ trait PostFormTrait
             ];
 
             $form['sets']['uesm-poll'] = [
-                'legend' => 'Poll legend',
                 'fields' => $fieldset,
             ];
 
@@ -448,6 +452,11 @@ trait PostFormTrait
                     'fields' => $fieldset,
                 ];
             }
+
+            $form['sets']['uesm-poll-details-end'] = [
+                'details' => true,
+                'start'   => false,
+            ];
 
             $this->pageHeader('pollJS', 'script', 9000, [
                 'src' => $this->publicLink('/js/poll.js'),
