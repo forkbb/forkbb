@@ -11,15 +11,20 @@
         @foreach ($setVal['inform'] as $key => $cur)
           <p class="f-finform">{!! $cur['html'] or __($cur['message']) !!}</p>
         @endforeach
-    @elseif (isset($setVal['tabs']))
+    @elseif ($setVal['tabs'])
         @foreach ($setVal['tabs'] as $key => $cur)
           <input class="f-tab-input" id="id-{{ $setKey }}-{{ $key }}" type="radio" name="tn-{{ $setKey }}" @if ($cur[1]) checked @endif hidden>
           <label class="f-tab-label" id="id-{{ $setKey }}-{{ $key }}-label" for="id-{{ $setKey }}-{{ $key }}">{!! __($cur[0]) !!}</label>
         @endforeach
-    @elseif (isset($setVal['fields']))
+    @elseif ($setVal['fields'])
+        @if ($setVal['summary'])
+          <details id="id-fs-{{ $setKey }}" @if ($setVal['class']) @class([[$setVal['class'], 'f-fs-']]) @endif>
+            <summary class="f-fleg">{!! __($setVal['summary']) !!}</summary>
+        @else
           <fieldset id="id-fs-{{ $setKey }}" @if ($setVal['class']) @class([[$setVal['class'], 'f-fs-']]) @endif>
-        @if ($setVal['legend'])
+            @if ($setVal['legend'])
             <legend class="f-fleg">{!! __($setVal['legend']) !!}</legend>
+            @endif
         @endif
         @foreach ($setVal['fields'] as $key => $cur)
             @switch ($cur['type'])
@@ -116,7 +121,11 @@
                 <!-- PRE switchEnd -->
             @endswitch
         @endforeach
+        @if ($setVal['summary'])
+          </details>
+        @else
           </fieldset>
+        @endif
     @endif
 @endforeach
 @if ($form['action'])
