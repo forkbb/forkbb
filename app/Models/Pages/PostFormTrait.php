@@ -368,8 +368,9 @@ trait PostFormTrait
         }
 
         if ($fieldset) {
+            $type                         = \count($fieldset) > 3 ? 'summary' : 'legend';
             $form['sets']['uesm-options'] = [
-                'legend' => 'Options',
+                $type    => 'Options',
                 'fields' => $fieldset,
             ];
         }
