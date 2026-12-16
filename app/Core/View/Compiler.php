@@ -213,24 +213,24 @@ EOD;
     /**
      * @if()
      */
-    protected function compileIf(string $expression): string
+    protected function compileIf(string $expression, string $constr = 'if'): string
     {
         if (\preg_match('%^\(\s*(\!\s*)?(\$[\w>-]+\[(?:\$?\w+|[\'"]\w+[\'"])\])\s*\)$%', $expression, $matches)) {
             if (empty($matches[1])) {
                 $r = $this->replIteration($expression);
 
-                return "<?php if (! empty{$r}): ?>";
+                return "<?php {$constr} (! empty{$r}): ?>";
 
             } else {
                 $r = $this->replIteration($matches[2]);
 
-                return "<?php if (empty({$r})): ?>";
+                return "<?php {$constr} (empty({$r})): ?>";
             }
 
         } else {
             $r = $this->replIteration($expression);
 
-            return "<?php if {$r}: ?>";
+            return "<?php {$constr} {$r}: ?>";
         }
     }
 
@@ -239,7 +239,7 @@ EOD;
      */
     protected function compileElseif(string $expression): string
     {
-        return "<?php elseif {$expression}: ?>";
+        return $this->compileIf($expression, 'elseif');
     }
 
     /**
