@@ -16,14 +16,14 @@
           <input class="f-tab-input" id="id-{{ $setKey }}-{{ $key }}" type="radio" name="tn-{{ $setKey }}" @if ($cur[1]) checked @endif hidden>
           <label class="f-tab-label" id="id-{{ $setKey }}-{{ $key }}-label" for="id-{{ $setKey }}-{{ $key }}">{!! __($cur[0]) !!}</label>
         @endforeach
-    @elseif ($setVal['details'])
+    @elseif (isset($setVal['details']))
         @if (true === $setVal['start'])
           <details id="id-fs-{{ $setKey }}" @if ($setVal['class']) @class([[$setVal['class'], 'f-fs-']]) @endif>
           <summary class="f-fleg">{!! __($setVal['details']) !!}</summary>
         @else
           </details>
         @endif
-    @elseif ($setVal['fields'])
+    @elseif (isset($setVal['fields']))
         @if ($setVal['summary'])
           <details id="id-fs-{{ $setKey }}" @if ($setVal['class']) @class([[$setVal['class'], 'f-fs-']]) @endif>
             <summary class="f-fleg">{!! __($setVal['summary']) !!}</summary>
