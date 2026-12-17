@@ -80,7 +80,7 @@ class ActionP extends Method
                     FROM ::posts AS p
                     INNER JOIN ::topics AS t ON t.id=p.topic_id
                     WHERE p.poster_id=?i:uid AND t.forum_id IN (?ai:forums)
-                    ORDER BY p.posted DESC
+                    ORDER BY p.id DESC
                     LIMIT ?i:rows OFFSET ?i:offset';
 
                 $this->model->idsList = $this->c->DB->query($query, $vars)->fetchAll(PDO::FETCH_COLUMN);
