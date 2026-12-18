@@ -984,7 +984,7 @@ class Install extends Admin
             'PRIMARY KEY' => ['id'],
             'INDEXES' => [
                 'topic_id_idx'  => ['topic_id'],
-                'multi_idx'     => ['poster_id', 'topic_id', 'posted'],
+                'multi_idx'     => ['poster_id', 'topic_id'],
                 'editor_id_idx' => ['editor_id'],
             ],
             'ENGINE' => $this->DBEngine,

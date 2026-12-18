@@ -1978,6 +1978,8 @@ class Update extends Admin
     {
         $this->c->DB->addField('::forums', 'ts_rules', 'TINYINT UNSIGNED', false, 1, null, 'premoderation');
         $this->c->DB->addField('::topics', 'ts_rules', 'TINYINT UNSIGNED', false, 0, null, 'premoderation');
+        $this->c->DB->dropIndex('::posts', 'multi_idx');
+        $this->c->DB->addIndex('::posts', 'multi_idx', ['poster_id', 'topic_id']);
 
         return null;
     }
