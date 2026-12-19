@@ -344,7 +344,7 @@ trait PostValidatorTrait
             && ! $pm
             && ! $about
         ) {
-            $ruleTSRules = 'required|integer|in:0,1,2,3,6,7';
+            $ruleTSRules = 'required|integer|in:0,1,2,3,6,7,8';
 
         } else {
             $ruleTSRules = 'absent';

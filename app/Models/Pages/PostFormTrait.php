@@ -361,6 +361,7 @@ trait PostFormTrait
                     3 => __('TS rules option 3'),
                     6 => __('TS rules option 6'),
                     7 => __('TS rules option 7'),
+                    8 => __('TS rules option 8'),
                 ],
                 'value'   => $vars['ts_rules'] ?? 0,
                 'caption' => 'TS rules label',

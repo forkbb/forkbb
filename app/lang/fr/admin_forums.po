@@ -238,7 +238,7 @@ msgid "TS rules option 0"
 msgstr "Inherits the topic author rules from the parent forum"
 
 msgid "TS rules option 1"
-msgstr "Inherits the general rules for the author's group"
+msgstr "Unchanged"
 
 msgid "TS rules option 2"
 msgstr "Can edit the first post and subject (unlimited)"
@@ -251,3 +251,6 @@ msgstr "Can edit the first post and subject (unlimited, even if the topic is clo
 
 msgid "TS rules option 7"
 msgstr "Can edit all own posts (unlimited, even if the topic is closed)"
+
+msgid "TS rules option 8"
+msgstr "Topic moderator"

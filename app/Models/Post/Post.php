@@ -170,7 +170,6 @@ class Post extends DataModel
 
         } elseif ($this->c->user->isModerator($this)) {
             return true;
-
         }
 
         $ownPost   = $this->user->id === $this->c->user->id;
