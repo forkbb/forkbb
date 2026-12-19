@@ -68,16 +68,19 @@ class Topic extends DataModel
      */
     protected function getcanReply(): bool
     {
-        if ($this->moved_to) {
-            return false;
-
-        } elseif ($this->c->user->isAdmin) {
-            return true;
-
-        } elseif (
-            $this->closed
+        if (
+            $this->moved_to
             || $this->c->user->isBot
         ) {
+            return false;
+
+        } elseif (
+            $this->c->user->isAdmin
+            || $this->c->user->isModerator($this)
+        ) {
+            return true;
+
+        } elseif ($this->closed) {
             return false;
 
         } elseif (
@@ -86,7 +89,6 @@ class Topic extends DataModel
                 null === $this->parent->post_replies
                 && 1 === $this->c->user->g_post_replies
             )
-            || $this->c->user->isModerator($this)
         ) {
             return true;
 
