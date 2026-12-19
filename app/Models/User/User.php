@@ -16,6 +16,7 @@ use ForkBB\Models\Model;
 use ForkBB\Models\Forum\Forum;
 use ForkBB\Models\Notification\Notifications;
 use ForkBB\Models\Post\Post;
+use ForkBB\Models\Topic\Topic;
 use RuntimeException;
 use function \ForkBB\__;
 
@@ -91,21 +92,30 @@ class User extends DataModel
     /**
      * Статус модератора для указанной модели
      */
-    public function isModerator(Model $model): bool
+    public function isModerator(Model $model): int
     {
-        if (1 !== $this->g_moderator) {
-            return false;
-        }
+        $result = 0;
 
         while (! $model instanceof Forum) {
+            if (
+                $model instanceof Topic
+                && $this->id === $model->poster_id
+                && 8 === ($model->ts_rules ?: $model->parent->ts_rules)
+            ) {
+                $result = 1;
+            }
+
             $model = $model->parent;
 
             if (! $model instanceof Model) {
-                return false; //throw new RuntimeException('Moderator\'s rights can not be found');
+                return $result;
             }
         }
 
-        return isset($model->moderators[$this->id]);
+        return 1 === $this->g_moderator
+            && isset($model->moderators[$this->id])
+            ? 2
+            : $result;
     }
 
     /**
