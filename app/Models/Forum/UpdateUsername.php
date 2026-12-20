@@ -40,7 +40,7 @@ class UpdateUsername extends Action
         $isMod  = false;
 
         foreach ($forums as $forum) {
-            if ($user->isModerator($forum)) {
+            if ($user->modLevel($forum) > 1) {
                 $isMod = true;
 
                 $forum->modAdd($user); // переименование модератора

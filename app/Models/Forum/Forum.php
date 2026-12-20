@@ -69,7 +69,7 @@ class Forum extends DataModel
                 && 1 === $user->g_post_topics
             )
             || $user->isAdmin
-            || $user->isModerator($this);
+            || $user->modLevel($this) > 1;
     }
 
     /**

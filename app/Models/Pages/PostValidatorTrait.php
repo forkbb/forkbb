@@ -190,7 +190,7 @@ trait PostValidatorTrait
             ! $pm
             && (
                 $this->user->isAdmin
-                || $this->user->isModerator($model)
+                || $this->user->modLevel($model)
             )
         ) {
             if ($first) {

@@ -35,7 +35,7 @@ trait PostFormTrait
         $last      = isset($config['last']);
         $edit      = isset($config['edit']);
         $pm        = isset($config['pm']);
-        $isAdmMod  = $this->user->isAdmin || (null !== $model && $this->user->isModerator($model));
+        $isAdmMod  = $this->user->isAdmin || (null !== $model && $this->user->modLevel($model));
         $preMod    = $this->userRules->forPreModeration($model);
         $autofocus = $quick ? null : true;
         $form      = [

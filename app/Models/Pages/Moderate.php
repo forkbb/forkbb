@@ -222,7 +222,7 @@ class Moderate extends Page
 
         } elseif (
             ! $this->user->isAdmin
-            && ! $this->user->isModerator($this->curForum)
+            && $this->user->modLevel($this->curForum) < 2
         ) {
             return $this->c->Message->message('No permission', true, 403);
         }

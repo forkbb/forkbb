@@ -156,9 +156,9 @@ class Topic extends Page
 
         (\current($this->posts))->canEdit; // предзагрузка списка админов если необходимо O_o ????
 
-        $isModerator = $this->user->isModerator($topic);
+        $modLevel = $this->user->modLevel($topic);
 
-        $this->c->Parser->setAttr('isModerator', $isModerator); // предзагрузка
+        $this->c->Parser->setAttr('isModerator', $modLevel > 0); // предзагрузка
 
         $this->identifier   = 'topic';
         $this->nameTpl      = 'topic';
@@ -179,7 +179,7 @@ class Topic extends Page
 
         if (
             $this->user->isAdmin
-            || $isModerator
+            || $modLevel > 1
         ) {
             $this->c->Lang->load('misc');
 

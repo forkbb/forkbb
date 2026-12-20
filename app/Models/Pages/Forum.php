@@ -66,7 +66,7 @@ class Forum extends Page
 
         } elseif (
             $this->user->isAdmin
-            || $this->user->isModerator($forum)
+            || $this->user->modLevel($forum) > 1
         ) {
             $this->c->Lang->load('misc');
 

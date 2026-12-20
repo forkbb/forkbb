@@ -76,7 +76,7 @@ class Topic extends DataModel
 
         } elseif (
             $this->c->user->isAdmin
-            || $this->c->user->isModerator($this)
+            || $this->c->user->modLevel($this) > 0
         ) {
             return true;
 
@@ -796,7 +796,7 @@ class Topic extends DataModel
         ) {
             $level = 4;
 
-        } elseif ($this->c->user->isModerator($this)) {
+        } elseif ($this->c->user->modLevel($this) > 0) {
             $level = 3;
 
         } elseif (! $this->c->user->isGuest) {

@@ -90,9 +90,9 @@ class User extends DataModel
     }
 
     /**
-     * Статус модератора для указанной модели
+     * Уровень модератора для модели $model
      */
-    public function isModerator(Model $model): int
+    public function modLevel(Model $model): int
     {
         $result = 0;
 

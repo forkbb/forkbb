@@ -163,7 +163,7 @@ class Edit extends Page
     protected function endEdit(Post $post, Validator $v): Page
     {
         $now       = \time();
-        $power     = $this->user->isAdmin || $this->user->isModerator($post);
+        $power     = $this->user->isAdmin || $this->user->modLevel($post);
         $topic     = $post->parent;
         $firstPost = $post->id === $topic->first_post_id;
         $calcPost  = false;

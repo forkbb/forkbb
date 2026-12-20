@@ -323,7 +323,7 @@ class Post extends Page
         $now      = \time();
         $username = $this->user->isGuest ? $v->username : $this->user->username;
         $merge    = false;
-        $power    = $this->user->isAdmin || $this->user->isModerator($model);
+        $power    = $this->user->isAdmin || $this->user->modLevel($model);
 
         // подготовка к объединению/сохранению сообщения
         if (null === $v->subject) {

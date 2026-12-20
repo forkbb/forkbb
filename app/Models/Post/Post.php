@@ -116,7 +116,7 @@ class Post extends DataModel
         ) {
             return false;
 
-        } elseif ($this->c->user->isModerator($this)) {
+        } elseif ($this->c->user->modLevel($this) > 0) {
             return true;
 
         } elseif (0 !== $this->parent->closed) {
@@ -168,7 +168,7 @@ class Post extends DataModel
         ) {
             return false;
 
-        } elseif ($this->c->user->isModerator($this)) {
+        } elseif ($this->c->user->modLevel($this) > 0) {
             return true;
         }
 

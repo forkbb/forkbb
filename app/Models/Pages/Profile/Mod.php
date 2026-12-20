@@ -147,7 +147,7 @@ class Mod extends Profile
                     'class'    => ['modforum', 'moderator'],
                     'type'     => 'checkbox',
                     'value'    => $forum->id,
-                    'checked'  => isset($this->curForums[$forum->id]) && $this->curUser->isModerator($forum),
+                    'checked'  => isset($this->curForums[$forum->id]) && $this->curUser->modLevel($forum) > 1,
                     'disabled' => ! isset($this->curForums[$forum->id]) || ! empty($this->curForums[$forum->id]->redirect_url),
                     'caption'  => 'Moderator label',
                 ];
