@@ -163,7 +163,7 @@ class Edit extends Page
     protected function endEdit(Post $post, Validator $v): Page
     {
         $now       = \time();
-        $power     = $this->user->isAdmin || $this->user->modLevel($post);
+        $mngrLevel = $this->user->isAdmin ? 100 : $this->user->modLevel($model);
         $topic     = $post->parent;
         $firstPost = $post->id === $topic->first_post_id;
         $calcPost  = false;
@@ -209,7 +209,7 @@ class Edit extends Page
 
         // редактирование без ограничений
         if (
-            $power
+            $mngrLevel > 0
             && (bool) $post->edit_post !== (bool) $v->edit_post
         ) {
             $post->edit_post     = $v->edit_post ? 1 : 0;
@@ -239,7 +239,7 @@ class Edit extends Page
 
             // выделение темы
             if (
-                $power
+                $mngrLevel > 1
                 && (bool) $topic->sticky !== (bool) $v->stick_topic
             ) {
                 $topic->sticky   = $v->stick_topic ? 1 : 0;
@@ -247,14 +247,14 @@ class Edit extends Page
 
             // закрепление первого сообшения
             if (
-                $power
+                $mngrLevel > 0
                 && (bool) $topic->stick_fp !== (bool) $v->stick_fp
             ) {
                 $topic->stick_fp = $v->stick_fp ? 1 : 0;
             }
 
             if (
-                $power
+                $mngrLevel > 1
                 && null !== $v->premoderation
             ) {
                 $topic->premoderation = $v->premoderation;

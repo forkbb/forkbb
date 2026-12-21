@@ -169,6 +169,7 @@ trait PostValidatorTrait
         $edit      = isset($config['edit']);
         $pm        = isset($config['pm']);
         $preMod    = $this->userRules->forPreModeration($model);
+        $mngrLevel = $this->user->isAdmin ? 100 : (null !== $model ? $this->user->modLevel($model) : 0);
 
         if ($this->user->isGuest) {
             if (1 === $this->config->b_hide_guest_email_fld) {
@@ -188,18 +189,23 @@ trait PostValidatorTrait
 
         if (
             ! $pm
-            && (
-                $this->user->isAdmin
-                || $this->user->modLevel($model)
-            )
+            && $mngrLevel > 0
         ) {
-            if ($first) {
+            if (
+                $first
+                && $mngrLevel > 1
+            ) {
                 $ruleStickTopic = 'checkbox';
-                $ruleStickFP    = 'checkbox';
 
             } else {
                 $ruleStickTopic = 'absent';
-                $ruleStickFP    = 'absent';
+            }
+
+            if ($first) {
+                $ruleStickFP = 'checkbox';
+
+            } else {
+                $ruleStickFP = 'absent';
             }
 
             if (
@@ -225,8 +231,6 @@ trait PostValidatorTrait
                 $ruleEditPost   = 'absent';
             }
 
-            $isAdmMod           = true;
-
         } else {
             $ruleStickTopic     = 'absent';
             $ruleStickFP        = 'absent';
@@ -246,11 +250,10 @@ trait PostValidatorTrait
             }
 
             $ruleEditPost       = 'absent';
-            $isAdmMod           = false;
         }
 
         if ($first) {
-            $ruleSubject = 'required|string:trim,spaces|min:1|max:' . $this->c->MAX_SUBJ_LENGTH . '|' . ($isAdmMod ? '' : 'noURL|') . 'check_subject';
+            $ruleSubject = 'required|string:trim,spaces|min:1|max:' . $this->c->MAX_SUBJ_LENGTH . '|' . ($mngrLevel > 1 ? '' : 'noURL|') . 'check_subject';
 
         } else {
             $ruleSubject = 'absent';
@@ -269,7 +272,7 @@ trait PostValidatorTrait
 
         if (
             1 === $this->config->b_colored_subjects
-            && $isAdmMod
+            && $mngrLevel > 1
             && ! $pm
             && $first
         ) {
@@ -325,7 +328,7 @@ trait PostValidatorTrait
         }
 
         if (
-            $isAdmMod
+            $mngrLevel > 1
             && 1 === $this->config->b_premoderation
             && ! $preMod
             && ! $pm
@@ -351,7 +354,7 @@ trait PostValidatorTrait
         }
 
         if (
-            $isAdmMod
+            $mngrLevel > 0
 //            && $last
             && $edit
             && ! $pm
@@ -364,7 +367,7 @@ trait PostValidatorTrait
 
         }
 
-        $ruleMessage = ($about ? '' : 'required|') . 'string:trim|max:' . $this->c->MAX_POST_SIZE . ($isAdmMod ? '' : '|noURL') . '|check_message';
+        $ruleMessage = ($about ? '' : 'required|') . 'string:trim|max:' . $this->c->MAX_POST_SIZE . ($mngrLevel > 0 ? '' : '|noURL') . '|check_message';
 
         $v = $this->c->Validator->reset()
             ->addValidators([
@@ -401,8 +404,8 @@ trait PostValidatorTrait
                 'message'       => 'Message',
             ])->addArguments([
                 'token'                 => $args,
-                'subject.check_subject' => $isAdmMod,
-                'message.check_message' => $isAdmMod,
+                'subject.check_subject' => $mngrLevel > 1,
+                'message.check_message' => $mngrLevel > 0,
                 'email.email'           => $this->user,
             ])->addMessages([
             ]);

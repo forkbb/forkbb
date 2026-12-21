@@ -320,10 +320,10 @@ class Post extends Page
     {
         $this->c->Online->calc($this); // для подписок
 
-        $now      = \time();
-        $username = $this->user->isGuest ? $v->username : $this->user->username;
-        $merge    = false;
-        $power    = $this->user->isAdmin || $this->user->modLevel($model);
+        $now       = \time();
+        $username  = $this->user->isGuest ? $v->username : $this->user->username;
+        $merge     = false;
+        $mngrLevel = $this->user->isAdmin ? 100 : $this->user->modLevel($model);
 
         // подготовка к объединению/сохранению сообщения
         if (null === $v->subject) {
@@ -340,7 +340,7 @@ class Post extends Page
                 )
             ) {
                 if (
-                    $power
+                    $mngrLevel > 0
                     || $topic->last_post + $this->user->g_force_merge_interval < $now
                 ) {
                     if ($v->merge_post) {

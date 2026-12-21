@@ -35,7 +35,7 @@ trait PostFormTrait
         $last      = isset($config['last']);
         $edit      = isset($config['edit']);
         $pm        = isset($config['pm']);
-        $isAdmMod  = $this->user->isAdmin || (null !== $model && $this->user->modLevel($model));
+        $mngrLevel = $this->user->isAdmin ? 100 : (null !== $model ? $this->user->modLevel($model) : 0);
         $preMod    = $this->userRules->forPreModeration($model);
         $autofocus = $quick ? null : true;
         $form      = [
@@ -151,7 +151,7 @@ trait PostFormTrait
 
             if (
                 1 === $this->config->b_colored_subjects
-                && $isAdmMod
+                && $mngrLevel > 1
                 && ! $pm
             ) {
                 $colors = [0 => __('No')];
@@ -226,13 +226,16 @@ trait PostFormTrait
         $fieldset  = [];
 
         if (! $pm) {
-            if ($isAdmMod) {
+            if ($mngrLevel > 0) {
                 if ($first) {
-                    $fieldset['stick_topic'] = [
-                        'type'    => 'checkbox',
-                        'label'   => 'Stick topic',
-                        'checked' => (bool) ($vars['stick_topic'] ?? false),
-                    ];
+                    if ($mngrLevel > 1) {
+                        $fieldset['stick_topic'] = [
+                            'type'    => 'checkbox',
+                            'label'   => 'Stick topic',
+                            'checked' => (bool) ($vars['stick_topic'] ?? false),
+                        ];
+                    }
+
                     $fieldset['stick_fp'] = [
                         'type'    => 'checkbox',
                         'label'   => 'Stick first post',
@@ -262,7 +265,7 @@ trait PostFormTrait
                     ! $first
                     && ! $this->user->isGuest
                     && (
-                        $isAdmMod
+                        $mngrLevel > 0
                         || $model->last_post + $this->user->g_force_merge_interval < \time()
                     )
                 ) {
@@ -311,7 +314,7 @@ trait PostFormTrait
         }
 
         if (
-            $isAdmMod
+            $mngrLevel > 0
             && $last
             && $edit
             && ! $pm
@@ -325,7 +328,7 @@ trait PostFormTrait
         }
 
         if (
-            $isAdmMod
+            $mngrLevel > 1
             && 1 === $this->config->b_premoderation
             && ! $preMod
             && ! $pm
