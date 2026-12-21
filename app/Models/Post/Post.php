@@ -116,7 +116,7 @@ class Post extends DataModel
         ) {
             return false;
 
-        } elseif ($this->c->user->modLevel($this) > 0) {
+        } elseif ($this->c->user->modLevel($this) > 1) {
             return true;
 
         } elseif (0 !== $this->parent->closed) {
