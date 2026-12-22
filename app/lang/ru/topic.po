@@ -158,3 +158,6 @@ msgstr "Убрать тему из ваших закладок"
 
 msgid "Topic author"
 msgstr "Автор темы"
+
+msgid "Topic moderator"
+msgstr "Модератор темы"

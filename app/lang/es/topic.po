@@ -157,3 +157,6 @@ msgstr "Remove this topic from your bookmarks"
 
 msgid "Topic author"
 msgstr "Topic author"
+
+msgid "Topic moderator"
+msgstr "Topic moderator"

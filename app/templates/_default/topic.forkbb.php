@@ -146,6 +146,9 @@
         @if (! $post->user->isGuest)
             @if ($post->user->id === $p->model->poster_id)
               <li class="f-usertitle-ts">{!! __('Topic author') !!}</li>
+                @if (1 === $post->user->modLevel($p->model))
+              <li class="f-usertitle-tm">{!! __('Topic moderator') !!}</li>
+                @endif
             @endif
               <li class="f-userstatus">{!! __($post->user->online ? 'Online' : 'Offline') !!}</li>
         @endif
