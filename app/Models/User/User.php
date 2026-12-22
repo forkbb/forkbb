@@ -94,6 +94,10 @@ class User extends DataModel
      */
     public function modLevel(Model $model): int
     {
+        if ($this->isGuest) {
+            return 0;
+        }
+
         $result = 0;
 
         while (! $model instanceof Forum) {
