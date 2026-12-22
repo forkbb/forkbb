@@ -859,4 +859,18 @@ class Topic extends DataModel
 
         return $result;
     }
+
+    protected function gettopicModsIdsOnly(): array
+    {
+        $result = [];
+
+        if (
+            $this->poster_id > 0
+            && 8 === ($this->ts_rules ?: $this->parent->ts_rules)
+        ) {
+            $result[$this->poster_id] = $this->poster_id;
+        }
+
+        return $result;
+    }
 }
