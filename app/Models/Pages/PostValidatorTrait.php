@@ -346,6 +346,7 @@ trait PostValidatorTrait
             && $edit
             && ! $pm
             && ! $about
+            && ! $model->user->isGuest
         ) {
             $ruleTSRules = 'required|integer|in:0,1,2,3,6,7,8';
 

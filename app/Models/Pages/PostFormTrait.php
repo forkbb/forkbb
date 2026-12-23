@@ -352,6 +352,7 @@ trait PostFormTrait
             && $edit
             && ! $pm
             && ! $about
+            && ! $model->user->isGuest
         ) {
             $this->c->Lang->load('admin_forums');
 
