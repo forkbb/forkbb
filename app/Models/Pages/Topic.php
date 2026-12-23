@@ -198,6 +198,7 @@ class Topic extends Page
             && ! $this->user->isBot
         ) {
             $feedType = 2 === $this->config->i_feed_type ? 'atom' : 'rss';
+
             $this->pageHeader('feed', 'link', 0, [
                 'rel'  => 'alternate',
                 'type' => "application/{$feedType}+xml",

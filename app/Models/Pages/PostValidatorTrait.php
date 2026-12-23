@@ -111,6 +111,7 @@ trait PostValidatorTrait
 
             foreach ($this->c->Parser->getErrors([], [], true) as $error) {
                 $prepare = false;
+
                 $v->addError($error);
             }
         }
@@ -159,7 +160,6 @@ trait PostValidatorTrait
     protected function messageValidator(?Model $model, string $marker, array $args, string $config): Validator
     {
         $this->c->Lang->load('validator');
-
         $this->attachmentsProc($marker, $args);
 
         $config    = \array_flip(\explode('.', $config));
