@@ -76,7 +76,7 @@ class Topic extends DataModel
 
         } elseif (
             $this->c->user->isAdmin
-            || $this->c->user->modLevel($this) > 0
+            || $this->topicModLvlCurUser > 0
         ) {
             return true;
 
@@ -796,7 +796,7 @@ class Topic extends DataModel
         ) {
             $level = 4;
 
-        } elseif ($this->c->user->modLevel($this) > 0) {
+        } elseif ($this->topicModLvlCurUser > 0) {
             $level = 3;
 
         } elseif (! $this->c->user->isGuest) {
@@ -860,6 +860,10 @@ class Topic extends DataModel
         return $result;
     }
 
+    /**
+     * Возвращает список ids модераторов темы(!)
+     * На данный момент это может быть только автор темы
+     */
     protected function gettopicModsIdsOnly(): array
     {
         $result = [];
@@ -872,5 +876,26 @@ class Topic extends DataModel
         }
 
         return $result;
+    }
+
+    /**
+     * Возвращает уровень модерации темы для текущего пользователя
+     */
+    protected function gettopicModLvlCurUser(): int
+    {
+        $user = $this->c->user;
+
+        if (
+            1 === $user->g_moderator
+            && isset($this->parent->moderators[$user->id])
+        ) {
+            return 2;
+
+        } elseif (isset($this->topicModsIdsOnly[$user->id])) {
+            return 1;
+
+        } else {
+            return 0;
+        }
     }
 }

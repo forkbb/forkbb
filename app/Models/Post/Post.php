@@ -116,7 +116,13 @@ class Post extends DataModel
         ) {
             return false;
 
-        } elseif ($this->c->user->modLevel($this) > 1) {
+        } elseif (
+            $this->parent->topicModLvlCurUser > 1
+            || (
+                $this->parent->topicModLvlCurUser > 0
+                && $this->id !== $this->parent->first_post_id
+            )
+        ) {
             return true;
 
         } elseif (0 !== $this->parent->closed) {
@@ -168,7 +174,7 @@ class Post extends DataModel
         ) {
             return false;
 
-        } elseif ($this->c->user->modLevel($this) > 0) {
+        } elseif ($this->parent->topicModLvlCurUser > 0) {
             return true;
         }
 
