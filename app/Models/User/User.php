@@ -103,8 +103,7 @@ class User extends DataModel
         while (! $model instanceof Forum) {
             if (
                 $model instanceof Topic
-                && $this->id === $model->poster_id
-                && 8 === ($model->ts_rules ?: $model->parent->ts_rules)
+                && isset($model->topicModsIdsOnly[$this->id])
             ) {
                 $result = 1;
             }
